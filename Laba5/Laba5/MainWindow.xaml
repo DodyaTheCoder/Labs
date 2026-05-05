@@ -25,7 +25,7 @@
             <Button Content="Поиск Ресурсов" Width="120" Click="GoFindSmfg" />
         </Viewbox>
         <Viewbox Grid.Row="3" Grid.Column="1" Stretch="Uniform">
-            <Button Content="Поестьr" Width="120" Click="GoEat" />
+            <Button Content="Поесть" Width="120" Click="GoEat" />
         </Viewbox>
         <Viewbox Grid.Row="3" Grid.Column="2" Stretch="Uniform">
             <Button Content="Крафт" Width="120" Click="GoCraft" />
