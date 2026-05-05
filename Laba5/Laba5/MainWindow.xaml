@@ -41,19 +41,19 @@
         <Viewbox Grid.Row="0" Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Left">
             <TextBlock x:Name="SatText" Text="Сытость: "/>
         </Viewbox>
-        <Viewbox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Stretch="Uniform" HorizontalAlignment="Left" Width="500">
+        <Viewbox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Stretch="Uniform" HorizontalAlignment="Left" Height="30">
             <ProgressBar x:Name="SatBar" Width="36" Height="1" Foreground="Green" Maximum="75" Value="75" />
         </Viewbox>
 
         <Viewbox Grid.Row="1" Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Left">
             <TextBlock x:Name="HoursLText" Text="Доступные Часы: "/>
         </Viewbox>
-        <Viewbox Grid.Column="1" Grid.ColumnSpan="2" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,33,0,267" Width="500" Grid.RowSpan="3">
+        <Viewbox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Stretch="Uniform" HorizontalAlignment="Left" Height="30">
             <ProgressBar x:Name="HoursLBar" Width="36" Height="1" Foreground="Green" Maximum="16" Value="8" />
         </Viewbox>
 
 
-        <Image x:Name="DisplayImage" Stretch="Fill" HorizontalAlignment="Left" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+        <Image x:Name="DisplayImage" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="NearestNeighbor" />
 
     </Grid>
 </Window>

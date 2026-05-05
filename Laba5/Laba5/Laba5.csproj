@@ -57,12 +57,26 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="CraftWindow.xaml.cs">
+      <DependentUpon>CraftWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="EatWindow.xaml.cs">
+      <DependentUpon>EatWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="FindWindow.xaml.cs">
       <DependentUpon>FindWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="GameArgs.cs" />
     <Compile Include="RenderArgs.cs" />
     <Compile Include="Renderer.cs" />
+    <Page Include="CraftWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="EatWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="FindWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -111,6 +125,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="FindingImage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="FoodImage.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

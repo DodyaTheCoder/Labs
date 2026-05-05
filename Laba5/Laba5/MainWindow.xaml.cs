@@ -33,21 +33,32 @@ namespace Laba5
             RenderArgs.MainHeight = (int)e.NewSize.Height;
         }
 
-        public void GoEat(object sender, RoutedEventArgs e) { }
+        public void GoEat(object sender, RoutedEventArgs e) {
+            EatWindow newwinda = new EatWindow();
+            newwinda.ShowDialog();
+        }
 
         public void GoSkipDay(object sender, RoutedEventArgs e) {
             CheckForNextDay(16);
         }
     
-        public void GoCraft(object sender, RoutedEventArgs e) { ChangeSaturation(GameArgs.Saturation-10); }
+        public void GoCraft(object sender, RoutedEventArgs e) { 
+            CraftWindow newwinda = new CraftWindow();
+            newwinda.ShowDialog();
+        }
 
         public void GoFindSmfg(object sender, RoutedEventArgs e) { 
             FindWindow newwinda = new FindWindow();
             newwinda.ShowDialog();
         }
     
-        public void EndGame(bool IsW) { 
-
+        public void EndGame(bool IsW) {
+            if (IsW) {
+                MessageBox.Show("Вы выжили!");
+            } else {
+                MessageBox.Show("Вы померли...");
+            }
+            Environment.Exit(52);
         }
 
         public void ChangeHoursLeft(int newhours) {
@@ -57,6 +68,8 @@ namespace Laba5
         }
 
         public void ChangeSaturation(int newsaturation) {
+            if (newsaturation >= GameArgs.MaxSaturation) newsaturation = GameArgs.MaxSaturation;
+
             SatText.Text = "Сытость: " + newsaturation;
             SatBar.Value = newsaturation;
             GameArgs.Saturation = newsaturation;
@@ -77,7 +90,7 @@ namespace Laba5
 
         public void Init() {
             ChangeHoursLeft(16);
-            ChangeSaturation(75);
+            ChangeSaturation(GameArgs.MaxSaturation);
         }
     }
 }
