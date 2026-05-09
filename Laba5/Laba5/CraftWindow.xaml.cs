@@ -27,8 +27,7 @@ namespace Laba5
             myButton.Height = 30;
             myButton.Margin = new Thickness(5);
 
-            // 2. Обращаемся к StackPanel по имени (допустим, в XAML у него Name="MyStackPanel")
-            // и добавляем кнопку в список его дочерних элементов
+
             Panelya.Children.Add(myButton);
         }
     }
