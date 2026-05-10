@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -21,76 +20,35 @@ namespace Laba5
     /// </summary>
     public partial class MainWindow : Window
     {
-
         public MainWindow()
         {
             InitializeComponent();
-            Init();
         }
 
-        private void ParentGrid_SizeChanged(object sender, SizeChangedEventArgs e) {
-            RenderArgs.MainWidth = (int)e.NewSize.Width;
-            RenderArgs.MainHeight = (int)e.NewSize.Height;
+        public void GoingInventory(object sender, RoutedEventArgs e) { 
         }
 
-        public void GoEat(object sender, RoutedEventArgs e) {
-            EatWindow newwinda = new EatWindow();
-            newwinda.ShowDialog();
+        public void GoingFind(object sender, RoutedEventArgs e) { 
         }
 
-        public void GoSkipDay(object sender, RoutedEventArgs e) {
-            CheckForNextDay(16);
-        }
-    
-        public void GoCraft(object sender, RoutedEventArgs e) { 
-            CraftWindow newwinda = new CraftWindow();
-            newwinda.ShowDialog();
+        public void GoingSkip(object sender, RoutedEventArgs e) { 
         }
 
-        public void GoFindSmfg(object sender, RoutedEventArgs e) { 
-            FindWindow newwinda = new FindWindow();
-            newwinda.ShowDialog();
-        }
-    
-        public void EndGame(bool IsW) {
-            if (IsW) {
-                MessageBox.Show("Вы выжили!");
-            } else {
-                MessageBox.Show("Вы померли...");
-            }
-            Environment.Exit(52);
+        public void GoingCraft(object sender, RoutedEventArgs e) { 
         }
 
-        public void ChangeHoursLeft(int newhours) {
-            HoursLText.Text = "Доступные Часы: " + newhours;
-            HoursLBar.Value = newhours;
-            GameArgs.HoursLeft = newhours;
-        }
+        public void OnSizeChange(object sender, SizeChangedEventArgs e) {
+            InvTranslate.Y = e.NewSize.Height - 4*InButt.ActualHeight;
+            InvTranslate.X = e.NewSize.Width/2 - InButt.ActualWidth/2;
 
-        public void ChangeSaturation(int newsaturation) {
-            if (newsaturation >= GameArgs.MaxSaturation) newsaturation = GameArgs.MaxSaturation;
+            FindTranslate.Y = 3*e.NewSize.Height/4 - FindButt.ActualHeight;
+            FindTranslate.X = e.NewSize.Width/4 - FindButt.ActualWidth/2;
 
-            SatText.Text = "Сытость: " + newsaturation;
-            SatBar.Value = newsaturation;
-            GameArgs.Saturation = newsaturation;
+            SkipTranslate.Y = 3*e.NewSize.Height/4 - SkipButt.ActualHeight;
+            SkipTranslate.X = e.NewSize.Width/2 - SkipButt.ActualWidth/2;
 
-            if (GameArgs.Saturation <= 0) {
-                EndGame(false);
-            }
-        }
-
-        public void CheckForNextDay(int hoursm) { 
-            if (hoursm >= GameArgs.HoursLeft) {
-                ChangeHoursLeft(16);
-                ChangeSaturation(GameArgs.Saturation - GameArgs.SaturationMinus);
-            } else {
-                ChangeHoursLeft(16 - hoursm);
-            }
-        }
-
-        public void Init() {
-            ChangeHoursLeft(16);
-            ChangeSaturation(GameArgs.MaxSaturation);
+            CraftTranslate.Y = 3*e.NewSize.Height/4 - CraftButt.ActualHeight;
+            CraftTranslate.X = e.NewSize.Width*3/4 - CraftButt.ActualWidth/2;
         }
     }
 }

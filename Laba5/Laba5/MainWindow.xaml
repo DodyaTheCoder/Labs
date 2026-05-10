@@ -5,55 +5,28 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Laba5"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid x:Name="ParentGrid" SizeChanged="ParentGrid_SizeChanged">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-
-        <Grid.RowDefinitions>
-            <RowDefinition Height="0.5*" />
-            <RowDefinition Height="0.5*" />
-            <RowDefinition Height="4*" />
-            <RowDefinition Height="0.5*" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-
-        <Viewbox Grid.Row="3" Stretch="Uniform">
-            <Button Content="Поиск Ресурсов" Width="120" Click="GoFindSmfg" />
-        </Viewbox>
-        <Viewbox Grid.Row="3" Grid.Column="1" Stretch="Uniform">
-            <Button Content="Поесть" Width="120" Click="GoEat" />
-        </Viewbox>
-        <Viewbox Grid.Row="3" Grid.Column="2" Stretch="Uniform">
-            <Button Content="Крафт" Width="120" Click="GoCraft" />
-        </Viewbox>
-        <Viewbox Grid.Row="4" Grid.Column="1" Stretch="Uniform">
-            <Button Content="Закончить День" Width="120" Click="GoSkipDay" />
-        </Viewbox>
-
-        <Viewbox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Stretch="Uniform">
-            <Image Source="/кораблик.png" Stretch="Fill" Height="354" Width="791"/>
-        </Viewbox>
-
-        <Viewbox Grid.Row="0" Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Left">
-            <TextBlock x:Name="SatText" Text="Сытость: "/>
-        </Viewbox>
-        <Viewbox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Stretch="Uniform" HorizontalAlignment="Left" Height="30">
-            <ProgressBar x:Name="SatBar" Width="36" Height="1" Foreground="Green" Maximum="75" Value="75" />
-        </Viewbox>
-
-        <Viewbox Grid.Row="1" Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Left">
-            <TextBlock x:Name="HoursLText" Text="Доступные Часы: "/>
-        </Viewbox>
-        <Viewbox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Stretch="Uniform" HorizontalAlignment="Left" Height="30">
-            <ProgressBar x:Name="HoursLBar" Width="36" Height="1" Foreground="Green" Maximum="16" Value="8" />
-        </Viewbox>
-
-
-        <Image x:Name="DisplayImage" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="NearestNeighbor" />
-
+        Title="MainWindow" Height="450" Width="800"
+        SizeChanged="OnSizeChange">
+    <Grid>
+        <Button x:Name="InButt" Content="Инвентарь" HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Height="20" Width="100" Click="GoingInventory">
+            <Button.RenderTransform>
+                <TranslateTransform x:Name="InvTranslate" X="0" Y="0"/>
+            </Button.RenderTransform>
+        </Button>
+        <Button x:Name="FindButt" Content="Отправиться на поиски" HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Height="20" Width="200" Click="GoingFind">
+            <Button.RenderTransform>
+                <TranslateTransform x:Name="FindTranslate" X="0" Y="0"/>
+            </Button.RenderTransform>
+        </Button>
+        <Button x:Name="SkipButt" Content="Пропустить день" HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Height="20" Width="200" Click="GoingSkip">
+            <Button.RenderTransform>
+                <TranslateTransform x:Name="SkipTranslate" X="0" Y="0"/>
+            </Button.RenderTransform>
+        </Button>
+        <Button x:Name="CraftButt" Content="Производство" HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Height="20" Width="200" Click="GoingCraft">
+            <Button.RenderTransform>
+                <TranslateTransform x:Name="CraftTranslate" X="0" Y="0"/>
+            </Button.RenderTransform>
+        </Button>
     </Grid>
 </Window>

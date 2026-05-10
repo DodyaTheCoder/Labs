@@ -3,14 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 namespace Laba5
 {
-    internal class Renderer
+    internal static class GameData
     {
-        
+        public static int HoursLeft { get; set; } = 16;
     }
 }
