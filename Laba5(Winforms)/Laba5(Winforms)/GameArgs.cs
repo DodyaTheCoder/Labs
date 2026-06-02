@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Laba5_Winforms_;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,7 +8,7 @@ using System.Windows;
 
 namespace Laba5
 {
-    public enum Items { IronOre, Silicium, CopperOre, Sand, Plant, IronIngot, PureSi, CopperIngot, Glass, Food }
+    public enum Items { IronOre, Silicium, CopperOre, Sand, Plant, IronIngot, PureSi, CopperIngot, Glass, Food, IronPlate, Comp, CuWire, Opt, Elec, Motor, Computer, Screen, Engine, RepairShip }
 
     internal static class GameArgs
     {
@@ -22,6 +23,27 @@ namespace Laba5
         public static int Saturation { get; set; }
 
         public static Dictionary<Items, int> Inventory = new Dictionary<Items, int>() {};
+
+        public static List<Reccipe> Recipes = new List<Reccipe>() {
+            new(Items.Plant, 2, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
+            new(Items.IronIngot, 1, ( Items.IronOre, 1 )),
+            new(Items.CopperIngot, 1, ( Items.CopperOre, 2 )),
+            new(Items.PureSi, 1, ( Items.Silicium, 4 )),
+            new(Items.Glass, 1, ( Items.Sand, 5 )),
+            new(Items.Food, 1, ( Items.Plant, 3 )),
+
+            new(Items.IronPlate, 1, ( Items.IronIngot, 2 )),
+            new(Items.Comp, 3, ( Items.IronIngot, 2 )),
+            new(Items.CuWire, 4, ( Items.CopperIngot, 1 )),
+            new(Items.Opt, 6, ( Items.PureSi, 1 )),
+
+            new(Items.Elec, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
+            new(Items.Motor, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
+            new(Items.Computer, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
+            new(Items.Screen, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
+            new(Items.Engine, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
+            new(Items.RepairShip, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
+        };
 
         public static void PutInInventory(Items item, int amount) {
             if (Inventory.ContainsKey(item)) { 
@@ -50,7 +72,17 @@ namespace Laba5
             { Items.PureSi, "Чистый Кремний" },
             { Items.CopperIngot, "Медный Слиток" },
             { Items.Glass, "Стекло" },
-            { Items.Food, "Еда" }
+            { Items.Food, "Еда" },
+            { Items.IronPlate, "Железная Пластина" },
+            { Items.Comp, "Комплект Металлических компонентов" },
+            { Items.CuWire, "Медный Провод" },
+            { Items.Opt, "Оптическое Волокно" },
+            { Items.Elec, "Электроника" },
+            { Items.Motor, "Мотор" },
+            { Items.Computer, "Системный Блок Компьютера" },
+            { Items.Screen, "Экран Вывода" },
+            { Items.Engine, "Двигатель" },
+            { Items.RepairShip, "Починить Кораблик" }
         };
     }
 }
