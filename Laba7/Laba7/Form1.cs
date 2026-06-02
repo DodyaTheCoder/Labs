@@ -7,6 +7,8 @@ namespace Laba7
 {
     public partial class Form1 : Form
     {
+
+
         private Dictionary<Keys, bool> PressedKeys = new()
         {
             { Keys.W, false },
@@ -31,6 +33,10 @@ namespace Laba7
         Point centerPoint;
         Point screenCenter;
 
+        Bitmap frameBuff;
+        byte[] pixelBuff;
+        float[] depthBuff;
+
         private System.Windows.Forms.Timer renderTima;
 
         private Quaternion basicRot = Quaternion.CreateFromAxisAngle(new(1, 0, 0), (float)Math.PI / 30);
@@ -51,13 +57,18 @@ namespace Laba7
             DoubleBuffered = true;
             Cursor.Hide();
 
+            ScreenW = Width;
+            ScreenH = Height;
+
+            frameBuff = new Bitmap(ScreenW, ScreenH);
+            pixelBuff = new byte[frameBuff.Width * frameBuff.Height * 4];
+            depthBuff = new float[frameBuff.Width * frameBuff.Height];
+
             MeshesToR.Add(Mesh.ExtractMeshFromObj("Car.obj", new Bitmap("CarTexture.png")));
             MeshesToR[0].inLocation += new Vector3(0, 0, -3);
             MeshesToR.Add(Mesh.ExtractMeshFromObj("Bake.obj", new Bitmap("Bake.png")));
             MeshesToR[1].inLocation += new Vector3(0, -4, 0);
 
-            ScreenW = Width;
-            ScreenH = Height;
 
             centerPoint = new(ScreenW / 2, ScreenH / 2);
             screenCenter = PointToScreen(centerPoint);
@@ -124,28 +135,26 @@ namespace Laba7
         {
             //MeshesToR[0].rotation *= basicRot;
 
-            Bitmap frameBuff = new Bitmap(ScreenW, ScreenH);
-            byte[] pixelBuff = new byte[frameBuff.Width * frameBuff.Height * 4];
-            float[,] depthBuff = new float[frameBuff.Width, frameBuff.Height];
-            object[,] depthBuffLock = new object[frameBuff.Width, frameBuff.Height];
+            Array.Clear(pixelBuff, 0, pixelBuff.Length);
+            Array.Clear(depthBuff, 0, depthBuff.Length);
 
-            for (int x = 0; x < frameBuff.Width; x++)
-            {
-                for (int y = 0; y < frameBuff.Height; y++)
-                {
-                    depthBuff[x, y] = 0;
-                    depthBuffLock[x, y] = new object();
-                }
-            }
+            //for (int x = 0; x < frameBuff.Width; x++)
+            //{
+            //    for (int y = 0; y < frameBuff.Height; y++)
+            //    {
+            //        depthBuff[x + y*ScreenW] = 0;
+            //    }
+            //}
+            Quaternion ReverseCameraRot = Quaternion.Inverse(CameraRot);
 
             foreach (var mesh in MeshesToR)
             {
                 foreach (var triag in mesh.Triangles)
                 {
 
-                    Vector3 v1 = Renderer.ApplyTrans(triag.Item1 + mesh.inLocation, mesh.location - CameraLoc, mesh.rotation, Quaternion.Inverse(CameraRot));
-                    Vector3 v2 = Renderer.ApplyTrans(triag.Item2 + mesh.inLocation, mesh.location - CameraLoc, mesh.rotation, Quaternion.Inverse(CameraRot));
-                    Vector3 v3 = Renderer.ApplyTrans(triag.Item3 + mesh.inLocation, mesh.location - CameraLoc, mesh.rotation, Quaternion.Inverse(CameraRot));
+                    Vector3 v1 = Renderer.ApplyTrans(triag.Item1 + mesh.inLocation, mesh.location - CameraLoc, mesh.rotation, ReverseCameraRot);
+                    Vector3 v2 = Renderer.ApplyTrans(triag.Item2 + mesh.inLocation, mesh.location - CameraLoc, mesh.rotation, ReverseCameraRot);
+                    Vector3 v3 = Renderer.ApplyTrans(triag.Item3 + mesh.inLocation, mesh.location - CameraLoc, mesh.rotation, ReverseCameraRot);
 
                     Vector2 p1 = Renderer.ProjectPoint(v1, ScreenW, ScreenH, f);
                     Vector2 p2 = Renderer.ProjectPoint(v2, ScreenW, ScreenH, f);
@@ -220,9 +229,9 @@ namespace Laba7
                 e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             }
 
-            e.Graphics.DrawImage(frameBuff, new Rectangle(0, 0, ScreenH, ScreenW), new Rectangle(0, 0, frameBuff.Width, frameBuff.Height), GraphicsUnit.Pixel);
+            e.Graphics.DrawImage(frameBuff, 0, 0);
 
-            frameBuff.Dispose();
+            //frameBuff.Dispose();
         }
     }
 }

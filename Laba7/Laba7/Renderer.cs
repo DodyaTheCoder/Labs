@@ -48,7 +48,7 @@ namespace Laba7
             return new Vector3(w1, w2, w3);
         }
 
-        public static void DrawTextTriangle(Graphics g, Vector2 p1, Vector2 p2, Vector2 p3, Vector2 uv1, Vector2 uv2, Vector2 uv3, float z1, float z2, float z3, float[,] zBuff, byte[] texture, int textureW, int textureH, int textureStride, byte[] pixelBuff, int ScreenW, int ScreenH) {
+        public static void DrawTextTriangle(Graphics g, Vector2 p1, Vector2 p2, Vector2 p3, Vector2 uv1, Vector2 uv2, Vector2 uv3, float z1, float z2, float z3, float[] zBuff, byte[] texture, int textureW, int textureH, int textureStride, byte[] pixelBuff, int ScreenW, int ScreenH) {
             int minX = Math.Max(0, (int)Math.Floor(Math.Min(p1.X, Math.Min(p2.X, p3.X))));
             int maxX = Math.Min(ScreenW-1, (int)Math.Ceiling(Math.Max(p1.X, Math.Max(p2.X, p3.X))));
             int minY = Math.Max(0, (int)Math.Floor(Math.Min(p1.Y, Math.Min(p2.Y, p3.Y))));
@@ -77,7 +77,7 @@ namespace Laba7
                         float InterpInvZ = Flash.X*iz1 + Flash.Y*iz2 + Flash.Z*iz3;
                         float InterpZ = 1 / InterpInvZ;
 
-                        if (InterpInvZ > zBuff[x,y]) {
+                        if (InterpInvZ > zBuff[x+y*ScreenW]) {
                             float InterpUZ = Flash.X*u1z + Flash.Y*u2z + Flash.Z*u3z;
                             float InterpVZ = Flash.X*v1z + Flash.Y*v2z + Flash.Z*v3z;
 
@@ -96,7 +96,7 @@ namespace Laba7
                                 pixelBuff[index+1] = texture[(TexY*textureStride + TexX*4) + 1];
                                 pixelBuff[index+0] = texture[(TexY*textureStride + TexX*4) + 0];
 
-                                zBuff[x, y] = InterpInvZ;
+                                zBuff[x+y*ScreenW] = InterpInvZ;
                             }
                         }
                     }
