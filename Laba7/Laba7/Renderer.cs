@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Laba7
 {
@@ -48,8 +49,43 @@ namespace Laba7
             return new Vector3(w1, w2, w3);
         }
 
-        public static void DrawColoredSquare(Graphics g, Vector2 p1, Vector2 p2, Vector2 p3, Vector2 p4, float z1, float z2, float z3, float z4, float[] zBuff, byte[] pixelBuff, Color col, int ScreenW, int ScreenH) { 
-            a
+        public static void DrawColoredSquare(Graphics g, Vector2 p1, Vector2 p2, Vector2 p3, Vector2 p4, float z1, float z2, float z3, float z4, float[] zBuff, byte[] pixelBuff, Color col, int ScreenW, int ScreenH) {
+            int minX = Math.Max(0, (int)Math.Floor(Math.Min(p1.X, Math.Min(p2.X, Math.Min(p3.X, p4.X)))));
+            int maxX = Math.Min(ScreenW - 1, (int)Math.Ceiling(Math.Max(p1.X, Math.Max(p2.X, Math.Max(p3.X, p4.X)))));
+            int minY = Math.Max(0, (int)Math.Floor(Math.Min(p1.Y, Math.Min(p2.Y, Math.Min(p3.Y, p4.Y)))));
+            int maxY = Math.Min(ScreenH - 1, (int)Math.Ceiling(Math.Max(p1.Y, Math.Max(p2.Y, Math.Max(p3.Y, p4.Y)))));
+
+            float iz1 = 1 / z1;
+            float iz2 = 1 / z2;
+            float iz3 = 1 / z3;
+            float iz4 = 1 / z4;
+
+            Parallel.For(minY, maxY + 1, y =>
+            {
+                for (int x = minX; x < maxX; x++) {
+                    float px = x + 0.5f; float py = y + 0.5f;
+
+                    Vector3 Flash1 = BaryAllen(px, py, p1, p2, p3);
+                    Vector3 Flash2 = BaryAllen(px, py, p1, p4, p3);
+                    Vector3 Flash = Flash1.X >= 0 && Flash1.Y >= 0 && Flash1.Z >= 0 ? Flash1 : Flash2;
+                    if (Flash.X == 0 || Flash.Y == 0 || Flash.Z == 0) col = Color.Black;
+
+                    if (Flash.X >= 0 && Flash.Y >= 0 && Flash.Z >= 0) {
+                        float InterpInvZ = Flash.X * iz1 + Flash.Y * iz2 + Flash.Z * iz3;
+
+                        if (InterpInvZ > zBuff[x + y*ScreenW]) { 
+                            int index = (y*ScreenW + x)*4;
+
+                            pixelBuff[index + 3] = col.A;
+                            pixelBuff[index + 2] = col.R;
+                            pixelBuff[index + 1] = col.G;
+                            pixelBuff[index + 0] = col.B;
+
+                            zBuff[x + y*ScreenW] = InterpInvZ;
+                        }
+                    }
+                }
+            });
         }
 
         public static void DrawTextTriangle(Graphics g, Vector2 p1, Vector2 p2, Vector2 p3, Vector2 uv1, Vector2 uv2, Vector2 uv3, float z1, float z2, float z3, float[] zBuff, byte[] texture, int textureW, int textureH, int textureStride, byte[] pixelBuff, int ScreenW, int ScreenH) {
@@ -71,7 +107,8 @@ namespace Laba7
             float v2z = uv2.Y * iz2;
             float v3z = uv3.Y * iz3;
 
-            Parallel.For(minY, maxY + 1, y => {
+            Parallel.For(minY, maxY + 1, y => 
+            {
                 for (int x = minX; x < maxX; x++) {
                     float px = x + 0.5f; float py = y + 0.5f;
 

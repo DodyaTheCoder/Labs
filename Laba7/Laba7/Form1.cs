@@ -65,8 +65,8 @@ namespace Laba7
             pixelBuff = new byte[frameBuff.Width * frameBuff.Height * 4];
             depthBuff = new float[frameBuff.Width * frameBuff.Height];
 
-            MeshesToR.Add(Mesh.ExtractMeshFromObj("Car.obj", new Bitmap("CarTexture.png")));
-            MeshesToR[0].inLocation += new Vector3(0, 0, -3);
+            //MeshesToR.Add(Mesh.ExtractMeshFromObj("Car.obj", new Bitmap("CarTexture.png")));
+            //MeshesToR[0].inLocation += new Vector3(0, 0, -3);
             //MeshesToR.Add(Mesh.ExtractMeshFromObj("Bake.obj", new Bitmap("Bake.png")));
             //MeshesToR[1].inLocation += new Vector3(0, -4, 0);
 
