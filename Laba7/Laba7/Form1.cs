@@ -18,7 +18,7 @@ namespace Laba7
             { Keys.Escape, false }
         };
 
-        private float f = 200f;
+        private float f = 500f;
 
         private Vector3 CameraLoc = new(0, 0, -6);
         private Quaternion CameraRot = new(0, 0, 0, 1);
@@ -43,6 +43,7 @@ namespace Laba7
         private Quaternion Z90 = new(0, 1 / (float)Math.Sqrt(2), 0, 1 / (float)Math.Sqrt(2));
 
         private List<Mesh> MeshesToR = [];
+        private List<CubicMesh> CubesToR = [];
 
         public int ScreenW;
         public int ScreenH;
@@ -66,8 +67,10 @@ namespace Laba7
 
             MeshesToR.Add(Mesh.ExtractMeshFromObj("Car.obj", new Bitmap("CarTexture.png")));
             MeshesToR[0].inLocation += new Vector3(0, 0, -3);
-            MeshesToR.Add(Mesh.ExtractMeshFromObj("Bake.obj", new Bitmap("Bake.png")));
-            MeshesToR[1].inLocation += new Vector3(0, -4, 0);
+            //MeshesToR.Add(Mesh.ExtractMeshFromObj("Bake.obj", new Bitmap("Bake.png")));
+            //MeshesToR[1].inLocation += new Vector3(0, -4, 0);
+
+            CubesToR.Add(new CubicMesh(new(0,0,0), new(4,4,4), Color.Blue));
 
 
             centerPoint = new(ScreenW / 2, ScreenH / 2);
@@ -138,14 +141,38 @@ namespace Laba7
             Array.Clear(pixelBuff, 0, pixelBuff.Length);
             Array.Clear(depthBuff, 0, depthBuff.Length);
 
-            //for (int x = 0; x < frameBuff.Width; x++)
-            //{
-            //    for (int y = 0; y < frameBuff.Height; y++)
-            //    {
-            //        depthBuff[x + y*ScreenW] = 0;
-            //    }
-            //}
             Quaternion ReverseCameraRot = Quaternion.Inverse(CameraRot);
+            Vector3 cameraLook = Vector3.Transform(new(1, 0, 0), CameraRot);
+
+            foreach (var cmesh in CubesToR) { 
+                SolidBrush bruh = new SolidBrush(cmesh.col);
+                Pen penis = new Pen(cmesh.col);
+
+                foreach (var poly in cmesh.Walls) {
+                    Vector3 vc1 = Renderer.ApplyTrans(poly.Item1, cmesh.loc - CameraLoc, new(0, 0, 0, 1), ReverseCameraRot);
+                    Vector3 vc2 = Renderer.ApplyTrans(poly.Item2, cmesh.loc - CameraLoc, new(0, 0, 0, 1), ReverseCameraRot);
+                    Vector3 vc3 = Renderer.ApplyTrans(poly.Item3, cmesh.loc - CameraLoc, new(0, 0, 0, 1), ReverseCameraRot);
+                    Vector3 vc4 = Renderer.ApplyTrans(poly.Item4, cmesh.loc - CameraLoc, new(0, 0, 0, 1), ReverseCameraRot);
+
+                    Vector2 pc1 = Renderer.ProjectPoint(vc1, ScreenW, ScreenH, f);
+                    Vector2 pc2 = Renderer.ProjectPoint(vc2, ScreenW, ScreenH, f);
+                    Vector2 pc3 = Renderer.ProjectPoint(vc3, ScreenW, ScreenH, f);
+                    Vector2 pc4 = Renderer.ProjectPoint(vc4, ScreenW, ScreenH, f);
+
+                    PointF[] poi = new PointF[4] {
+                        new PointF(pc1.X, pc1.Y),
+                        new PointF(pc2.X, pc2.Y),
+                        new PointF(pc3.X, pc3.Y),
+                        new PointF(pc4.X, pc4.Y)
+                    };
+
+                    if (Vector3.Dot(poly.Item5-cmesh.loc,poly.Item5-CameraLoc) < 0) { 
+                        e.Graphics.FillPolygon(bruh, poi);
+                        e.Graphics.DrawPolygon(new Pen(Color.Black), poi);
+                    }
+                    
+                }
+            }
 
             foreach (var mesh in MeshesToR)
             {
@@ -159,6 +186,7 @@ namespace Laba7
                     Vector2 p1 = Renderer.ProjectPoint(v1, ScreenW, ScreenH, f);
                     Vector2 p2 = Renderer.ProjectPoint(v2, ScreenW, ScreenH, f);
                     Vector2 p3 = Renderer.ProjectPoint(v3, ScreenW, ScreenH, f);
+                   
 
                     float lena1 = (p1-p2).Length();
                     float lena2 = (p1-p3).Length();

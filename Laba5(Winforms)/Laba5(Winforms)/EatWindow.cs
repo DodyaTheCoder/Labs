@@ -28,6 +28,8 @@ namespace Laba5_Winforms_
 
         public void Init()
         {
+            
+
             if (!GameArgs.Inventory.ContainsKey(Items.Food))
             {
                 RatioText.Text = "У вас нет рационов";
@@ -41,6 +43,7 @@ namespace Laba5_Winforms_
             else
             {
                 RatioText.Text = $"Рационов питания: {GameArgs.Inventory[Items.Food]}";
+                RatioButt.Click += new EventHandler(Eat);
             }
         }
     }

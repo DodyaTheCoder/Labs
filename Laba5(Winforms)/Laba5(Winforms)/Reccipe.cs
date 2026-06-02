@@ -28,11 +28,15 @@ namespace Laba5_Winforms_
             return true;
         }
 
-        public void Craft() { 
-            foreach (var ing in Ings) {
-                GameArgs.DeleteOutInv(ing.Key, ing.Value);
+        public void Craft(object sender, EventArgs e) {
+            if (IsCraftable()) { 
+                foreach (var ing in Ings) {
+                    GameArgs.DeleteOutInv(ing.Key, ing.Value);
+                }
+                GameArgs.PutInInventory(OutI, OutC);
+                var craftwnd = Application.OpenForms.OfType<CraftWindow>().First();
+                craftwnd.Close();
             }
-            GameArgs.PutInInventory(OutI, OutC);
         }
     }
 }

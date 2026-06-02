@@ -37,12 +37,12 @@ namespace Laba5
             new(Items.CuWire, 4, ( Items.CopperIngot, 1 )),
             new(Items.Opt, 6, ( Items.PureSi, 1 )),
 
-            new(Items.Elec, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
-            new(Items.Motor, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
-            new(Items.Computer, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
-            new(Items.Screen, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
-            new(Items.Engine, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
-            new(Items.RepairShip, 1, ( Items.Sand, 1 ), ( Items.Plant, 1 )),
+            new(Items.Elec, 1, ( Items.PureSi, 1 ), ( Items.CuWire, 2 ), ( Items.Opt, 1 )),
+            new(Items.Motor, 1, ( Items.IronPlate, 1 ), ( Items.Comp, 2 ), ( Items.CuWire, 3 ), ( Items.Elec, 1 )),
+            new(Items.Computer, 1, ( Items.IronPlate, 3 ), ( Items.Comp, 2 ), ( Items.CuWire, 5 ), ( Items.Opt, 2 ), ( Items.Elec, 4 )),
+            new(Items.Screen, 1, ( Items.Glass, 2 ), ( Items.IronPlate, 1 ), ( Items.Comp, 1 ), ( Items.CuWire, 2 ), ( Items.Opt, 1 ), ( Items.Elec, 1 )),
+            new(Items.Engine, 1, ( Items.IronPlate, 5 ), ( Items.Comp, 8 ), ( Items.CuWire, 2 ), ( Items.Opt, 1 ), ( Items.Elec, 1 ), ( Items.Motor, 4 )),
+            new(Items.RepairShip, 1, ( Items.IronPlate, 5 ), ( Items.Comp, 8 ), ( Items.CuWire, 6 ), ( Items.Opt, 5 ), ( Items.Computer, 1 ), ( Items.Elec, 4 ), ( Items.Screen, 2 ), ( Items.Engine, 1 )),
         };
 
         public static void PutInInventory(Items item, int amount) {
