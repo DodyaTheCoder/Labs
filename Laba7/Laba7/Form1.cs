@@ -67,10 +67,11 @@ namespace Laba7
 
             //MeshesToR.Add(Mesh.ExtractMeshFromObj("Car.obj", new Bitmap("CarTexture.png")));
             //MeshesToR[0].inLocation += new Vector3(0, 0, -3);
+            //MeshesToR[0].rotation *= Quaternion.CreateFromAxisAngle(new Vector3(0, 1, 0), -30f * (float)Math.PI / 180f);
             //MeshesToR.Add(Mesh.ExtractMeshFromObj("Bake.obj", new Bitmap("Bake.png")));
             //MeshesToR[1].inLocation += new Vector3(0, -4, 0);
 
-            CubesToR.Add(new CubicMesh(new(0,0,0), new(4,4,4), Color.Blue));
+            CubesToR.Add(new CubicMesh(new(0,0,10), new(4,4,4), Color.Blue));
 
 
             centerPoint = new(ScreenW / 2, ScreenH / 2);
@@ -130,9 +131,26 @@ namespace Laba7
             }
         }
 
-        private bool CheckForKostil(float r1, float r2, float r3) {
-            return r1 <= ScreenH && r1 <= ScreenW && r2 <= ScreenH && r2 <= ScreenW && r3 <= ScreenH && r3 <= ScreenW;
+        private bool CheckForKostil(Vector2 p1, Vector2 p2, Vector2 p3) {
+            float lena1 = (p1 - p2).Length();
+            float lena2 = (p1 - p3).Length();
+            float lena3 = (p2 - p3).Length();
+
+            return lena1 <= ScreenH && lena1 <= ScreenW && lena2 <= ScreenH && lena2 <= ScreenW && lena3 <= ScreenH && lena3 <= ScreenW && 
+                (p1.X <= 0 && p2.X <= 0 && p3.X <= 0 || p1.X >= ScreenW && p2.X >= ScreenW && p3.X >= ScreenW || p1.Y <= 0 && p2.Y <= 0 && p3.Y <= 0 || p1.Y >= ScreenH && p2.Y >= ScreenH && p3.Y >= ScreenH);
         }
+
+        private bool CheckForCubickostil(Vector2 p1, Vector2 p2, Vector2 p3, Vector2 p4) {
+            float lena1 = (p1 - p2).Length();
+            float lena2 = (p2 - p3).Length();
+            float lena3 = (p3 - p4).Length();
+            float lena4 = (p4 - p1).Length();
+
+            return lena1 <= ScreenH && lena1 <= ScreenW && lena2 <= ScreenH && lena2 <= ScreenW && lena3 <= ScreenH && lena3 <= ScreenW && lena4 <= ScreenH && lena4 <= ScreenW &&
+                (p1.X <= 0 && p2.X <= 0 && p3.X <= 0 && p4.X <= 0 || p1.X >= ScreenW && p2.X >= ScreenW && p3.X >= ScreenW && p4.X >= ScreenW || p1.Y <= 0 && p2.Y <= 0 && p3.Y <= 0 && p4.Y <= 0 || p1.Y >= ScreenH && p2.Y >= ScreenH && p3.Y >= ScreenH && p4.Y >= ScreenH);
+        }
+
+      
 
         private void Form1_Paint(object sender, PaintEventArgs e)
         {
@@ -154,23 +172,76 @@ namespace Laba7
                     Vector3 vc3 = Renderer.ApplyTrans(poly.Item3, cmesh.loc - CameraLoc, new(0, 0, 0, 1), ReverseCameraRot);
                     Vector3 vc4 = Renderer.ApplyTrans(poly.Item4, cmesh.loc - CameraLoc, new(0, 0, 0, 1), ReverseCameraRot);
 
-                    Vector2 pc1 = Renderer.ProjectPoint(vc1, ScreenW, ScreenH, f);
-                    Vector2 pc2 = Renderer.ProjectPoint(vc2, ScreenW, ScreenH, f);
-                    Vector2 pc3 = Renderer.ProjectPoint(vc3, ScreenW, ScreenH, f);
-                    Vector2 pc4 = Renderer.ProjectPoint(vc4, ScreenW, ScreenH, f);
+                    Vector2 pc1;
+                    Vector2 pc2;
+                    Vector2 pc3;
+                    Vector2 pc4;
 
-                    PointF[] poi = new PointF[4] {
-                        new PointF(pc1.X, pc1.Y),
-                        new PointF(pc2.X, pc2.Y),
-                        new PointF(pc3.X, pc3.Y),
-                        new PointF(pc4.X, pc4.Y)
-                    };
+                    int VertBehind = 0;
 
-                    if (Vector3.Dot(poly.Item5-cmesh.loc,poly.Item5-CameraLoc) < 0) { 
-                        e.Graphics.FillPolygon(bruh, poi);
-                        e.Graphics.DrawPolygon(new Pen(Color.Black), poi);
+                    List<(Vector3 vec, byte ind)> outverts = [];
+                    List<Vector3> inverts = [];
+
+                    if (vc1.Z < NearPlane) { VertBehind++; outverts.Add((vc1, 1)); } else { inverts.Add(vc1); }
+                    if (vc2.Z < NearPlane) { VertBehind++; outverts.Add((vc2, 2)); } else { inverts.Add(vc2); }
+                    if (vc3.Z < NearPlane) { VertBehind++; outverts.Add((vc3, 3)); } else { inverts.Add(vc3); }
+                    if (vc4.Z < NearPlane) { VertBehind++; outverts.Add((vc4, 4)); } else { inverts.Add(vc4); }
+
+                    if (VertBehind > 0) {
+
+                        if (VertBehind == 3) {
+                            Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(outverts[0].vec, inverts[0], NearPlane);
+                            Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(outverts[2].vec, inverts[0], NearPlane);
+
+                            pc1 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
+                            pc2 = Renderer.ProjectPoint(inverts[0], ScreenW, ScreenH, f);
+                            pc3 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
+
+                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, inverts[0].Z, newVec1.Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                        } else if (VertBehind == 2) {
+                            if (outverts[0].ind == 2 && outverts[1].ind == 3) {
+                                (inverts[0], inverts[1]) = (inverts[1], inverts[0]);
+                            }
+
+                            Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(outverts[0].vec, inverts[1], NearPlane);
+                            Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(outverts[1].vec, inverts[0], NearPlane);
+
+                            pc1 = Renderer.ProjectPoint(inverts[0], ScreenW, ScreenH, f);
+                            pc2 = Renderer.ProjectPoint(inverts[1], ScreenW, ScreenH, f);
+                            pc3 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
+                            pc4 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
+
+                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, inverts[0].Z, inverts[1].Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc4, pc3, inverts[0].Z, newVec1.Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                        } else if (VertBehind == 1) {
+                            byte index = outverts[0].ind;
+                            if (index > 2) index -= 2;
+
+                            Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(inverts[(index+1)%3], outverts[0].vec, NearPlane);
+                            Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(inverts[(index+2)%3], outverts[0].vec, NearPlane);
+
+                            pc1 = Renderer.ProjectPoint(inverts[(index+1)%3], ScreenW, ScreenH, f);
+                            pc2 = Renderer.ProjectPoint(inverts[index], ScreenW, ScreenH, f);
+                            pc3 = Renderer.ProjectPoint(inverts[(index+2)%3], ScreenW, ScreenH, f);
+                            pc4 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
+                            Vector2 pc5 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
+
+                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, inverts[(index+1)%3].Z, inverts[index].Z, inverts[(index+2)%3].Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc5, pc4, inverts[(index+1)%3].Z, newVec1.Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc4, pc3, inverts[(index+1)%3].Z, newVec2.Z, inverts[(index+2)%3].Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col, true);
+                        }
+
+                        continue;
                     }
-                    
+
+                    pc1 = Renderer.ProjectPoint(vc1, ScreenW, ScreenH, f);
+                    pc2 = Renderer.ProjectPoint(vc2, ScreenW, ScreenH, f);
+                    pc3 = Renderer.ProjectPoint(vc3, ScreenW, ScreenH, f);
+                    pc4 = Renderer.ProjectPoint(vc4, ScreenW, ScreenH, f);
+
+                    Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, vc1.Z, vc2.Z, vc3.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                    Renderer.DrawTextTriangle(e.Graphics, pc1, pc4, pc3, vc1.Z, vc4.Z, vc3.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+
                 }
             }
 
@@ -186,13 +257,8 @@ namespace Laba7
                     Vector2 p1 = Renderer.ProjectPoint(v1, ScreenW, ScreenH, f);
                     Vector2 p2 = Renderer.ProjectPoint(v2, ScreenW, ScreenH, f);
                     Vector2 p3 = Renderer.ProjectPoint(v3, ScreenW, ScreenH, f);
-                   
 
-                    float lena1 = (p1-p2).Length();
-                    float lena2 = (p1-p3).Length();
-                    float lena3 = (p2-p3).Length();
-
-                    if (CheckForKostil(lena1,lena2,lena3) && (p1.X <= 0 && p2.X <= 0 && p3.X <= 0 || p1.X >= ScreenW && p2.X >= ScreenW && p3.X >= ScreenW || p1.Y <= 0 && p2.Y <= 0 && p3.Y <= 0 || p1.Y >= ScreenH && p2.Y >= ScreenH && p3.Y >= ScreenH)) continue;
+                    if (CheckForKostil(p1,p2,p3)) continue;
 
                     int VertBehind = 0;
 

@@ -7,7 +7,7 @@ namespace Laba7
 {
     internal class CubicMesh
     {
-        public (Vector3, Vector3, Vector3, Vector3, Vector3)[] Walls = new (Vector3, Vector3, Vector3, Vector3, Vector3)[6];
+        public (Vector3, Vector3, Vector3, Vector3)[] Walls = new (Vector3, Vector3, Vector3, Vector3)[6];
         public Vector3 loc;
         public Color col;
 
@@ -20,43 +20,37 @@ namespace Laba7
                 new(pos.X+diag.X,pos.Y+diag.Y,pos.Z+diag.Z), 
                 new(pos.X-diag.X,pos.Y+diag.Y,pos.Z+diag.Z),
                 new(pos.X-diag.X,pos.Y-diag.Y,pos.Z+diag.Z),
-                new(pos.X+diag.X,pos.Y-diag.Y,pos.Z+diag.Z),
-                pos + new Vector3(0,0,diag.Z));
+                new(pos.X+diag.X,pos.Y-diag.Y,pos.Z+diag.Z));
 
             Walls[1] = (
                 new(pos.X + diag.X, pos.Y + diag.Y, pos.Z - diag.Z),
                 new(pos.X - diag.X, pos.Y + diag.Y, pos.Z - diag.Z),
                 new(pos.X - diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
-                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
-                pos + new Vector3(0, 0, -diag.Z));
+                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z - diag.Z));
 
             Walls[2] = (
                 new(pos.X + diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
                 new(pos.X - diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
                 new(pos.X - diag.X, pos.Y + diag.Y, pos.Z - diag.Z),
-                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z - diag.Z),
-                pos + new Vector3(0, diag.Y, 0));
+                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z - diag.Z));
 
             Walls[3] = (
                 new(pos.X + diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
                 new(pos.X - diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
                 new(pos.X - diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
-                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
-                pos + new Vector3(0, -diag.Y, 0));
+                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z - diag.Z));
 
             Walls[4] = (
                 new(pos.X + diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
                 new(pos.X + diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
                 new(pos.X + diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
-                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z - diag.Z),
-                pos + new Vector3(diag.X, 0, 0));
+                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z - diag.Z));
 
             Walls[5] = (
                 new(pos.X - diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
                 new(pos.X - diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
                 new(pos.X - diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
-                new(pos.X - diag.X, pos.Y + diag.Y, pos.Z - diag.Z),
-                pos + new Vector3(-diag.X, 0, 0));
+                new(pos.X - diag.X, pos.Y + diag.Y, pos.Z - diag.Z));
         }
     }
 }
