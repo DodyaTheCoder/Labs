@@ -8,7 +8,7 @@ namespace Laba7
 {
     internal class Renderer
     {
-
+        private static float cuntSize = 0.004f;
         public static Vector3 ApplyTrans(Vector3 vert, Vector3 location, Vector3 axis, float ang) {
             Quaternion rotator = Quaternion.CreateFromAxisAngle(axis, ang);
             vert = Vector3.Transform(vert, rotator);
@@ -131,7 +131,47 @@ namespace Laba7
 
                         if (InterpInvZ > zBuff[x + y*ScreenW])
                         {
-                            bool blacked = kostil ? Flash.X <= 0.004 : (Flash.X <= 0.004 || Flash.Z <= 0.004);
+                            bool blacked = kostil ? Flash.X <= cuntSize : (Flash.X <= cuntSize || Flash.Z <= cuntSize);
+
+                            int index = (y*ScreenW + x) * 4;
+                            pixelBuff[index + 3] = blacked ? Color.Black.A : col.A;
+                            pixelBuff[index + 2] = blacked ? Color.Black.R : col.R;
+                            pixelBuff[index + 1] = blacked ? Color.Black.G : col.G;
+                            pixelBuff[index + 0] = blacked ? Color.Black.B : col.B;
+
+                            zBuff[x + y*ScreenW] = InterpInvZ;
+                        }
+                    }
+                }
+            });
+        }
+
+        public static void DrawTextTriangleWC(Graphics g, Vector2 p1, Vector2 p2, Vector2 p3, float z1, float z2, float z3, float[] zBuff, byte[] pixelBuff, int ScreenW, int ScreenH, Color col)
+        {
+            int minX = Math.Max(0, (int)Math.Floor(Math.Min(p1.X, Math.Min(p2.X, p3.X))));
+            int maxX = Math.Min(ScreenW - 1, (int)Math.Ceiling(Math.Max(p1.X, Math.Max(p2.X, p3.X))));
+            int minY = Math.Max(0, (int)Math.Floor(Math.Min(p1.Y, Math.Min(p2.Y, p3.Y))));
+            int maxY = Math.Min(ScreenH - 1, (int)Math.Ceiling(Math.Max(p1.Y, Math.Max(p2.Y, p3.Y))));
+
+            float iz1 = 1 / z1;
+            float iz2 = 1 / z2;
+            float iz3 = 1 / z3;
+
+            Parallel.For(minY, maxY + 1, y =>
+            {
+                for (int x = minX; x < maxX; x++)
+                {
+                    float px = x + 0.5f; float py = y + 0.5f;
+
+                    Vector3 Flash = BaryAllen(px, py, p1, p2, p3);
+
+                    if (Flash.X >= 0 && Flash.Y >= 0 && Flash.Z >= 0)
+                    {
+                        float InterpInvZ = Flash.X * iz1 + Flash.Y * iz2 + Flash.Z * iz3;
+
+                        if (InterpInvZ > zBuff[x + y*ScreenW])
+                        {
+                            bool blacked = Flash.X <= cuntSize || Flash.Y <= cuntSize || Flash.Z <= cuntSize;
 
                             int index = (y*ScreenW + x) * 4;
                             pixelBuff[index + 3] = blacked ? Color.Black.A : col.A;

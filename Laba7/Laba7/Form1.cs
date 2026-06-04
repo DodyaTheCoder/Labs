@@ -8,6 +8,7 @@ namespace Laba7
     public partial class Form1 : Form
     {
 
+        Random rnd = new Random();
 
         private Dictionary<Keys, bool> PressedKeys = new()
         {
@@ -23,7 +24,7 @@ namespace Laba7
         private Vector3 CameraLoc = new(0, 0, -6);
         private Quaternion CameraRot = new(0, 0, 0, 1);
 
-        private float CSpeed = 7f;
+        private float CSpeed = 0.25f;
         private float MSensivity = 0.005f;
 
         private Point LastMouse;
@@ -71,7 +72,7 @@ namespace Laba7
             //MeshesToR.Add(Mesh.ExtractMeshFromObj("Bake.obj", new Bitmap("Bake.png")));
             //MeshesToR[1].inLocation += new Vector3(0, -4, 0);
 
-            CubesToR.Add(new CubicMesh(new(0,0,10), new(4,4,4), Color.Blue));
+            CubesToR.Add(new CubicMesh(new(0,0,-2), new(0.25f,0.25f,0.25f), Color.Blue));
 
 
             centerPoint = new(ScreenW / 2, ScreenH / 2);
@@ -96,7 +97,7 @@ namespace Laba7
             if (PressedKeys[Keys.A]) CameraLoc -= MoveRight;
             if (PressedKeys[Keys.S]) CameraLoc -= MoveForward;
             if (PressedKeys[Keys.D]) CameraLoc += MoveRight;
-            if (PressedKeys[Keys.Escape]) Environment.Exit(52);
+            if (PressedKeys[Keys.Escape]) Environment.Exit(rnd.Next(2) == 0 ? 52 : 67);
         }
 
         private void MouseMove(object sender, EventArgs e)
@@ -163,8 +164,6 @@ namespace Laba7
             Vector3 cameraLook = Vector3.Transform(new(1, 0, 0), CameraRot);
 
             foreach (var cmesh in CubesToR) { 
-                SolidBrush bruh = new SolidBrush(cmesh.col);
-                Pen penis = new Pen(cmesh.col);
 
                 foreach (var poly in cmesh.Walls) {
                     Vector3 vc1 = Renderer.ApplyTrans(poly.Item1, cmesh.loc - CameraLoc, new(0, 0, 0, 1), ReverseCameraRot);
@@ -190,14 +189,17 @@ namespace Laba7
                     if (VertBehind > 0) {
 
                         if (VertBehind == 3) {
-                            Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(outverts[0].vec, inverts[0], NearPlane);
-                            Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(outverts[2].vec, inverts[0], NearPlane);
+                            int sum = (outverts[0].ind + outverts[1].ind + outverts[2].ind);
+                            byte numa = sum == 7 ? (byte)0 : (byte)(sum/3 - 1);
+
+                            Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(outverts[(numa+1)%3].vec, inverts[0], NearPlane);
+                            Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(outverts[(numa+2)%3].vec, inverts[0], NearPlane);
 
                             pc1 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
                             pc2 = Renderer.ProjectPoint(inverts[0], ScreenW, ScreenH, f);
                             pc3 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
 
-                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, inverts[0].Z, newVec1.Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                            Renderer.DrawTextTriangleWC(e.Graphics, pc1, pc2, pc3, newVec1.Z, inverts[0].Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
                         } else if (VertBehind == 2) {
                             if (outverts[0].ind == 2 && outverts[1].ind == 3) {
                                 (inverts[0], inverts[1]) = (inverts[1], inverts[0]);
@@ -208,14 +210,14 @@ namespace Laba7
 
                             pc1 = Renderer.ProjectPoint(inverts[0], ScreenW, ScreenH, f);
                             pc2 = Renderer.ProjectPoint(inverts[1], ScreenW, ScreenH, f);
-                            pc3 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
-                            pc4 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
+                            pc3 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
+                            pc4 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
 
                             Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, inverts[0].Z, inverts[1].Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
                             Renderer.DrawTextTriangle(e.Graphics, pc1, pc4, pc3, inverts[0].Z, newVec1.Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
                         } else if (VertBehind == 1) {
                             byte index = outverts[0].ind;
-                            if (index > 2) index -= 2;
+                            if (index > 2) index -= 3;
 
                             Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(inverts[(index+1)%3], outverts[0].vec, NearPlane);
                             Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(inverts[(index+2)%3], outverts[0].vec, NearPlane);

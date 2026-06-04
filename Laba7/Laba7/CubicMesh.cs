@@ -42,14 +42,14 @@ namespace Laba7
 
             Walls[4] = (
                 new(pos.X + diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
-                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
+                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z - diag.Z),
                 new(pos.X + diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
-                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z - diag.Z));
+                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z + diag.Z));
 
             Walls[5] = (
-                new(pos.X - diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
-                new(pos.X - diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
                 new(pos.X - diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
+                new(pos.X - diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
+                new(pos.X - diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
                 new(pos.X - diag.X, pos.Y + diag.Y, pos.Z - diag.Z));
         }
     }
