@@ -179,58 +179,57 @@ namespace Laba7
                     int VertBehind = 0;
 
                     List<(Vector3 vec, byte ind)> outverts = [];
-                    List<Vector3> inverts = [];
+                    List<(Vector3 vec, byte ind)> inverts = [];
 
-                    if (vc1.Z < NearPlane) { VertBehind++; outverts.Add((vc1, 1)); } else { inverts.Add(vc1); }
-                    if (vc2.Z < NearPlane) { VertBehind++; outverts.Add((vc2, 2)); } else { inverts.Add(vc2); }
-                    if (vc3.Z < NearPlane) { VertBehind++; outverts.Add((vc3, 3)); } else { inverts.Add(vc3); }
-                    if (vc4.Z < NearPlane) { VertBehind++; outverts.Add((vc4, 4)); } else { inverts.Add(vc4); }
+                    if (vc1.Z < NearPlane) { VertBehind++; outverts.Add((vc1, 1)); } else { inverts.Add((vc1, 1)); }
+                    if (vc2.Z < NearPlane) { VertBehind++; outverts.Add((vc2, 2)); } else { inverts.Add((vc2, 2)); }
+                    if (vc3.Z < NearPlane) { VertBehind++; outverts.Add((vc3, 3)); } else { inverts.Add((vc3, 3)); }
+                    if (vc4.Z < NearPlane) { VertBehind++; outverts.Add((vc4, 4)); } else { inverts.Add((vc4, 4)); }
 
                     if (VertBehind > 0) {
 
                         if (VertBehind == 3) {
-                            int sum = (outverts[0].ind + outverts[1].ind + outverts[2].ind);
-                            byte numa = sum == 7 ? (byte)0 : (byte)(sum/3 - 1);
+                            byte numa = (byte)((inverts[0].ind)%3);
 
-                            Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(outverts[(numa+1)%3].vec, inverts[0], NearPlane);
-                            Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(outverts[(numa+2)%3].vec, inverts[0], NearPlane);
+                            Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(outverts[(numa+1)%3].vec, inverts[0].vec, NearPlane);
+                            Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(outverts[(numa+2)%3].vec, inverts[0].vec, NearPlane);
 
                             pc1 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
-                            pc2 = Renderer.ProjectPoint(inverts[0], ScreenW, ScreenH, f);
+                            pc2 = Renderer.ProjectPoint(inverts[0].vec, ScreenW, ScreenH, f);
                             pc3 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
 
-                            Renderer.DrawTextTriangleWC(e.Graphics, pc1, pc2, pc3, newVec1.Z, inverts[0].Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                            Renderer.DrawTextTriangleWC(e.Graphics, pc1, pc2, pc3, newVec1.Z, inverts[0].vec.Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
                         } else if (VertBehind == 2) {
-                            if (outverts[0].ind == 2 && outverts[1].ind == 3) {
+                            if ((outverts[0].ind == 2 && outverts[1].ind == 3) || (outverts[0].ind == 1 && outverts[1].ind == 4)) {
                                 (inverts[0], inverts[1]) = (inverts[1], inverts[0]);
                             }
 
-                            Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(outverts[0].vec, inverts[1], NearPlane);
-                            Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(outverts[1].vec, inverts[0], NearPlane);
+                            Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(outverts[0].vec, inverts[1].vec, NearPlane);
+                            Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(outverts[1].vec, inverts[0].vec, NearPlane);
 
-                            pc1 = Renderer.ProjectPoint(inverts[0], ScreenW, ScreenH, f);
-                            pc2 = Renderer.ProjectPoint(inverts[1], ScreenW, ScreenH, f);
+                            pc1 = Renderer.ProjectPoint(inverts[0].vec, ScreenW, ScreenH, f);
+                            pc2 = Renderer.ProjectPoint(inverts[1].vec, ScreenW, ScreenH, f);
                             pc3 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
                             pc4 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
 
-                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, inverts[0].Z, inverts[1].Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
-                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc4, pc3, inverts[0].Z, newVec1.Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, inverts[0].vec.Z, inverts[1].vec.Z, newVec1.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc4, pc3, inverts[0].vec.Z, newVec2.Z, newVec1.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
                         } else if (VertBehind == 1) {
                             byte index = outverts[0].ind;
                             if (index > 2) index -= 3;
 
-                            Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(inverts[(index+1)%3], outverts[0].vec, NearPlane);
-                            Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(inverts[(index+2)%3], outverts[0].vec, NearPlane);
+                            Vector3 newVec1 = Renderer.IntersectPlaneWithoutText(inverts[(index+1)%3].vec, outverts[0].vec, NearPlane);
+                            Vector3 newVec2 = Renderer.IntersectPlaneWithoutText(inverts[(index+2)%3].vec, outverts[0].vec, NearPlane);
 
-                            pc1 = Renderer.ProjectPoint(inverts[(index+1)%3], ScreenW, ScreenH, f);
-                            pc2 = Renderer.ProjectPoint(inverts[index], ScreenW, ScreenH, f);
-                            pc3 = Renderer.ProjectPoint(inverts[(index+2)%3], ScreenW, ScreenH, f);
+                            pc1 = Renderer.ProjectPoint(inverts[(index+1)%3].vec, ScreenW, ScreenH, f);
+                            pc2 = Renderer.ProjectPoint(inverts[index].vec, ScreenW, ScreenH, f);
+                            pc3 = Renderer.ProjectPoint(inverts[(index+2)%3].vec, ScreenW, ScreenH, f);
                             pc4 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
                             Vector2 pc5 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
 
-                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, inverts[(index+1)%3].Z, inverts[index].Z, inverts[(index+2)%3].Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
-                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc5, pc4, inverts[(index+1)%3].Z, newVec1.Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
-                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc4, pc3, inverts[(index+1)%3].Z, newVec2.Z, inverts[(index+2)%3].Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col, true);
+                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, inverts[(index+1)%3].vec.Z, inverts[index].vec.Z, inverts[(index+2)%3].vec.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc5, pc4, inverts[(index+1)%3].vec.Z, newVec1.Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                            Renderer.DrawTextTriangle(e.Graphics, pc1, pc4, pc3, inverts[(index+1)%3].vec.Z, newVec2.Z, inverts[(index+2)%3].vec.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col, true);
                         }
 
                         continue;
