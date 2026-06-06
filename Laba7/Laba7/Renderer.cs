@@ -8,7 +8,8 @@ namespace Laba7
 {
     internal class Renderer
     {
-        private static float cuntSize = 0.004f;
+        private static float cuntSize = 0.04f;
+
         public static Vector3 ApplyTrans(Vector3 vert, Vector3 location, Vector3 axis, float ang) {
             Quaternion rotator = Quaternion.CreateFromAxisAngle(axis, ang);
             vert = Vector3.Transform(vert, rotator);
@@ -49,7 +50,7 @@ namespace Laba7
             return new Vector3(w1, w2, w3);
         }
 
-        public static void DrawTextTriangle(Graphics g, Vector2 p1, Vector2 p2, Vector2 p3, Vector2 uv1, Vector2 uv2, Vector2 uv3, float z1, float z2, float z3, float[] zBuff, byte[] texture, int textureW, int textureH, int textureStride, byte[] pixelBuff, int ScreenW, int ScreenH) {
+        public static void DrawTextTriangle(Graphics g, Vector2 p1, Vector2 p2, Vector2 p3, Vector2 uv1, Vector2 uv2, Vector2 uv3, float z1, float z2, float z3, float[] zBuff, byte[] texture, int textureW, int textureH, int textureStride, byte[] pixelBuff, int ScreenW, int ScreenH, bool kos = false) {
             int minX = Math.Max(0, (int)Math.Floor(Math.Min(p1.X, Math.Min(p2.X, p3.X))));
             int maxX = Math.Min(ScreenW-1, (int)Math.Ceiling(Math.Max(p1.X, Math.Max(p2.X, p3.X))));
             int minY = Math.Max(0, (int)Math.Floor(Math.Min(p1.Y, Math.Min(p2.Y, p3.Y))));
@@ -134,7 +135,7 @@ namespace Laba7
                             bool blacked = kostil ? Flash.X <= cuntSize : (Flash.X <= cuntSize || Flash.Z <= cuntSize);
 
                             int index = (y*ScreenW + x) * 4;
-                            pixelBuff[index + 3] = blacked ? Color.Black.A : col.A;
+                            pixelBuff[index + 3] = (blacked ? Color.Black.A : col.A);
                             pixelBuff[index + 2] = blacked ? Color.Black.R : col.R;
                             pixelBuff[index + 1] = blacked ? Color.Black.G : col.G;
                             pixelBuff[index + 0] = blacked ? Color.Black.B : col.B;
@@ -174,7 +175,7 @@ namespace Laba7
                             bool blacked = Flash.X <= cuntSize || Flash.Y <= cuntSize || Flash.Z <= cuntSize;
 
                             int index = (y*ScreenW + x) * 4;
-                            pixelBuff[index + 3] = blacked ? Color.Black.A : col.A;
+                            pixelBuff[index + 3] = (blacked ? Color.Black.A : col.A);
                             pixelBuff[index + 2] = blacked ? Color.Black.R : col.R;
                             pixelBuff[index + 1] = blacked ? Color.Black.G : col.G;
                             pixelBuff[index + 0] = blacked ? Color.Black.B : col.B;

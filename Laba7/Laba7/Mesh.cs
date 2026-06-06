@@ -13,6 +13,7 @@ namespace Laba7
 
         public Vector3 inLocation = new Vector3(0, 0, 0);
         public Vector3 location = new Vector3(0,0,0);
+        public float size = 1.0f;
 
         public Quaternion rotation = Quaternion.CreateFromAxisAngle(new Vector3(1,0,0), 0);
 
@@ -20,8 +21,9 @@ namespace Laba7
         public int TextureW;
         public int TextureH;
         public int TextureStride;
+        public string Name = " ";
 
-        public static Mesh ExtractMeshFromObj(string path, Bitmap texture)
+        public static Mesh ExtractMeshFromObj(string path, Bitmap texture, float s)
         {
             Mesh mesh = new();
 
@@ -49,9 +51,9 @@ namespace Laba7
                     string[] parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
                     vert.Add(new Vector3(
-                        float.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture),
-                        float.Parse(parts[2], System.Globalization.CultureInfo.InvariantCulture),
-                        float.Parse(parts[3], System.Globalization.CultureInfo.InvariantCulture)));
+                        float.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture)*s,
+                        float.Parse(parts[2], System.Globalization.CultureInfo.InvariantCulture)*s,
+                        float.Parse(parts[3], System.Globalization.CultureInfo.InvariantCulture)*s));
                 }
                 else if (line.StartsWith("vt "))
                 {
@@ -83,6 +85,7 @@ namespace Laba7
                 }
             }
 
+            mesh.size = s;
             return mesh;
         }
     }

@@ -10,21 +10,26 @@ namespace Laba7
 
         Random rnd = new Random();
 
+        private float Radisu = 0.1f;
+
         private Dictionary<Keys, bool> PressedKeys = new()
         {
             { Keys.W, false },
             { Keys.A, false },
             { Keys.S, false },
             { Keys.D, false },
+            { Keys.Space, false },
+            { Keys.ShiftKey, false },
             { Keys.Escape, false }
         };
 
         private float f = 500f;
 
-        private Vector3 CameraLoc = new(0, 0, -6);
+        private Vector3 CameraLoc = new(0, 0, 0);
         private Quaternion CameraRot = new(0, 0, 0, 1);
 
         private float CSpeed = 0.25f;
+        private float SMul = 5;
         private float MSensivity = 0.005f;
 
         private Point LastMouse;
@@ -51,7 +56,7 @@ namespace Laba7
 
         public bool NearestNigga = true;
 
-        public float NearPlane = 0.5f;
+        public float NearPlane = 0.05f;
 
         public Form1()
         {
@@ -71,8 +76,14 @@ namespace Laba7
             //MeshesToR[0].rotation *= Quaternion.CreateFromAxisAngle(new Vector3(0, 1, 0), -30f * (float)Math.PI / 180f);
             //MeshesToR.Add(Mesh.ExtractMeshFromObj("Bake.obj", new Bitmap("Bake.png")));
             //MeshesToR[1].inLocation += new Vector3(0, -4, 0);
+            //MeshesToR.Add(Mesh.ExtractMeshFromObj("untitled.obj", new Bitmap("uno.png"), 1));
+            //MeshesToR[0].inLocation += new Vector3(0, 0, -7);
+            //MeshesToR.Add(Mesh.ExtractMeshFromObj("Car.obj", new Bitmap("CarTexture.png"), 0.3f));
+            //MeshesToR[1].location += new Vector3(-0.5f, 0, -6);
+            //MeshesToR[1].rotation *= Quaternion.CreateFromAxisAngle(new Vector3(0, 1, 0), -210f * (float)Math.PI / 180f);
+            //MeshesToR[1].Name = "car";
 
-            CubesToR.Add(new CubicMesh(new(0,0,-2), new(0.25f,0.25f,0.25f), Color.Blue));
+            CubesToR.Add(new CubicMesh(new(0,-1,0), new(5f,0.25f,5f), Color.Aquamarine));
 
 
             centerPoint = new(ScreenW / 2, ScreenH / 2);
@@ -90,14 +101,30 @@ namespace Laba7
 
         private void Form1_HandleKeys(object sender, EventArgs e)
         {
-            Vector3 MoveForward = Vector3.Transform(new(0, 0, CSpeed / 10), CameraRot);
-            Vector3 MoveRight = Vector3.Transform(new(CSpeed / 10, 0, 0), CameraRot);
+            Vector3 MoveForward = (PressedKeys[Keys.ShiftKey] ? SMul : 1 )*Vector3.Transform(new(0, 0, CSpeed / 10), CameraRot);
+            Vector3 MoveRight = (PressedKeys[Keys.ShiftKey] ? SMul : 1 )*Vector3.Transform(new(CSpeed / 10, 0, 0), CameraRot);
 
-            if (PressedKeys[Keys.W]) CameraLoc += MoveForward;
-            if (PressedKeys[Keys.A]) CameraLoc -= MoveRight;
-            if (PressedKeys[Keys.S]) CameraLoc -= MoveForward;
-            if (PressedKeys[Keys.D]) CameraLoc += MoveRight;
+            if (PressedKeys[Keys.W]) TravelTo(MoveForward);
+            if (PressedKeys[Keys.A]) TravelTo(-MoveRight);
+            if (PressedKeys[Keys.S]) TravelTo(-MoveForward);
+            if (PressedKeys[Keys.D]) TravelTo(MoveRight);
             if (PressedKeys[Keys.Escape]) Environment.Exit(rnd.Next(2) == 0 ? 52 : 67);
+        }
+
+        private void TravelTo(Vector3 move) {
+            foreach (var cube in CubesToR) { 
+                Vector3 goida = -2*cube.loc+CameraLoc+move;
+                if (Math.Abs(goida.X)-Radisu <= cube.fatness.X && Math.Abs(goida.Y)-Radisu <= cube.fatness.Y && Math.Abs(goida.Z)-Radisu <= cube.fatness.Z) {
+                    (float val, byte num) huy;
+                    if ((Math.Abs(goida.X)-Radisu)*cube.Afatness.X > (Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y && (Math.Abs(goida.X)-Radisu)*cube.Afatness.X > (Math.Abs(goida.Z)-Radisu)*cube.Afatness.Z) move.X += Math.Sign(goida.X)*(cube.fatness.X-Math.Abs(goida.X)+Radisu);
+                    else if ((Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y > (Math.Abs(goida.X)-Radisu)*cube.Afatness.X && (Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y > (Math.Abs(goida.Z)-Radisu)*cube.Afatness.Z) move.Y += Math.Sign(goida.Y)*(cube.fatness.Y-Math.Abs(goida.Y)+Radisu);
+                    else move.Z += Math.Sign(goida.Z)*(cube.fatness.Z-Math.Abs(goida.Z)+Radisu);
+
+
+                }
+            }
+
+            CameraLoc += move;
         }
 
         private void MouseMove(object sender, EventArgs e)
