@@ -118,45 +118,17 @@ namespace Laba7
             float iz2 = 1 / z2;
             float iz3 = 1 / z3;
 
-            Parallel.For(minY, maxY + 1, y =>
-            {
-                for (int x = minX; x < maxX; x++)
-                {
-                    float px = x + 0.5f; float py = y + 0.5f;
+            //Vector3 f00 = BaryAllen(0, 0, p1, p2, p3);
+            //Vector3 f10 = BaryAllen(1, 0, p1, p2, p3);
+            //Vector3 f01 = BaryAllen(0, 1, p1, p2, p3);
 
-                    Vector3 Flash = BaryAllen(px, py, p1, p2, p3);
+            //float dxX = f10.X - f00.X;
+            //float dyX = f01.X - f00.X;
+            //float maxDistX = (float)Math.Sqrt(dxX * dxX + dyX * dyX);
 
-                    if (Flash.X >= 0 && Flash.Y >= 0 && Flash.Z >= 0)
-                    {
-                        float InterpInvZ = Flash.X * iz1 + Flash.Y * iz2 + Flash.Z * iz3;
-
-                        if (InterpInvZ > zBuff[x + y*ScreenW])
-                        {
-                            bool blacked = kostil ? Flash.X <= cuntSize : (Flash.X <= cuntSize || Flash.Z <= cuntSize);
-
-                            int index = (y*ScreenW + x) * 4;
-                            pixelBuff[index + 3] = (blacked ? Color.Black.A : col.A);
-                            pixelBuff[index + 2] = blacked ? Color.Black.R : col.R;
-                            pixelBuff[index + 1] = blacked ? Color.Black.G : col.G;
-                            pixelBuff[index + 0] = blacked ? Color.Black.B : col.B;
-
-                            zBuff[x + y*ScreenW] = InterpInvZ;
-                        }
-                    }
-                }
-            });
-        }
-
-        public static void DrawTextTriangleWC(Graphics g, Vector2 p1, Vector2 p2, Vector2 p3, float z1, float z2, float z3, float[] zBuff, byte[] pixelBuff, int ScreenW, int ScreenH, Color col)
-        {
-            int minX = Math.Max(0, (int)Math.Floor(Math.Min(p1.X, Math.Min(p2.X, p3.X))));
-            int maxX = Math.Min(ScreenW - 1, (int)Math.Ceiling(Math.Max(p1.X, Math.Max(p2.X, p3.X))));
-            int minY = Math.Max(0, (int)Math.Floor(Math.Min(p1.Y, Math.Min(p2.Y, p3.Y))));
-            int maxY = Math.Min(ScreenH - 1, (int)Math.Ceiling(Math.Max(p1.Y, Math.Max(p2.Y, p3.Y))));
-
-            float iz1 = 1 / z1;
-            float iz2 = 1 / z2;
-            float iz3 = 1 / z3;
+            //float dxZ = f10.Z - f00.Z;
+            //float dyZ = f01.Z - f00.Z;
+            //float maxDistZ = (float)Math.Sqrt(dxZ * dxZ + dyZ * dyZ);
 
             Parallel.For(minY, maxY + 1, y =>
             {
@@ -172,13 +144,13 @@ namespace Laba7
 
                         if (InterpInvZ > zBuff[x + y*ScreenW])
                         {
-                            bool blacked = Flash.X <= cuntSize || Flash.Y <= cuntSize || Flash.Z <= cuntSize;
+                            //bool blacked = kostil ? Flash.X <= maxDistX : (Flash.X <= maxDistX || Flash.Z <= maxDistZ);
 
                             int index = (y*ScreenW + x) * 4;
-                            pixelBuff[index + 3] = (blacked ? Color.Black.A : col.A);
-                            pixelBuff[index + 2] = blacked ? Color.Black.R : col.R;
-                            pixelBuff[index + 1] = blacked ? Color.Black.G : col.G;
-                            pixelBuff[index + 0] = blacked ? Color.Black.B : col.B;
+                            pixelBuff[index + 3] = col.A;
+                            pixelBuff[index + 2] = col.R;
+                            pixelBuff[index + 1] = col.G;
+                            pixelBuff[index + 0] = col.B;
 
                             zBuff[x + y*ScreenW] = InterpInvZ;
                         }
@@ -186,6 +158,62 @@ namespace Laba7
                 }
             });
         }
+
+        //public static void DrawTextTriangleWC(Graphics g, Vector2 p1, Vector2 p2, Vector2 p3, float z1, float z2, float z3, float[] zBuff, byte[] pixelBuff, int ScreenW, int ScreenH, Color col)
+        //{
+        //    int minX = Math.Max(0, (int)Math.Floor(Math.Min(p1.X, Math.Min(p2.X, p3.X))));
+        //    int maxX = Math.Min(ScreenW - 1, (int)Math.Ceiling(Math.Max(p1.X, Math.Max(p2.X, p3.X))));
+        //    int minY = Math.Max(0, (int)Math.Floor(Math.Min(p1.Y, Math.Min(p2.Y, p3.Y))));
+        //    int maxY = Math.Min(ScreenH - 1, (int)Math.Ceiling(Math.Max(p1.Y, Math.Max(p2.Y, p3.Y))));
+
+        //    float iz1 = 1 / z1;
+        //    float iz2 = 1 / z2;
+        //    float iz3 = 1 / z3;
+
+        //    Vector3 f00 = BaryAllen(0, 0, p1, p2, p3);
+        //    Vector3 f10 = BaryAllen(1, 0, p1, p2, p3);
+        //    Vector3 f01 = BaryAllen(0, 1, p1, p2, p3);
+
+        //    float dxX = f10.X - f00.X;
+        //    float dyX = f01.X - f00.X;
+        //    float maxDistX = (float)Math.Sqrt(dxX*dxX + dyX*dyX);
+
+        //    float dxZ = f10.Z - f00.Z;
+        //    float dyZ = f01.Z - f00.Z;
+        //    float maxDistZ = (float)Math.Sqrt(dxZ*dxZ + dyZ*dyZ);
+
+        //    float dxY = f10.Y - f00.Y;
+        //    float dyY = f01.Y - f00.Y;
+        //    float maxDistY = (float)Math.Sqrt(dxY*dxY + dyY*dyY);
+
+        //    for (int y = minY; y < maxY; y++)
+        //    {
+        //        for (int x = minX; x < maxX; x++)
+        //        {
+        //            float px = x + 0.5f; float py = y + 0.5f;
+
+        //            Vector3 Flash = BaryAllen(px, py, p1, p2, p3);
+
+        //            if (Flash.X >= 0 && Flash.Y >= 0 && Flash.Z >= 0)
+        //            {
+        //                float InterpInvZ = Flash.X * iz1 + Flash.Y * iz2 + Flash.Z * iz3;
+
+        //                if (InterpInvZ > zBuff[x + y*ScreenW])
+        //                {
+        //                    bool blacked = Flash.X <= maxDistX || Flash.Y <= maxDistY || Flash.Z <= maxDistZ;
+
+        //                    int index = (y*ScreenW + x) * 4;
+        //                    pixelBuff[index + 3] = (blacked ? Color.Black.A : col.A);
+        //                    pixelBuff[index + 2] = blacked ? Color.Black.R : col.R;
+        //                    pixelBuff[index + 1] = blacked ? Color.Black.G : col.G;
+        //                    pixelBuff[index + 0] = blacked ? Color.Black.B : col.B;
+
+        //                    zBuff[x + y*ScreenW] = InterpInvZ;
+        //                }
+        //            }
+        //        }
+        //    }
+        //}
 
         public static (Vector3, Vector2) IntersectPlane(Vector3 InVert, Vector3 OutVert, Vector2 InUV, Vector2 OutUV, float nearplane) { 
             float t = (nearplane - InVert.Z)/(OutVert.Z - InVert.Z);

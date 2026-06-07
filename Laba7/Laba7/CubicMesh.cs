@@ -18,40 +18,40 @@ namespace Laba7
             Afatness = new Vector3(1/diag.X, 1/diag.Y, 1/diag.Z);
 
             Walls[0] = (
-                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
-                new(pos.X - diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
-                new(pos.X - diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
-                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z + diag.Z));
+                new( diag.X,  diag.Y, diag.Z),
+                new(-diag.X,  diag.Y, diag.Z),
+                new(-diag.X, -diag.Y, diag.Z),
+                new( diag.X, -diag.Y, diag.Z));
 
             Walls[1] = (
-                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z - diag.Z),
-                new(pos.X - diag.X, pos.Y + diag.Y, pos.Z - diag.Z),
-                new(pos.X - diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
-                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z - diag.Z));
+                new( diag.X,  diag.Y,  -diag.Z),
+                new(-diag.X,  diag.Y,  -diag.Z),
+                new(-diag.X, -diag.Y,  -diag.Z),
+                new( diag.X, -diag.Y,  -diag.Z));
 
             Walls[2] = (
-                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
-                new(pos.X - diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
-                new(pos.X - diag.X, pos.Y + diag.Y, pos.Z - diag.Z),
-                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z - diag.Z));
+                new( diag.X,  diag.Y,   diag.Z),
+                new(-diag.X,  diag.Y,   diag.Z),
+                new(-diag.X,  diag.Y,  -diag.Z),
+                new( diag.X,  diag.Y,  -diag.Z));
 
             Walls[3] = (
-                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
-                new(pos.X - diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
-                new(pos.X - diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
-                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z - diag.Z));
+                new( diag.X, -diag.Y,   diag.Z),
+                new(-diag.X, -diag.Y,   diag.Z),
+                new(-diag.X, -diag.Y,  -diag.Z),
+                new( diag.X, -diag.Y,  -diag.Z));
 
             Walls[4] = (
-                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
-                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
-                new(pos.X + diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
-                new(pos.X + diag.X, pos.Y + diag.Y, pos.Z - diag.Z));
+                new( diag.X,  diag.Y,   diag.Z),
+                new( diag.X, -diag.Y,   diag.Z),
+                new( diag.X, -diag.Y,  -diag.Z),
+                new( diag.X,  diag.Y,  -diag.Z));
 
             Walls[5] = (
-                new(pos.X - diag.X, pos.Y + diag.Y, pos.Z + diag.Z),
-                new(pos.X - diag.X, pos.Y - diag.Y, pos.Z + diag.Z),
-                new(pos.X - diag.X, pos.Y - diag.Y, pos.Z - diag.Z),
-                new(pos.X - diag.X, pos.Y + diag.Y, pos.Z - diag.Z));
+                new(-diag.X,  diag.Y,   diag.Z),
+                new(-diag.X, -diag.Y,   diag.Z),
+                new(-diag.X, -diag.Y,  -diag.Z),
+                new(-diag.X,  diag.Y,  -diag.Z));
         }
     }
 }
