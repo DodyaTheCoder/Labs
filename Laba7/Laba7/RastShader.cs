@@ -8,19 +8,10 @@ namespace Laba7
 {
     [GeneratedComputeShaderDescriptor]
     [ThreadGroupSize(DefaultThreadGroupSizes.XY)]
-    internal readonly partial struct RastShader : IComputeShader
+    internal readonly partial struct RastShader(ReadWriteTexture2D<float> zBuff, ReadWriteTexture2D<uint> pixelBuff, Float2 p1, Float2 p2, Float2 p3, float z1, float z2, float z3, uint col, int ScreenW, int ScreenH) : IComputeShader
     {
-        public readonly ReadWriteTexture2D<float> zBuff;
-        public readonly ReadWriteTexture2D<uint> pixelBuff;
 
-        public readonly Float2 p1, p2, p3;
-        public readonly float iz1, iz2, iz3;
-        public readonly uint col;
-
-        public readonly int ScreenW;
-        public readonly int ScreenH;
-
-        public static Float3 BaryAllen(float x, float y, Float2 a, Float2 b, Float2 c) {
+        private Float3 BaryAllen(float x, float y, Float2 a, Float2 b, Float2 c) {
             float d = (b.X - c.X)*(a.Y - c.Y) - (b.Y-c.Y)*(a.X-c.X);
 
             float w1 = ((b.X - c.X)*(y - c.Y) - (b.Y-c.Y)*(x-c.X))/d;
@@ -31,6 +22,12 @@ namespace Laba7
         }
 
         public void Execute() {
+            if (ThreadIds.X >= ScreenW || ThreadIds.Y >= ScreenH) return;
+
+            float iz1 = 1.0f / z1;
+            float iz2 = 1.0f / z2;
+            float iz3 = 1.0f / z3;
+
             int x = ThreadIds.X;
             int y = ThreadIds.Y;
 
@@ -45,9 +42,9 @@ namespace Laba7
                 if (InterpInvZ > zBuff[ThreadIds.XY])
                 {
 
-                    pixelBuff[ThreadIds.XY] = col;
+                    pixelBuff[x, y] = col;
 
-                    zBuff[ThreadIds.XY] = InterpInvZ;
+                    zBuff[x, y] = InterpInvZ;
                 }
             }
         }

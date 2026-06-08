@@ -47,8 +47,6 @@ namespace Laba7
         SolidBrush bruh = new SolidBrush(Color.Black);
 
         private GraphicsDevice dev;
-        private ReadWriteTexture2D<float> gpuDBuff;
-        private ReadWriteTexture2D<uint> gpuPBuff;
 
         private Point LastMouse;
 
@@ -90,8 +88,7 @@ namespace Laba7
             pixelBuff = new byte[frameBuff.Width * frameBuff.Height * 4];
             depthBuff = new float[frameBuff.Width * frameBuff.Height];
 
-            gpuDBuff = dev.AllocateReadWriteTexture2D<float>(ScreenW, ScreenH);
-            gpuPBuff = dev.AllocateReadWriteTexture2D<uint>(ScreenW, ScreenH);
+            dev = GraphicsDevice.GetDefault();
 
             //MeshesToR.Add(Mesh.ExtractMeshFromObj("Car.obj", new Bitmap("CarTexture.png")));
             //MeshesToR[0].inLocation += new Vector3(0, 0, -3);
@@ -243,14 +240,17 @@ namespace Laba7
                 (p1.X <= 0 && p2.X <= 0 && p3.X <= 0 && p4.X <= 0 || p1.X >= ScreenW && p2.X >= ScreenW && p3.X >= ScreenW && p4.X >= ScreenW || p1.Y <= 0 && p2.Y <= 0 && p3.Y <= 0 && p4.Y <= 0 || p1.Y >= ScreenH && p2.Y >= ScreenH && p3.Y >= ScreenH && p4.Y >= ScreenH);
         }
 
-      
+        private static uint ColorToUint(Color col) {
+            return ((uint)col.A << 24 | (uint)col.R << 16 | (uint)col.G << 8 | (uint)col.B);
+        }
 
         private void Form1_Paint(object sender, PaintEventArgs e)
         {
-            //MeshesToR[0].rotation *= basicRot;
+            using ReadWriteTexture2D<float> gpuDBuff = dev.AllocateReadWriteTexture2D<float>(ScreenW, ScreenH);
+            using ReadWriteTexture2D<uint> gpuPBuff = dev.AllocateReadWriteTexture2D<uint>(ScreenW, ScreenH);
 
             Array.Clear(pixelBuff, 0, pixelBuff.Length);
-            Array.Clear(depthBuff, 0, depthBuff.Length);
+            //Array.Clear(depthBuff, 0, depthBuff.Length);
 
             Quaternion ReverseCameraRot = Quaternion.Inverse(CameraRot);
             Vector3 cameraLook = Vector3.Transform(new(1, 0, 0), CameraRot);
@@ -266,10 +266,10 @@ namespace Laba7
                         Vector3 vc3 = Renderer.ApplyTrans(poly.Item3, cmesh.loc - CameraLoc, rot, ReverseCameraRot);
                         Vector3 vc4 = Renderer.ApplyTrans(poly.Item4, cmesh.loc - CameraLoc, rot, ReverseCameraRot);
 
-                        Vector2 pc1;
-                        Vector2 pc2;
-                        Vector2 pc3;
-                        Vector2 pc4;
+                        Float2 pc1;
+                        Float2 pc2;
+                        Float2 pc3;
+                        Float2 pc4;
 
                         int VertBehind = 0;
 
@@ -293,7 +293,7 @@ namespace Laba7
                                 pc2 = Renderer.ProjectPoint(inverts[0].vec, ScreenW, ScreenH, f);
                                 pc3 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
 
-                                Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, newVec1.Z, inverts[0].vec.Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                                dev.For(ScreenW, ScreenH, new RastShader(gpuDBuff, gpuPBuff, pc1, pc2, pc3, newVec1.Z, inverts[0].vec.Z, newVec2.Z, ColorToUint(cmesh.col), ScreenW, ScreenH));
                             } else if (VertBehind == 2) {
                                 if ((outverts[0].ind == 2 && outverts[1].ind == 3) || (outverts[0].ind == 1 && outverts[1].ind == 4)) {
                                     (inverts[0], inverts[1]) = (inverts[1], inverts[0]);
@@ -307,8 +307,8 @@ namespace Laba7
                                 pc3 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
                                 pc4 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
 
-                                Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, inverts[0].vec.Z, inverts[1].vec.Z, newVec1.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
-                                Renderer.DrawTextTriangle(e.Graphics, pc1, pc4, pc3, inverts[0].vec.Z, newVec2.Z, newVec1.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+                                dev.For(ScreenW, ScreenH, new RastShader(gpuDBuff, gpuPBuff, pc1, pc2, pc3, inverts[0].vec.Z, inverts[1].vec.Z, newVec1.Z, ColorToUint(cmesh.col), ScreenW, ScreenH));
+                                dev.For(ScreenW, ScreenH, new RastShader(gpuDBuff, gpuPBuff, pc1, pc4, pc3, inverts[0].vec.Z, newVec2.Z, newVec1.Z, ColorToUint(cmesh.col), ScreenW, ScreenH));
                             } else if (VertBehind == 1) {
                                 byte index = outverts[0].ind;
                                 if (index > 2) index -= 3;
@@ -320,11 +320,11 @@ namespace Laba7
                                 pc2 = Renderer.ProjectPoint(inverts[index].vec, ScreenW, ScreenH, f);
                                 pc3 = Renderer.ProjectPoint(inverts[(index+2)%3].vec, ScreenW, ScreenH, f);
                                 pc4 = Renderer.ProjectPoint(newVec2, ScreenW, ScreenH, f);
-                                Vector2 pc5 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
+                                Float2 pc5 = Renderer.ProjectPoint(newVec1, ScreenW, ScreenH, f);
 
-                                Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, inverts[(index+1)%3].vec.Z, inverts[index].vec.Z, inverts[(index+2)%3].vec.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
-                                Renderer.DrawTextTriangle(e.Graphics, pc1, pc5, pc4, inverts[(index+1)%3].vec.Z, newVec1.Z, newVec2.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
-                                Renderer.DrawTextTriangle(e.Graphics, pc1, pc4, pc3, inverts[(index+1)%3].vec.Z, newVec2.Z, inverts[(index+2)%3].vec.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col, true);
+                                dev.For(ScreenW, ScreenH, new RastShader(gpuDBuff, gpuPBuff, pc1, pc2, pc3, inverts[(index+1)%3].vec.Z, inverts[index].vec.Z, inverts[(index+2)%3].vec.Z, ColorToUint(cmesh.col), ScreenW, ScreenH));
+                                dev.For(ScreenW, ScreenH, new RastShader(gpuDBuff, gpuPBuff, pc1, pc5, pc4, inverts[(index+1)%3].vec.Z, newVec1.Z, newVec2.Z, ColorToUint(cmesh.col), ScreenW, ScreenH));
+                                dev.For(ScreenW, ScreenH, new RastShader(gpuDBuff, gpuPBuff, pc1, pc4, pc3, inverts[(index+1)%3].vec.Z, newVec2.Z, inverts[(index+2)%3].vec.Z, ColorToUint(cmesh.col), ScreenW, ScreenH));
                             }
 
                             continue;
@@ -335,81 +335,18 @@ namespace Laba7
                         pc3 = Renderer.ProjectPoint(vc3, ScreenW, ScreenH, f);
                         pc4 = Renderer.ProjectPoint(vc4, ScreenW, ScreenH, f);
 
-                        Renderer.DrawTextTriangle(e.Graphics, pc1, pc2, pc3, vc1.Z, vc2.Z, vc3.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
-                        Renderer.DrawTextTriangle(e.Graphics, pc1, pc4, pc3, vc1.Z, vc4.Z, vc3.Z, depthBuff, pixelBuff, ScreenW, ScreenH, cmesh.col);
+
+                        dev.For(ScreenW, ScreenH, new RastShader(gpuDBuff, gpuPBuff, pc1, pc2, pc3, vc1.Z, vc2.Z, vc3.Z, ColorToUint(cmesh.col), ScreenW, ScreenH));
+                        dev.For(ScreenW, ScreenH, new RastShader(gpuDBuff, gpuPBuff, pc1, pc4, pc3, vc1.Z, vc4.Z, vc3.Z, ColorToUint(cmesh.col), ScreenW, ScreenH));
 
                         inverts.Clear();
                         outverts.Clear();
                     }
                 }
             }
+            Span<uint> pixelSpanUint = MemoryMarshal.Cast<byte, uint>(pixelBuff.AsSpan());
 
-            //foreach (var mesh in MeshesToR)
-            //{
-            //    foreach (var triag in mesh.Triangles)
-            //    {
-
-            //        Vector3 v1 = Renderer.ApplyTrans(triag.Item1 + mesh.inLocation, mesh.location - CameraLoc, mesh.rotation, ReverseCameraRot);
-            //        Vector3 v2 = Renderer.ApplyTrans(triag.Item2 + mesh.inLocation, mesh.location - CameraLoc, mesh.rotation, ReverseCameraRot);
-            //        Vector3 v3 = Renderer.ApplyTrans(triag.Item3 + mesh.inLocation, mesh.location - CameraLoc, mesh.rotation, ReverseCameraRot);
-
-            //        Vector2 p1 = Renderer.ProjectPoint(v1, ScreenW, ScreenH, f);
-            //        Vector2 p2 = Renderer.ProjectPoint(v2, ScreenW, ScreenH, f);
-            //        Vector2 p3 = Renderer.ProjectPoint(v3, ScreenW, ScreenH, f);
-
-            //        if (CheckForKostil(p1,p2,p3)) continue;
-
-            //        int VertBehind = 0;
-
-            //        if (v1.Z < NearPlane) VertBehind++;
-            //        if (v2.Z < NearPlane) VertBehind++;
-            //        if (v3.Z < NearPlane) VertBehind++;
-
-            //        if (VertBehind == 3) continue;
-            //        else if (VertBehind > 0)
-            //        {
-            //            List<(Vector3, Vector2)> verts = [(v1, triag.Item4), (v2, triag.Item5), (v3, triag.Item6)];
-
-            //            List<(Vector3 verts, Vector2 uv)> InVerts = verts.Where(v => v.Item1.Z >= NearPlane).ToList();
-            //            List<(Vector3 verts, Vector2 uv)> OutVerts = verts.Where(v => v.Item1.Z < NearPlane).ToList();
-
-            //            if (InVerts.Count == 1)
-            //            {
-            //                (Vector3 vert, Vector2 uv) newVert1 = Renderer.IntersectPlane(InVerts[0].verts, OutVerts[0].verts, InVerts[0].uv, OutVerts[0].uv, NearPlane);
-            //                (Vector3 vert, Vector2 uv) newVert2 = Renderer.IntersectPlane(InVerts[0].verts, OutVerts[1].verts, InVerts[0].uv, OutVerts[1].uv, NearPlane);
-
-            //                p1 = Renderer.ProjectPoint(InVerts[0].verts, ScreenW, ScreenH, f);
-            //                p2 = Renderer.ProjectPoint(newVert1.vert, ScreenW, ScreenH, f);
-            //                p3 = Renderer.ProjectPoint(newVert2.vert, ScreenW, ScreenH, f);
-
-            //                Renderer.DrawTextTriangle(e.Graphics, p1, p2, p3, InVerts[0].uv, newVert1.uv, newVert2.uv, InVerts[0].verts.Z, newVert1.vert.Z, newVert2.vert.Z, depthBuff, mesh.texture, mesh.TextureW, mesh.TextureH, mesh.TextureStride, pixelBuff, ScreenW, ScreenH);
-            //            }
-            //            else if (InVerts.Count == 2)
-            //            {
-            //                (Vector3 vert, Vector2 uv) newVert1 = Renderer.IntersectPlane(InVerts[0].verts, OutVerts[0].verts, InVerts[0].uv, OutVerts[0].uv, NearPlane);
-            //                (Vector3 vert, Vector2 uv) newVert2 = Renderer.IntersectPlane(InVerts[1].verts, OutVerts[0].verts, InVerts[1].uv, OutVerts[0].uv, NearPlane);
-
-            //                p1 = Renderer.ProjectPoint(InVerts[0].verts, ScreenW, ScreenH, f);
-            //                p2 = Renderer.ProjectPoint(InVerts[1].verts, ScreenW, ScreenH, f);
-            //                p3 = Renderer.ProjectPoint(newVert1.vert, ScreenW, ScreenH, f);
-
-            //                Renderer.DrawTextTriangle(e.Graphics, p1, p2, p3, InVerts[0].uv, InVerts[1].uv, newVert1.uv, InVerts[0].verts.Z, InVerts[1].verts.Z, newVert1.vert.Z, depthBuff, mesh.texture, mesh.TextureW, mesh.TextureH, mesh.TextureStride, pixelBuff, ScreenW, ScreenH);
-
-            //                p1 = Renderer.ProjectPoint(InVerts[1].verts, ScreenW, ScreenH, f);
-            //                p2 = Renderer.ProjectPoint(newVert2.vert, ScreenW, ScreenH, f);
-            //                p3 = Renderer.ProjectPoint(newVert1.vert, ScreenW, ScreenH, f);
-
-            //                Renderer.DrawTextTriangle(e.Graphics, p1, p2, p3, InVerts[1].uv, newVert2.uv, newVert1.uv, InVerts[1].verts.Z, newVert2.vert.Z, newVert1.vert.Z, depthBuff, mesh.texture, mesh.TextureW, mesh.TextureH, mesh.TextureStride, pixelBuff, ScreenW, ScreenH);
-
-            //            }
-
-            //            continue;
-            //        }
-
-
-            //        Renderer.DrawTextTriangle(e.Graphics, p1, p2, p3, triag.Item4, triag.Item5, triag.Item6, v1.Z, v2.Z, v3.Z, depthBuff, mesh.texture, mesh.TextureW, mesh.TextureH, mesh.TextureStride, pixelBuff, ScreenW, ScreenH);
-            //    }
-            //}
+            gpuPBuff.CopyTo(pixelSpanUint);
 
             BitmapData frameBuffData = frameBuff.LockBits(new Rectangle(0, 0, frameBuff.Width, frameBuff.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
 

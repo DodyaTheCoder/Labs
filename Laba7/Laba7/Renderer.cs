@@ -34,7 +34,7 @@ namespace Laba7
             return returner;
         }
 
-        public static Vector2 ProjectPoint(Vector3 point, int ScreenW, int ScreenH, float f) {
+        public static Float2 ProjectPoint(Vector3 point, int ScreenW, int ScreenH, float f) {
             int x = (int)(ScreenW/2 + (point.X/point.Z)*f);
             int y = (int)(ScreenH/2 - (point.Y/point.Z)*f);
 
