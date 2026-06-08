@@ -15,10 +15,10 @@ namespace Laba7
 
         private float g = 0.001f;
 
-        private int maxCoins = 1;
+        private int maxCoins = 2;
         private int coins = 0;
 
-        private float Radisu = 0.01f;
+        private float Radisu = 0.005f;
 
         private Dictionary<Keys, bool> PressedKeys = new()
         {
@@ -33,12 +33,11 @@ namespace Laba7
 
         private float f = 500f;
 
-        private Vector3 CameraLoc = new(1, 0.5f, 1);
+        private Vector3 CameraLoc = new(1, 0.1f, 1);
         private Quaternion CameraRot = new(0, 0, 0, 1);
 
         private Vector3 CSpeedV = new(0, 0, 0);
-
-        private float CSpeed = 0.025f;
+        private float CSpeed = 0.0025f;
         private float SMul = 5;
         private float MSensivity = 0.005f;
 
@@ -73,7 +72,7 @@ namespace Laba7
 
         public bool NearestNigga = true;
 
-        public float NearPlane = 0.005f;
+        public float NearPlane = 0.001f;
 
         public Form1()
         {
@@ -146,9 +145,6 @@ namespace Laba7
 
                 CSpeedV.X *= mul;
                 CSpeedV.Z *= mul;
-
-                
-                
             }
             TravelTo(CSpeedV);
         }
@@ -173,16 +169,65 @@ namespace Laba7
                         if (coins == maxCoins) Environment.Exit(rnd.Next(2) == 0 ? 52 : 67);
                         continue;
                     }
- 
-                    if (Math.Abs(goida.X)-Radisu < cube.fatness.X && Math.Abs(goida.Y)-Radisu < cube.fatness.Y && Math.Abs(goida.Z)-Radisu < cube.fatness.Z) {
 
-                        (float val, byte num) huy;
-                        if ((Math.Abs(goida.X)-Radisu)*cube.Afatness.X > (Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y && (Math.Abs(goida.X)-Radisu)*cube.Afatness.X > (Math.Abs(goida.Z)-Radisu)*cube.Afatness.Z) move.X += Math.Sign(goida.X)*(cube.fatness.X-Math.Abs(goida.X)+Radisu);
-                        else if ((Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y > (Math.Abs(goida.X)-Radisu)*cube.Afatness.X && (Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y > (Math.Abs(goida.Z)-Radisu)*cube.Afatness.Z) { move.Y += Math.Sign(goida.Y) * (cube.fatness.Y - Math.Abs(goida.Y) + Radisu); CSpeedV.Y = 0; }
-                        else move.Z += Math.Sign(goida.Z)*(cube.fatness.Z-Math.Abs(goida.Z)+Radisu);
+                    Vector3 bMin = cube.loc - cube.fatness;
+                    Vector3 bMax = cube.loc + cube.fatness;
 
+                    Vector3 targetPos = CameraLoc + move;
 
+                    float closestX = Math.Max(bMin.X, Math.Min(targetPos.X, bMax.X));
+                    float closestY = Math.Max(bMin.Y, Math.Min(targetPos.Y, bMax.Y));
+                    float closestZ = Math.Max(bMin.Z, Math.Min(targetPos.Z, bMax.Z));
+                    Vector3 closestPoint = new Vector3(closestX, closestY, closestZ);
+
+                    Vector3 penetrationVec = targetPos - closestPoint;
+                    float distance = penetrationVec.Length();
+
+                    if (distance < Radisu) {
+                        Vector3 collisionNormal;
+                        float penetrationDepth;
+                        if (distance > 0.0001f) {
+                            collisionNormal = Vector3.Normalize(penetrationVec);
+                            penetrationDepth = Radisu - distance;
+                        } else {
+
+                            float dstLeft = targetPos.X - bMin.X;
+                            float dstRight = bMax.X - targetPos.X;
+                            float dstBottom = targetPos.Y - bMin.Y;
+                            float dstTop = bMax.Y - targetPos.Y;
+                            float dstBack = targetPos.Z - bMin.Z;
+                            float dstFront = bMax.Z - targetPos.Z;
+
+                            float minDst = dstLeft;
+                            collisionNormal = new Vector3(-1, 0, 0);
+
+                            if (dstRight < minDst) { minDst = dstRight; collisionNormal = new Vector3(1, 0, 0); }
+                            if (dstBottom < minDst) { minDst = dstBottom; collisionNormal = new Vector3(0, -1, 0); }
+                            if (dstTop < minDst) { minDst = dstTop; collisionNormal = new Vector3(0, 1, 0); }
+                            if (dstBack < minDst) { minDst = dstBack; collisionNormal = new Vector3(0, 0, -1); }
+                            if (dstFront < minDst) { minDst = dstFront; collisionNormal = new Vector3(0, 0, 1); }
+
+                            penetrationDepth = minDst + Radisu;
+                            continue;
+                        }
+
+                        move += collisionNormal*penetrationDepth;
+
+                        if (Math.Abs(collisionNormal.Y) > 0.7f)
+                        {
+                            CSpeedV.Y = 0;
+                        }
                     }
+
+                    //if (Math.Abs(goida.X)-Radisu <= cube.fatness.X && Math.Abs(goida.Y)-Radisu <= cube.fatness.Y && Math.Abs(goida.Z)-Radisu <= cube.fatness.Z) {
+
+                    //    (float val, byte num) huy;
+                    //    if ((Math.Abs(goida.X)-Radisu)*cube.Afatness.X > (Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y && (Math.Abs(goida.X)-Radisu)*cube.Afatness.X > (Math.Abs(goida.Z)-Radisu)*cube.Afatness.Z) move.X += Math.Sign(goida.X)*(cube.fatness.X-Math.Abs(goida.X)+Radisu);
+                    //    else if ((Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y > (Math.Abs(goida.X)-Radisu)*cube.Afatness.X && (Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y > (Math.Abs(goida.Z)-Radisu)*cube.Afatness.Z) { move.Y += Math.Sign(goida.Y) * (cube.fatness.Y - Math.Abs(goida.Y) + Radisu); CSpeedV.Y = 0; }
+                    //    else move.Z += Math.Sign(goida.Z)*(cube.fatness.Z-Math.Abs(goida.Z)+Radisu);
+
+
+                    //}
                 }
             }
 
@@ -361,8 +406,9 @@ namespace Laba7
 
             e.Graphics.DrawImage(frameBuff, 0, 0);
 
-            
+
             e.Graphics.DrawString($"{coins}/{maxCoins}", fanta, bruh, 0,0);
+            //e.Graphics.DrawString($"{CameraLoc.X}/{CameraLoc.Y}/{CameraLoc.Z}", fanta, bruh, 0, 0);
         }
     }
 }
