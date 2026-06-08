@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
 using static System.Net.Mime.MediaTypeNames;
+using ComputeSharp;
 
 namespace Laba7
 {
@@ -40,14 +41,14 @@ namespace Laba7
             return new(x, y);
         }
 
-        public static Vector3 BaryAllen(float x, float y, Vector2 a, Vector2 b, Vector2 c) {
+        public static Float3 BaryAllen(float x, float y, Vector2 a, Vector2 b, Vector2 c) {
             float d = (b.X - c.X)*(a.Y - c.Y) - (b.Y-c.Y)*(a.X-c.X);
 
             float w1 = ((b.X - c.X)*(y - c.Y) - (b.Y-c.Y)*(x-c.X))/d;
             float w2 = ((c.X - a.X)*(y - a.Y) - (c.Y-a.Y)*(x-a.X))/d;
             float w3 = 1 - w1 - w2;
 
-            return new Vector3(w1, w2, w3);
+            return new Float3(w1, w2, w3);
         }
 
         public static void DrawTextTriangle(Graphics g, Vector2 p1, Vector2 p2, Vector2 p3, Vector2 uv1, Vector2 uv2, Vector2 uv3, float z1, float z2, float z3, float[] zBuff, byte[] texture, int textureW, int textureH, int textureStride, byte[] pixelBuff, int ScreenW, int ScreenH, bool kos = false) {

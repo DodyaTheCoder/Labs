@@ -2,6 +2,7 @@ using System.Drawing.Imaging;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using ComputeSharp;
 
 namespace Laba7
 {
@@ -45,6 +46,10 @@ namespace Laba7
         Font fanta = new Font("Arial", 50, FontStyle.Bold);
         SolidBrush bruh = new SolidBrush(Color.Black);
 
+        private GraphicsDevice dev;
+        private ReadWriteTexture2D<float> gpuDBuff;
+        private ReadWriteTexture2D<uint> gpuPBuff;
+
         private Point LastMouse;
 
         private bool SkipMouseMove = false;
@@ -84,6 +89,9 @@ namespace Laba7
             frameBuff = new Bitmap(ScreenW, ScreenH);
             pixelBuff = new byte[frameBuff.Width * frameBuff.Height * 4];
             depthBuff = new float[frameBuff.Width * frameBuff.Height];
+
+            gpuDBuff = dev.AllocateReadWriteTexture2D<float>(ScreenW, ScreenH);
+            gpuPBuff = dev.AllocateReadWriteTexture2D<uint>(ScreenW, ScreenH);
 
             //MeshesToR.Add(Mesh.ExtractMeshFromObj("Car.obj", new Bitmap("CarTexture.png")));
             //MeshesToR[0].inLocation += new Vector3(0, 0, -3);
