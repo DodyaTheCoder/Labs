@@ -8,7 +8,7 @@ namespace Laba7
 {
     [GeneratedComputeShaderDescriptor]
     [ThreadGroupSize(DefaultThreadGroupSizes.XY)]
-    internal readonly partial struct RastShader(ReadWriteTexture2D<float> zBuff, ReadWriteTexture2D<uint> pixelBuff, Float2 p1, Float2 p2, Float2 p3, float z1, float z2, float z3, uint col, int ScreenW, int ScreenH) : IComputeShader
+    internal readonly partial struct RastShader(ReadWriteBuffer<float> zBuff, ReadWriteBuffer<uint> pixelBuff, Float2 p1, Float2 p2, Float2 p3, float z1, float z2, float z3, uint col, int ScreenW, int ScreenH) : IComputeShader
     {
         private readonly Float4 bounds = new(
             Math.Max(0, (int)Math.Floor(Math.Min(p1.X, Math.Min(p2.X, p3.X)))),
@@ -47,12 +47,12 @@ namespace Laba7
             {
                 float InterpInvZ = Flash.X * iz1 + Flash.Y * iz2 + Flash.Z * iz3;
 
-                if (InterpInvZ > zBuff[ThreadIds.XY])
+                if (InterpInvZ > zBuff[x + y*ScreenW])
                 {
 
-                    pixelBuff[x, y] = col;
+                    pixelBuff[x + y*ScreenW] = col;
 
-                    zBuff[x, y] = InterpInvZ;
+                    zBuff[x + y*ScreenW] = InterpInvZ;
                 }
             }
         }

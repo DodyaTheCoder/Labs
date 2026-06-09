@@ -1,13 +1,16 @@
+using ComputeSharp;
+using ComputeSharp.Resources;
 using System.Drawing.Imaging;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using ComputeSharp;
 
 namespace Laba7
 {
     public partial class Form1 : Form
     {
+        public static int[] ChunkPos = new int[2] { 0,0 };
+
 
         private string ChunksPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "..", "chunks");
 
@@ -15,7 +18,7 @@ namespace Laba7
 
         private float g = 0.001f;
 
-        private int maxCoins = 2;
+        private int maxCoins = 10;
         private int coins = 0;
 
         private float Radisu = 0.005f;
@@ -37,7 +40,7 @@ namespace Laba7
         private Quaternion CameraRot = new(0, 0, 0, 1);
 
         private Vector3 CSpeedV = new(0, 0, 0);
-        private float CSpeed = 0.0025f;
+        private float CSpeed = 0.0035f;
         private float SMul = 5;
         private float MSensivity = 0.005f;
 
@@ -57,6 +60,8 @@ namespace Laba7
         Bitmap frameBuff;
         byte[] pixelBuff;
         float[] depthBuff;
+        ReadWriteBuffer<float> gpuDBuff;
+        ReadWriteBuffer<uint> gpuPBuff;
 
         private System.Windows.Forms.Timer renderTima;
 
@@ -89,19 +94,12 @@ namespace Laba7
 
             dev = GraphicsDevice.GetDefault();
 
-            //MeshesToR.Add(Mesh.ExtractMeshFromObj("Car.obj", new Bitmap("CarTexture.png")));
-            //MeshesToR[0].inLocation += new Vector3(0, 0, -3);
-            //MeshesToR[0].rotation *= Quaternion.CreateFromAxisAngle(new Vector3(0, 1, 0), -30f * (float)Math.PI / 180f);
-            //MeshesToR.Add(Mesh.ExtractMeshFromObj("Bake.obj", new Bitmap("Bake.png")));
-            //MeshesToR[1].inLocation += new Vector3(0, -4, 0);
-            //MeshesToR.Add(Mesh.ExtractMeshFromObj("untitled.obj", new Bitmap("uno.png"), 1));
-            //MeshesToR[0].inLocation += new Vector3(0, 0, -7);
-            //MeshesToR.Add(Mesh.ExtractMeshFromObj("Car.obj", new Bitmap("CarTexture.png"), 0.3f));
-            //MeshesToR[1].location += new Vector3(-0.5f, 0, -6);
-            //MeshesToR[1].rotation *= Quaternion.CreateFromAxisAngle(new Vector3(0, 1, 0), -210f * (float)Math.PI / 180f);
-            //MeshesToR[1].Name = "car";
+            gpuDBuff = dev.AllocateReadWriteBuffer<float>(ScreenW * ScreenH);
+            gpuPBuff = dev.AllocateReadWriteBuffer<uint>(ScreenW * ScreenH);
 
             ChunksToR.Add(new(0, 0, ChunksPath));
+            ChunksToR.Add(new(0, 1, ChunksPath));
+            ChunksToR.Add(new(1, 0, ChunksPath));
 
             centerPoint = new(ScreenW / 2, ScreenH / 2);
             screenCenter = PointToScreen(centerPoint);
@@ -207,7 +205,7 @@ namespace Laba7
                             if (dstBack < minDst) { minDst = dstBack; collisionNormal = new Vector3(0, 0, -1); }
                             if (dstFront < minDst) { minDst = dstFront; collisionNormal = new Vector3(0, 0, 1); }
 
-                            penetrationDepth = minDst + Radisu;
+                            penetrationDepth = minDst * Radisu;
                             continue;
                         }
 
@@ -218,20 +216,35 @@ namespace Laba7
                             CSpeedV.Y = 0;
                         }
                     }
-
-                    //if (Math.Abs(goida.X)-Radisu <= cube.fatness.X && Math.Abs(goida.Y)-Radisu <= cube.fatness.Y && Math.Abs(goida.Z)-Radisu <= cube.fatness.Z) {
-
-                    //    (float val, byte num) huy;
-                    //    if ((Math.Abs(goida.X)-Radisu)*cube.Afatness.X > (Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y && (Math.Abs(goida.X)-Radisu)*cube.Afatness.X > (Math.Abs(goida.Z)-Radisu)*cube.Afatness.Z) move.X += Math.Sign(goida.X)*(cube.fatness.X-Math.Abs(goida.X)+Radisu);
-                    //    else if ((Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y > (Math.Abs(goida.X)-Radisu)*cube.Afatness.X && (Math.Abs(goida.Y)-Radisu)*cube.Afatness.Y > (Math.Abs(goida.Z)-Radisu)*cube.Afatness.Z) { move.Y += Math.Sign(goida.Y) * (cube.fatness.Y - Math.Abs(goida.Y) + Radisu); CSpeedV.Y = 0; }
-                    //    else move.Z += Math.Sign(goida.Z)*(cube.fatness.Z-Math.Abs(goida.Z)+Radisu);
-
-
-                    //}
                 }
             }
+            
 
             CameraLoc += move;
+            int[] newChunkPos = new int[2] { (int)(CameraLoc.X/2),(int)(CameraLoc.Z/2) };
+            if (newChunkPos[0] != ChunkPos[0] || newChunkPos[1] != ChunkPos[1]) {
+                int[] diff = DisK(newChunkPos, ChunkPos);
+
+                ChunksToR.Clear();
+
+                ChunksToR.Add(new Chunk(ChunkPos[0], ChunkPos[1], ChunksPath));
+                ChunksToR.Add(new Chunk(newChunkPos[0], newChunkPos[1], ChunksPath));
+
+                ChunksToR.Add(new Chunk(SumK(diff,newChunkPos)[0], SumK(diff,newChunkPos)[1], ChunksPath));
+                (diff[0], diff[1]) = (diff[1], diff[0]);
+                ChunksToR.Add(new Chunk(SumK(diff, newChunkPos)[0], SumK(diff, newChunkPos)[1], ChunksPath));
+                ChunksToR.Add(new Chunk(DisK(newChunkPos, diff)[0], DisK(newChunkPos, diff)[1], ChunksPath));
+
+                ChunkPos = newChunkPos;
+            }
+        }
+
+        private int[] SumK(int[] fr, int[] sec) { 
+            return new int[2] { fr[0] + sec[0], fr[1] + sec[1]  };
+        }
+
+        private int[] DisK(int[] fr, int[] sec) { 
+            return new int[2] { fr[0] - sec[0], fr[1] - sec[1]  };
         }
 
         private void MouseMove(object sender, EventArgs e)
@@ -291,8 +304,7 @@ namespace Laba7
 
         private void Form1_Paint(object sender, PaintEventArgs e)
         {
-            using ReadWriteTexture2D<float> gpuDBuff = dev.AllocateReadWriteTexture2D<float>(ScreenW, ScreenH);
-            using ReadWriteTexture2D<uint> gpuPBuff = dev.AllocateReadWriteTexture2D<uint>(ScreenW, ScreenH);
+            GraphicsDevice.GetDefault().For(gpuDBuff.Length, new ClearBufferShader(gpuDBuff, gpuPBuff));
 
             Array.Clear(pixelBuff, 0, pixelBuff.Length);
             //Array.Clear(depthBuff, 0, depthBuff.Length);
@@ -408,7 +420,6 @@ namespace Laba7
 
 
             e.Graphics.DrawString($"{coins}/{maxCoins}", fanta, bruh, 0,0);
-            //e.Graphics.DrawString($"{CameraLoc.X}/{CameraLoc.Y}/{CameraLoc.Z}", fanta, bruh, 0, 0);
         }
     }
 }
