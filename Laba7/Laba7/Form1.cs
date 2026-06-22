@@ -312,6 +312,7 @@ namespace Laba7
             Quaternion ReverseCameraRot = Quaternion.Inverse(CameraRot);
             Vector3 cameraLook = Vector3.Transform(new(1, 0, 0), CameraRot);
 
+            
             foreach (var chunk in ChunksToR) { 
                 foreach (var cmesh in chunk.objects) { 
                     Quaternion rot = cmesh is CoinMesh ? Quaternion.CreateFromAxisAngle(new(0,1,0), CoinMesh.yrot) : new(0, 0, 0, 1);
