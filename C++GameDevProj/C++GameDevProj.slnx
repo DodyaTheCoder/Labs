@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="C++GameDevProj/C++GameDevProj.vcxproj" Id="e15035f3-434b-4115-8c1c-46ec179ab3e1" />
+  <Project Path="С++Laba2/С++Laba2.vcxproj" Id="3df76323-15f7-4cc0-b2ce-de698e706872" />
+</Solution>

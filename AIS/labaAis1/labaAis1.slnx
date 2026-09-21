@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="BuisnessLogic/BuisnessLogic.csproj" Id="fc1229ec-2476-4a3f-afd5-c598d9ae2ada" />
+  <Project Path="ConsoleApp1/ConsoleApp1.csproj" />
+  <Project Path="labaAis1/labaAis1.csproj" Id="baa64a4d-e203-4534-9f4c-d17a45b5e0d7" />
+  <Project Path="Model/Model.csproj" Id="fab702d8-bd39-4e2e-bc8e-6ae750a017ee" />
+  <Project Path="WindowsFormsApp1/WindowsFormsApp1.csproj" Id="5ba4d972-ae99-459c-b807-b910d2ee19c8" />
+</Solution>
