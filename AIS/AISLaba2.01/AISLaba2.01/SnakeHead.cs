@@ -10,11 +10,16 @@ namespace Logica
 {
     public class SnakeHead : SnakeBody {
         public SnakeHead((int, int) xy, Direction dir) : base(xy, dir) {
-            _NextBody = new SnakeBody(this);
         }
 
-        public override void Move2Dir() {
-            MoveTo((_X + GetDir().val.Item1, _Y + GetDir().val.Item2));
+        public override void Move2Dir(int gW, int gH) {
+            int nx = _X + GetDir().val.Item1;
+            int ny = _Y + GetDir().val.Item2;
+            if (_X + GetDir().val.Item1 < 0) nx = gW - 1;
+            if (_Y + GetDir().val.Item2 < 0) ny = gH - 1;
+            if (_X + GetDir().val.Item1 > gW - 1) nx = 0;
+            if (_Y + GetDir().val.Item2 > gH - 1) ny = 0;
+            MoveTo((nx, ny));
         }
     }
 }

@@ -16,17 +16,18 @@ namespace Logica
 
         public void Instaniate() {
             _dirent.Add(new SnakeHead((GlobalInformation.gameWidth / 2, GlobalInformation.gameHeight / 2), new Direction("up")));
+            SpawnApple<Yabloko>(true);
 
             ExpandSnake();
         }
 
         public void UpdateDirEntities() { 
-            if (_dirent.Count > 3) {
-                throw new Exception("'eeee");
-            }
             foreach (var ent in _dirent) {
-                if (ent is SnakeHead) { ent.ChangeDir(GlobalInformation.SnakeDir); }
-                ent.Move2Dir();
+                if (ent is SnakeHead) { 
+                    ent.ChangeDir(GlobalInformation.SnakeDir);
+                }
+                
+                ent.Move2Dir(GlobalInformation.gameWidth, GlobalInformation.gameHeight);
             }
         }
 
@@ -40,10 +41,13 @@ namespace Logica
 
         public void UpdateCollision() {
             SnakeHead snake = GetSnakeHead();
-            foreach (var ent in _dirent) {
-                if (ent is Yabloko ya && ya.GetPos() == snake.GetPos() && ya.Eat()) {
+            for (int i = 0; i < _dirent.Count; i++) {
+                if (_dirent[i] is Yabloko ya && ya.GetPos() == snake.GetPos() && ya.Eat()) {
+                    _dirent.RemoveAt(i);
+                    SpawnApple<Yabloko>(true);
+                    i--;
                     ExpandSnake();
-                } else if (ent is SnakeBody && ent != snake && ent.GetPos() == snake.GetPos()) {
+                } else if (_dirent[i] is SnakeBody && _dirent[i] != snake && _dirent[i].GetPos() == snake.GetPos()) {
                     GlobalInformation.gaming = false;
                 }
             }
