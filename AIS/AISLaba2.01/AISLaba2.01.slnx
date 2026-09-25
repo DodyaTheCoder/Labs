@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Access2DB/Access2DB.csproj" Id="91f9a286-bc0f-4818-8cf2-70cbe55c1e7b" />
   <Project Path="AISLaba2.01/Model.csproj" Id="060280e1-9fc7-4f04-ac90-4d9ccb5e5352" />
   <Project Path="ConsoleApp1/ConsoleApp1.csproj" Id="7b6bca07-5375-40b7-baae-8d7dad02f1b5" />
   <Project Path="Logica/Logica.csproj" Id="cfcb2254-2151-4989-abf8-0c1d3eb0323b" />
