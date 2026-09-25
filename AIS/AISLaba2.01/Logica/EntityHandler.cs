@@ -1,6 +1,7 @@
 ﻿using Model;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -26,10 +27,11 @@ namespace Logica
         /// <summary>
         /// Обновляет направленных существ
         /// </summary>
-        public void UpdateDirEntities() { 
+        public void UpdateDirEntities() {
             foreach (var ent in _dirent) {
                 if (ent is SnakeHead) { 
                     ent.ChangeDir(GlobalInformation.SnakeDir);
+                    Debug.WriteLine(ent.GetPos().Item1);
                 }
                 
                 ent.Move2Dir(GlobalInformation.gameWidth, GlobalInformation.gameHeight);
@@ -68,9 +70,9 @@ namespace Logica
         /// Вписывает всех существующих существ в буффер
         /// </summary>
         public void WriteEntities2Buffer() {
-            GlobalInformation.FrameBuffer = new int[GlobalInformation.gameWidth *GlobalInformation.gameHeight];
+            GlobalInformation.FrameBuffer = new int[GlobalInformation.gameWidth*GlobalInformation.gameHeight];
             foreach (var ent in _dirent) {
-                GlobalInformation.FrameBuffer[ent.GetPos().Item1 + ent.GetPos().Item2 * GlobalInformation.gameHeight] = _converter[ent.GetType()];
+                GlobalInformation.FrameBuffer[ent.GetPos().Item1 + ent.GetPos().Item2*GlobalInformation.gameHeight] = _converter[ent.GetType()];
             }
         }
 

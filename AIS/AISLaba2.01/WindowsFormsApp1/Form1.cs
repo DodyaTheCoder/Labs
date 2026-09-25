@@ -20,7 +20,7 @@ namespace WindowsFormsApp1
         public Form1()
         {
             InitializeComponent();
-            ClientSize = new Size(1000, 1000);
+            ClientSize = new Size(GlobalInformation.gameWidth*50, GlobalInformation.gameHeight*50);
             logic = new MainLogic();
             han = new InputHandler();
 
@@ -43,7 +43,7 @@ namespace WindowsFormsApp1
             int[] frame = logic.GetFrame();
             for (int i = 0; i < frame.Length; i++)
             {
-                if (frame[i] == 2) DrawSquare(Color.Green, g, i % 20, i / 20, 20, 20);
+                if (frame[i] == 2) DrawSquare(Color.Green, g, i % GlobalInformation.gameHeight, i / GlobalInformation.gameHeight, 20, 20);
                 if (frame[i] == 1) DrawSquare(Color.Red, g, i % 20, i / 20, 30, 30);
                 if (frame[i] == 3) DrawSquare(Color.Green, g, i % 20, i / 20, 40, 40);
             }
