@@ -14,11 +14,20 @@ namespace Model
             _PrevBody = prevbody;
         }
 
+        /// <summary>
+        /// Сдвигает по направлению
+        /// </summary>
+        /// <param name="gW">Ширина экрана</param>
+        /// <param name="gH">Высота экрана</param>
         public override void Move2Dir(int gW, int gH) {
             base.Move2Dir(gW, gH);
             ChangeDir(Direction.From2Points((_X,_Y), (_PrevBody._X,_PrevBody._Y)));
         }
 
+        /// <summary>
+        /// Расширяет длину змейки. Если данное тело является "хвостом", то создается новое тело иначе просит следующее тело расшириться
+        /// </summary>
+        /// <returns>Возвращает новый "хвост" змеи</returns>
         public SnakeBody Expand() { 
             if (_NextBody == null) {
                 _NextBody = new SnakeBody(this);
@@ -28,6 +37,10 @@ namespace Model
             }
         }
 
+        /// <summary>
+        /// Возвращает следующее по порядку тело змеи
+        /// </summary>
+        /// <returns>Возвращает следующее тело змеи</returns>
         public SnakeBody GetNextBody() {
             return _NextBody;
         }

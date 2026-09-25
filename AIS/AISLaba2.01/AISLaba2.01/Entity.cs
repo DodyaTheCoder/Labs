@@ -19,15 +19,27 @@ namespace Model
             _total_entities++;
         }
 
+        /// <summary>
+        /// Изменяет позицию существа
+        /// </summary>
+        /// <param name="xy">Новая координа существа</param>
         public virtual void MoveTo((int, int) xy) {
             _X = xy.Item1;
             _Y = xy.Item2;
         }
 
+        /// <summary>
+        /// Возвращает глобальный айди сущности
+        /// </summary>
+        /// <returns>Возвращает глобальный айди сущности</returns>
         public int GetId() {
             return _id;
         }
 
+        /// <summary>
+        /// Возвращает позицию существа
+        /// </summary>
+        /// <returns>Возвращает позицию существа</returns>
         public (int, int) GetPos() {
             return (_X, _Y);
         }

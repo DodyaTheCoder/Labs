@@ -48,14 +48,13 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Access2DB\Access2DB.csproj">
-      <Project>{91f9a286-bc0f-4818-8cf2-70cbe55c1e7b}</Project>
-      <Name>Access2DB</Name>
-    </ProjectReference>
     <ProjectReference Include="..\AISLaba2.01\Model.csproj">
       <Project>{060280e1-9fc7-4f04-ac90-4d9ccb5e5352}</Project>
       <Name>Model</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

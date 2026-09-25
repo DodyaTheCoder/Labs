@@ -9,10 +9,10 @@ namespace Logica
 {
     public class InputHandler {
         public Dictionary<string, Action> key = new Dictionary<string, Action>() { 
-            {"up", () => GlobalInformation.SnakeDir = new Direction("down")},
-            {"down", () => GlobalInformation.SnakeDir = new Direction("up")},
-            {"left", () => GlobalInformation.SnakeDir = new Direction("left")},
-            {"right", () => GlobalInformation.SnakeDir = new Direction("right")}
+            {"up", () => {if (GlobalInformation.SnakeDir.val != (0,1)) { GlobalInformation.SnakeDir = new Direction("down"); }}},
+            {"down", () => {if (GlobalInformation.SnakeDir.val != (0,-1)) { GlobalInformation.SnakeDir = new Direction("up"); }}},
+            {"left", () => {if (GlobalInformation.SnakeDir.val != (1,0)) { GlobalInformation.SnakeDir = new Direction("left"); }}},
+            {"right", () => {if (GlobalInformation.SnakeDir.val != (-1,0)) { GlobalInformation.SnakeDir = new Direction("right"); }}}
         };
     }
 }

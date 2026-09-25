@@ -11,9 +11,11 @@ namespace Logica
         private List<DirectionalEntity> _dirent = new List<DirectionalEntity>();
         private Dictionary<Type, int> _converter = new Dictionary<Type, int> { { typeof(Yabloko), 1 }, { typeof(SnakeBody), 2 }, { typeof(SnakeHead), 3 } };
 
-        public EntityHandler() {
-        }
+        public EntityHandler() { }
 
+        /// <summary>
+        /// Инициализация. Сделано костыльно, потому что.
+        /// </summary>
         public void Instaniate() {
             _dirent.Add(new SnakeHead((GlobalInformation.gameWidth / 2, GlobalInformation.gameHeight / 2), new Direction("up")));
             SpawnApple<Yabloko>(true);
@@ -21,6 +23,9 @@ namespace Logica
             ExpandSnake();
         }
 
+        /// <summary>
+        /// Обновляет направленных существ
+        /// </summary>
         public void UpdateDirEntities() { 
             foreach (var ent in _dirent) {
                 if (ent is SnakeHead) { 
@@ -30,7 +35,10 @@ namespace Logica
                 ent.Move2Dir(GlobalInformation.gameWidth, GlobalInformation.gameHeight);
             }
         }
-
+        
+        /// <summary>
+        /// Обновляет тикающих существ
+        /// </summary>
         public void UpdateTicking() { 
             foreach (var ent in _dirent) { 
                 if (ent is ITickng tickin) { 
@@ -39,6 +47,9 @@ namespace Logica
             }
         }
 
+        /// <summary>
+        /// Обновляет коллизию
+        /// </summary>
         public void UpdateCollision() {
             SnakeHead snake = GetSnakeHead();
             for (int i = 0; i < _dirent.Count; i++) {
@@ -52,6 +63,10 @@ namespace Logica
                 }
             }
         }
+
+        /// <summary>
+        /// Вписывает всех существующих существ в буффер
+        /// </summary>
         public void WriteEntities2Buffer() {
             GlobalInformation.FrameBuffer = new int[GlobalInformation.gameWidth *GlobalInformation.gameHeight];
             foreach (var ent in _dirent) {
@@ -59,10 +74,18 @@ namespace Logica
             }
         }
 
+        /// <summary>
+        /// Расширяет змею
+        /// </summary>
         public void ExpandSnake() {
             _dirent.Add(GetSnakeHead().Expand());
         }
 
+        /// <summary>
+        /// Возвращает голову змеи
+        /// </summary>
+        /// <returns>Возвращает голову змеи</returns>
+        /// <exception cref="Exception">Если головы змеи нет, то что-то явно пошло не так</exception>
         public SnakeHead GetSnakeHead() { 
             foreach (var ent in _dirent) { 
                 if (ent is SnakeHead sn) {
@@ -72,6 +95,13 @@ namespace Logica
             throw new Exception("У вас змея потерялась");
         }
 
+        /// <summary>
+        /// Сдвигает точку на n единиц вправо, если точка упирается в край, то она перемещается в 0 точку по x и смещается ниже по y
+        /// </summary>
+        /// <param name="point">Перемещаемая точка</param>
+        /// <param name="n">Количество единиц смещения</param>
+        /// <returns>Возвращает новую точку</returns>
+        /// <exception cref="Exception">Если y оказался больше высоты, значит что-то пошло не так</exception>
         public (int, int) MovePoint((int,int) point,int n) {
             int x = n % GlobalInformation.gameHeight;
             int y = n / GlobalInformation.gameHeight;
@@ -85,6 +115,12 @@ namespace Logica
             return ret;
         }
 
+        /// <summary>
+        /// Создает сущность унаследованную от Yabloko
+        /// </summary>
+        /// <typeparam name="T">Наследник Yabloko</typeparam>
+        /// <param name="rnd">true - позиция яблока будет рандомной, false - конкретной</param>
+        /// <param name="pos">Конкретная позиция яблока, игнорируется если rnd = true</param>
         public void SpawnApple<T>(bool rnd, (int x,int y) pos = default) where T : Yabloko, new() { 
             T apple = new T();
 

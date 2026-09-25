@@ -12,6 +12,11 @@ namespace Model
             _dir = dir;
         }
 
+        /// <summary>
+        /// Сдвигает сущность по его направлению
+        /// </summary>
+        /// <param name="gW">Ширина игрового поля</param>
+        /// <param name="gH">Высота игрового поля</param>
         public virtual void Move2Dir(int gW, int gH) {
             int nx = _X + _dir.val.Item1;
             int ny = _Y + _dir.val.Item2;
@@ -22,10 +27,18 @@ namespace Model
             MoveTo((nx,ny));
         }
 
+        /// <summary>
+        /// Изменяет напраление направленной сущности
+        /// </summary>
+        /// <param name="ndir">Новое направление сущности</param>
         public void ChangeDir(Direction ndir) {
             _dir = ndir;
         }
 
+        /// <summary>
+        /// Возвращает текущее направление сущности
+        /// </summary>
+        /// <returns>Возвращает текущее направление сущности</returns>
         public Direction GetDir() { 
             return _dir;
         }

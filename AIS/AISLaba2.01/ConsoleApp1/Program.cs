@@ -44,6 +44,9 @@ namespace ConsoleApp1
             }
         }
 
+        /// <summary>
+        /// Проверяет нажатие кнопок в консоли
+        /// </summary>
         private static void HandleKeys() { 
             if (Console.KeyAvailable) { 
                 switch (Console.ReadKey(true).Key) {
