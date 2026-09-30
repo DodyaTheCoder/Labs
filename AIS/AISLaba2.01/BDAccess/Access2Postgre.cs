@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
+﻿using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -15,7 +13,8 @@ namespace BDAccess
     public class Access2Postgre {
         private static string connection = "Data Source=BasaDann.db";
 
-        public Access2Postgre() { 
+        public Access2Postgre() {
+            SQLitePCL.Batteries_V2.Init();
 
             using (IDbConnection con = new SqliteConnection(connection)) {
                 con.Open();
