@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BDAccess;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,12 +8,15 @@ using System.Threading.Tasks;
 namespace Logica
 {
     public class MainLogic {
-        private EntityHandler ehandler;
+        private EntityHandler _ehandler;
+        private Access2Postgre _dbacc;
 
         public MainLogic() {
+            _dbacc = new Access2Postgre();
+            _dbacc.Insert(42, 52, 67, 69);
 
-            ehandler = new EntityHandler();
-            ehandler.Instaniate();
+            _ehandler = new EntityHandler();
+            _ehandler.Instaniate();
         }
 
         /// <summary>
@@ -20,10 +24,10 @@ namespace Logica
         /// </summary>
         /// <returns>Возвращает буффер</returns>
         public int[] GetFrame() {
-            ehandler.UpdateDirEntities();
-            ehandler.UpdateTicking();
-            ehandler.UpdateCollision();
-            ehandler.WriteEntities2Buffer();
+            _ehandler.UpdateDirEntities();
+            _ehandler.UpdateTicking();
+            _ehandler.UpdateCollision();
+            _ehandler.WriteEntities2Buffer();
 
             return GlobalInformation.FrameBuffer;
         }
