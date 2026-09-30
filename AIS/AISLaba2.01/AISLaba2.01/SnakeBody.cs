@@ -14,6 +14,10 @@ namespace Model
             _PrevBody = prevbody;
         }
 
+        public SnakeBody(SnakeBody prevbody, (int, int) xy, Direction dir) : base(xy, dir) { 
+            _PrevBody = prevbody;
+        }
+
         /// <summary>
         /// Сдвигает по направлению
         /// </summary>

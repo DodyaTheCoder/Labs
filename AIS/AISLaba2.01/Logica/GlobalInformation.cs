@@ -14,5 +14,9 @@ namespace Logica
         public static int[] FrameBuffer = new int[gameWidth*gameHeight];
         public static bool gaming = true;
         public static Direction SnakeDir = new Direction("up");
+
+        public static Dictionary<Type, int> Converter = new Dictionary<Type, int> { { typeof(Yabloko), 1 }, { typeof(SnakeBody), 2 }, { typeof(SnakeHead), 3 } };
+
+        public static bool stopped = false;
     }
 }

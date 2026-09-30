@@ -78,6 +78,9 @@ namespace WindowsFormsApp1
                 case Keys.D:
                     han.key["right"].Invoke();
                     break;
+                case Keys.Space:
+                    han.key["space"].Invoke();
+                    break;
             }
         }
     }
