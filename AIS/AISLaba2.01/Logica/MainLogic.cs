@@ -3,6 +3,7 @@ using Model;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -13,8 +14,10 @@ namespace Logica
     public class MainLogic {
         private EntityHandler _ehandler;
         private Access2Postgre _dbacc;
+        private Access2Records _dbracc;
 
         public MainLogic() {
+            _dbracc = new Access2Records();
             _dbacc = new Access2Postgre();
 
             _ehandler = new EntityHandler();
@@ -30,22 +33,27 @@ namespace Logica
             if (!GlobalInformation.stopped) { 
                 _ehandler.UpdateDirEntities();
                 _ehandler.UpdateTicking();
-                _ehandler.UpdateCollision();
+
+                if (!_ehandler.UpdateCollision()) {
+                    EndGame();
+                }
                 _ehandler.WriteEntities2Buffer();
             } else {
                 _dbacc.DeleteEnts();
                 foreach (var ent in _ehandler.GetEntites()) {
-                    Debug.WriteLine(ent.GetDir().val.Item1);
                     _dbacc.Insert(ent.GetId(), GlobalInformation.Converter[ent.GetType()], ent.GetPos().Item1, ent.GetPos().Item2, ent.GetDir().val.Item1, ent.GetDir().val.Item2);
                 }
             }
 
             return GlobalInformation.FrameBuffer;
         }
-
+        /// <summary>
+        /// Загружает сущности из сохранения
+        /// </summary>
         private void LoadEnts() {
             List<DirectionalEntity> ents = new List<DirectionalEntity>();
-
+            SnakeBody body;
+            SnakeBody prev = null;
 
             foreach (var ent in _dbacc.Get()) {
                 if (ent.type == 1) {
@@ -53,22 +61,30 @@ namespace Logica
                     yab.Init((ent.x, ent.y));
                     ents.Add(yab);
                 } else if (ent.type == 2) {
-                    SnakeBody body;
                     foreach (var enta in ents.AsEnumerable().Reverse().ToList()) { 
                         if (enta is SnakeBody sn) { 
                             body = new SnakeBody(sn, (ent.x, ent.y), new Direction((ent.dx, ent.dy)));
+                            body.SetNextBody(prev);
+                            prev = body;
                             ents.Add(body);
                             break;
                         }
                     }
                 } else if (ent.type == 3) {
                     SnakeHead head = new SnakeHead((ent.x, ent.y), new Direction((ent.dx, ent.dy)));
+                    prev = head;
                     GlobalInformation.SnakeDir = new Direction((ent.dx, ent.dy));
                     ents.Add(head);
                 }
             }
 
             _ehandler.FillEnts(ents);
+        }
+
+        private void EndGame() {
+            GlobalInformation.gaming = false;
+            string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\DodyaTheCoder\Labs\AIS\AISLaba2.01\nick.txt");
+            _dbracc.UpdateRecord(nick, _ehandler.GetEntites().OfType<SnakeBody>().Count());
         }
     }
 }

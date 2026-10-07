@@ -173,8 +173,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Access2Postgre.cs" />
+    <Compile Include="Access2Records.cs" />
     <Compile Include="DBEntity.cs" />
-    <Compile Include="EntityFrameworkAcc.cs" />
+    <Compile Include="DBREntity.cs" />
+    <Compile Include="EFContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

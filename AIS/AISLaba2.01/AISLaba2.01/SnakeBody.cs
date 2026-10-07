@@ -48,5 +48,9 @@ namespace Model
         public SnakeBody GetNextBody() {
             return _NextBody;
         }
+
+        public void SetNextBody(SnakeBody nextbody) { 
+            _NextBody = nextbody;
+        }
     }
 }

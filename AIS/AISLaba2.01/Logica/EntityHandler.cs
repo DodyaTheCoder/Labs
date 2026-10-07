@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -56,7 +57,7 @@ namespace Logica
         /// <summary>
         /// Обновляет коллизию
         /// </summary>
-        public void UpdateCollision() {
+        public bool UpdateCollision() {
             SnakeHead snake = GetSnakeHead();
             for (int i = 0; i < _dirent.Count; i++) {
                 if (_dirent[i] is Yabloko ya && ya.GetPos() == snake.GetPos() && ya.Eat()) {
@@ -65,9 +66,10 @@ namespace Logica
                     i--;
                     ExpandSnake();
                 } else if (_dirent[i] is SnakeBody && _dirent[i] != snake && _dirent[i].GetPos() == snake.GetPos()) {
-                    GlobalInformation.gaming = false;
+                    return false;
                 }
             }
+            return true;
         }
 
         /// <summary>
