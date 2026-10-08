@@ -64,8 +64,7 @@ namespace Logica
                     foreach (var enta in ents.AsEnumerable().Reverse().ToList()) { 
                         if (enta is SnakeBody sn) { 
                             body = new SnakeBody(sn, (ent.x, ent.y), new Direction((ent.dx, ent.dy)));
-                            body.SetNextBody(prev);
-                            prev = body;
+                            prev.SetNextBody(body);
                             ents.Add(body);
                             break;
                         }
@@ -83,7 +82,7 @@ namespace Logica
 
         private void EndGame() {
             GlobalInformation.gaming = false;
-            string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\DodyaTheCoder\Labs\AIS\AISLaba2.01\nick.txt");
+            string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
             _dbracc.UpdateRecord(nick, _ehandler.GetEntites().OfType<SnakeBody>().Count());
         }
     }
