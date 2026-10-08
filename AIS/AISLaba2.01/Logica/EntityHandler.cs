@@ -87,6 +87,7 @@ namespace Logica
         /// </summary>
         public void ExpandSnake() {
             _dirent.Add(GetSnakeHead().Expand());
+            GlobalInformation.score++;
         }
 
         /// <summary>

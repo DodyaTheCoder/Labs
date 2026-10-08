@@ -18,5 +18,6 @@ namespace Logica
         public static Dictionary<Type, int> Converter = new Dictionary<Type, int> { { typeof(Yabloko), 1 }, { typeof(SnakeBody), 2 }, { typeof(SnakeHead), 3 } };
 
         public static bool stopped = false;
+        public static int score = 0;
     }
 }

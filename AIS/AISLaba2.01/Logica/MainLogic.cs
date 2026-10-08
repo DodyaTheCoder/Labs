@@ -15,10 +15,11 @@ namespace Logica
         private EntityHandler _ehandler;
         private Access2Postgre _dbacc;
         private Access2Records _dbracc;
+        private string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
 
         public MainLogic() {
             _dbracc = new Access2Records();
-            _dbacc = new Access2Postgre();
+            _dbacc = new Access2Postgre(nick);
 
             _ehandler = new EntityHandler();
             LoadEnts();
@@ -39,10 +40,7 @@ namespace Logica
                 }
                 _ehandler.WriteEntities2Buffer();
             } else {
-                _dbacc.DeleteEnts();
-                foreach (var ent in _ehandler.GetEntites()) {
-                    _dbacc.Insert(ent.GetId(), GlobalInformation.Converter[ent.GetType()], ent.GetPos().Item1, ent.GetPos().Item2, ent.GetDir().val.Item1, ent.GetDir().val.Item2);
-                }
+                SaveEnts();
             }
 
             return GlobalInformation.FrameBuffer;
@@ -80,10 +78,18 @@ namespace Logica
             _ehandler.FillEnts(ents);
         }
 
+        private void SaveEnts() {
+            _dbacc.DeleteEnts();
+            foreach (var ent in _ehandler.GetEntites())
+            {
+                _dbacc.Insert(ent.GetId(), GlobalInformation.Converter[ent.GetType()], ent.GetPos().Item1, ent.GetPos().Item2, ent.GetDir().val.Item1, ent.GetDir().val.Item2);
+            }
+        }
+
         private void EndGame() {
             GlobalInformation.gaming = false;
-            string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
-            _dbracc.UpdateRecord(nick, _ehandler.GetEntites().OfType<SnakeBody>().Count());
+            _dbracc.UpdateRecord(nick, GlobalInformation.score);
+            _dbacc.DeleteEnts();
         }
     }
 }
