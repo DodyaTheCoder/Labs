@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 using Dapper;
+using System.Collections.Generic;
 
 
 namespace BDAccess
@@ -19,22 +20,41 @@ namespace BDAccess
             using (IDbConnection con = new SqliteConnection(connection)) {
                 con.Open();
                 con.Execute(@"
-                    CREATE TABLE IF NOT EXISTS Products (
+                    CREATE TABLE IF NOT EXISTS Entities (
                         id INTEGER,
                         type INTEGER,
                         x INTEGER,
-                        y INTEGER
+                        y INTEGER,
+                        dx INTEGER,
+                        dy INTEGER
                     );");
             }
         }
 
-        public void Insert(int id, int type, int x, int y) { 
+        public void Insert(int id, int type, int x, int y, int dx, int dy) { 
             using (IDbConnection con = new SqliteConnection(connection)) {
                 con.Open();
-                DBEntity ent = new DBEntity() { id = id, type = type, x = x, y = y };
-                con.Execute(@"INSERT INTO Products (id, type, x, y) VALUES (@id, @type, @x, @y)", ent);
-
+                DBEntity ent = new DBEntity() { id = id, type = type, x = x, y = y, dx = dx, dy = dy };
+                con.Execute(@"INSERT INTO Entities (id, type, x, y, dx, dy) VALUES (@id, @type, @x, @y, @dx, @dy)", ent);
             }
+        }
+
+        public void DeleteEnts() { 
+            using (IDbConnection con = new SqliteConnection(connection)) {
+                con.Open();
+                con.Execute(@"DELETE FROM Entities");
+            }
+        }
+
+        public List<DBEntity> Get() { 
+            List<DBEntity> ents = new List<DBEntity>();
+            using (IDbConnection con = new SqliteConnection(connection)) {
+                con.Open();
+
+                ents = con.Query<DBEntity>(@"SELECT * FROM Entities").ToList();
+            }
+
+            return ents;
         }
     }
 }

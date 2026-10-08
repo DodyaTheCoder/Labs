@@ -62,6 +62,9 @@ namespace ConsoleApp1
                     case ConsoleKey.D:
                         han.key["right"].Invoke();
                         break;
+                    case ConsoleKey.Spacebar:
+                        han.key["space"].Invoke();
+                        break;
                 }
             }
         }

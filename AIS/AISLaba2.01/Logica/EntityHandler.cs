@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,18 +11,23 @@ namespace Logica
 {
     public class EntityHandler {
         private List<DirectionalEntity> _dirent = new List<DirectionalEntity>();
-        private Dictionary<Type, int> _converter = new Dictionary<Type, int> { { typeof(Yabloko), 1 }, { typeof(SnakeBody), 2 }, { typeof(SnakeHead), 3 } };
 
         public EntityHandler() { }
+
+        public void FillEnts(List<DirectionalEntity> ndirent) { 
+            _dirent = ndirent;
+        }
 
         /// <summary>
         /// Инициализация. Сделано костыльно, потому что.
         /// </summary>
         public void Instaniate() {
-            _dirent.Add(new SnakeHead((GlobalInformation.gameWidth / 2, GlobalInformation.gameHeight / 2), new Direction("up")));
-            SpawnApple<Yabloko>(true);
+            if (_dirent.Count == 0) { 
+                _dirent.Add(new SnakeHead((GlobalInformation.gameWidth / 2, GlobalInformation.gameHeight / 2), new Direction("up")));
+                SpawnApple<Yabloko>(true);
 
-            ExpandSnake();
+                ExpandSnake();
+            }
         }
 
         /// <summary>
@@ -31,7 +37,6 @@ namespace Logica
             foreach (var ent in _dirent) {
                 if (ent is SnakeHead) { 
                     ent.ChangeDir(GlobalInformation.SnakeDir);
-                    Debug.WriteLine(ent.GetPos().Item1);
                 }
                 
                 ent.Move2Dir(GlobalInformation.gameWidth, GlobalInformation.gameHeight);
@@ -52,7 +57,7 @@ namespace Logica
         /// <summary>
         /// Обновляет коллизию
         /// </summary>
-        public void UpdateCollision() {
+        public bool UpdateCollision() {
             SnakeHead snake = GetSnakeHead();
             for (int i = 0; i < _dirent.Count; i++) {
                 if (_dirent[i] is Yabloko ya && ya.GetPos() == snake.GetPos() && ya.Eat()) {
@@ -61,9 +66,10 @@ namespace Logica
                     i--;
                     ExpandSnake();
                 } else if (_dirent[i] is SnakeBody && _dirent[i] != snake && _dirent[i].GetPos() == snake.GetPos()) {
-                    GlobalInformation.gaming = false;
+                    return false;
                 }
             }
+            return true;
         }
 
         /// <summary>
@@ -72,7 +78,7 @@ namespace Logica
         public void WriteEntities2Buffer() {
             GlobalInformation.FrameBuffer = new int[GlobalInformation.gameWidth*GlobalInformation.gameHeight];
             foreach (var ent in _dirent) {
-                GlobalInformation.FrameBuffer[ent.GetPos().Item1 + ent.GetPos().Item2*GlobalInformation.gameHeight] = _converter[ent.GetType()];
+                GlobalInformation.FrameBuffer[ent.GetPos().Item1 + ent.GetPos().Item2*GlobalInformation.gameHeight] = GlobalInformation.Converter[ent.GetType()];
             }
         }
 
@@ -142,6 +148,10 @@ namespace Logica
             }
 
             _dirent.Add(apple);
+        }
+
+        public List<DirectionalEntity> GetEntites() {
+            return _dirent;
         }
     }
 }

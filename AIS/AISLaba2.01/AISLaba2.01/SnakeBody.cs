@@ -14,6 +14,10 @@ namespace Model
             _PrevBody = prevbody;
         }
 
+        public SnakeBody(SnakeBody prevbody, (int, int) xy, Direction dir) : base(xy, dir) { 
+            _PrevBody = prevbody;
+        }
+
         /// <summary>
         /// Сдвигает по направлению
         /// </summary>
@@ -43,6 +47,10 @@ namespace Model
         /// <returns>Возвращает следующее тело змеи</returns>
         public SnakeBody GetNextBody() {
             return _NextBody;
+        }
+
+        public void SetNextBody(SnakeBody nextbody) { 
+            _NextBody = nextbody;
         }
     }
 }
