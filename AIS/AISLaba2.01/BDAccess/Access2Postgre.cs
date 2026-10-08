@@ -11,7 +11,7 @@ namespace BDAccess
 {
 
     public class Access2Postgre {
-        private static string connection = @"Data Source=C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\BasaDann.db";
+        private static string connection = @"Data Source=C:\Users\User\Desktop\Программирование\лабы\DodyaTheCoder\Labs\AIS\AISLaba2.01\BasaDann.db";
 
         public Access2Postgre() {
             SQLitePCL.Batteries_V2.Init();
