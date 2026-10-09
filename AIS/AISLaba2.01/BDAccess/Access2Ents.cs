@@ -42,10 +42,10 @@ namespace BDAccess
         /// </summary>
         /// <param name="id">Айди сущности</param>
         /// <param name="type">Тип сущности (Можно посмотреть существующие типы в GlobalInformation.converter)</param>
-        /// <param name="x"></param>
-        /// <param name="y"></param>
-        /// <param name="dx"></param>
-        /// <param name="dy"></param>
+        /// <param name="x">Позиция сущности по x</param>
+        /// <param name="y">Позиция сущности по y</param>
+        /// <param name="dx">x компонента вектора взгляда сущности</param>
+        /// <param name="dy">y компонента вектора взгляда сущности</param>
         public void Insert(int id, int type, int x, int y, int dx, int dy) { 
             using (IDbConnection con = new SqliteConnection(connection)) {
                 con.Open();
