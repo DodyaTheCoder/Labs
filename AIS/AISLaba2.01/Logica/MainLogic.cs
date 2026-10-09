@@ -53,7 +53,7 @@ namespace Logica
             SnakeBody body;
             SnakeBody prev = null;
 
-            foreach (var ent in _dbacc.Get()) {
+            foreach (var ent in _dbacc.GetAll()) {
                 if (ent.type == 1) {
                     Yabloko yab = new Yabloko();
                     yab.Init((ent.x, ent.y));
@@ -84,10 +84,10 @@ namespace Logica
         /// сохраняет сущностей в базу данных
         /// </summary>
         private void SaveEnts() {
-            _dbacc.DeleteEnts();
+            _dbacc.ClearAll();
             foreach (var ent in _ehandler.GetEntites())
             {
-                _dbacc.Insert(ent.GetId(), GlobalInformation.Converter[ent.GetType()], ent.GetPos().Item1, ent.GetPos().Item2, ent.GetDir().val.Item1, ent.GetDir().val.Item2);
+                _dbacc.Insert(new DBEntity() { id = ent.GetId(), type = GlobalInformation.Converter[ent.GetType()], x = ent.GetPos().Item1, y = ent.GetPos().Item2, dx = ent.GetDir().val.Item1, dy = ent.GetDir().val.Item2});
             }
         }
 
@@ -96,8 +96,8 @@ namespace Logica
         /// </summary>
         private void EndGame() {
             GlobalInformation.gaming = false;
-            _dbracc.UpdateRecord(nick, GlobalInformation.score);
-            _dbacc.DeleteEnts();
+            _dbracc.Insert(new DBREntity() {Id = 0, Nickname = nick, TopScore = GlobalInformation.score});
+            _dbacc.ClearAll();
         }
     }
 }

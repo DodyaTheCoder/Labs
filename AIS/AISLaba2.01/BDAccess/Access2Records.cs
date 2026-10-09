@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AISLaba2._01;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,28 +7,34 @@ using System.Threading.Tasks;
 
 namespace BDAccess
 {
-    public class Access2Records
+    public class Access2Records : IRepository<DBREntity>
     {
         EFContext con;
 
-        public Access2Records() { 
+        public Access2Records() {
             con = new EFContext();
         }
+
+        public List<DBREntity> GetAll() { 
+            throw new NotImplementedException();
+        }
+
+        public void ClearAll() { }
 
         /// <summary>
         /// Обновляет игркока с ником nick если он набрал больше очков чем его его предыдущий рекорд
         /// </summary>
         /// <param name="nick">Ник пользователя у которого будет обновлен рекорд</param>
         /// <param name="record">Предполагаемый новый рекорд</param>
-        public void UpdateRecord(string nick, int record) 
+        public void Insert(DBREntity toadd) 
         {
-            if (!con.Records.Any(a => a.Nickname == nick))
+            if (!con.Records.Any(a => a.Nickname == toadd.Nickname))
             {
-                con.Records.AddRange(new DBREntity { Nickname = nick, TopScore = record });
+                con.Records.AddRange(new DBREntity { Nickname = toadd.Nickname, TopScore = toadd.TopScore });
             } else {
-                DBREntity tochange = con.Records.First(a => a.Nickname == nick);
-                if (tochange.TopScore < record) {
-                    tochange.TopScore = record;
+                DBREntity tochange = con.Records.First(a => a.Nickname == toadd.Nickname);
+                if (tochange.TopScore < toadd.TopScore) {
+                    tochange.TopScore = toadd.TopScore;
                 }
             }
             con.SaveChanges();

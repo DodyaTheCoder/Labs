@@ -174,14 +174,18 @@
   <ItemGroup>
     <Compile Include="Access2Ents.cs" />
     <Compile Include="Access2Records.cs" />
-    <Compile Include="DBEntity.cs" />
-    <Compile Include="DBREntity.cs" />
     <Compile Include="EFContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AISLaba2.01\Model.csproj">
+      <Project>{060280e1-9fc7-4f04-ac90-4d9ccb5e5352}</Project>
+      <Name>Model</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
