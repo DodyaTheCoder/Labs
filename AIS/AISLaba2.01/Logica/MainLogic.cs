@@ -12,10 +12,10 @@ using System.Threading.Tasks;
 namespace Logica
 {
     public class MainLogic {
-        private EntityHandler _ehandler;
-        private Access2Postgre _dbacc;
-        private Access2Records _dbracc;
-        private string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
+        private readonly EntityHandler _ehandler;
+        private readonly Access2Postgre _dbacc;
+        private readonly Access2Records _dbracc;
+        private readonly string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
 
         public MainLogic() {
             _dbracc = new Access2Records();
