@@ -13,7 +13,7 @@ namespace BDAccess
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlite(Access2Postgre.connection);
+            optionsBuilder.UseSqlite(Access2Ents.connection);
         }
     }
 }

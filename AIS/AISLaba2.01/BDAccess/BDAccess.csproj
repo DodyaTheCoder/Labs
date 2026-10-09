@@ -172,7 +172,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Access2Postgre.cs" />
+    <Compile Include="Access2Ents.cs" />
     <Compile Include="Access2Records.cs" />
     <Compile Include="DBEntity.cs" />
     <Compile Include="DBREntity.cs" />

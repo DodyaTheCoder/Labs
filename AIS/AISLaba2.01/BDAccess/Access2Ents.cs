@@ -11,11 +11,15 @@ using System.Collections.Generic;
 namespace BDAccess
 {
 
-    public class Access2Postgre {
+    public class Access2Ents {
         public static string connection = @"Data Source=C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\BasaDann.db";
         private string _nick;
 
-        public Access2Postgre(string nick) {
+        /// <summary>
+        /// Подключается к таблице пользователя с ником nick
+        /// </summary>
+        /// <param name="nick">Ник игрока изменение сохраненного прогресса которого производится</param>
+        public Access2Ents(string nick) {
             _nick = nick;
             SQLitePCL.Batteries_V2.Init();
 
@@ -33,6 +37,15 @@ namespace BDAccess
             }
         }
 
+        /// <summary>
+        /// Вставляет в Сохранение сущность
+        /// </summary>
+        /// <param name="id">Айди сущности</param>
+        /// <param name="type">Тип сущности (Можно посмотреть существующие типы в GlobalInformation.converter)</param>
+        /// <param name="x"></param>
+        /// <param name="y"></param>
+        /// <param name="dx"></param>
+        /// <param name="dy"></param>
         public void Insert(int id, int type, int x, int y, int dx, int dy) { 
             using (IDbConnection con = new SqliteConnection(connection)) {
                 con.Open();
@@ -41,6 +54,9 @@ namespace BDAccess
             }
         }
 
+        /// <summary>
+        /// Полностью очищает таблицу
+        /// </summary>
         public void DeleteEnts() { 
             using (IDbConnection con = new SqliteConnection(connection)) {
                 con.Open();
@@ -48,6 +64,10 @@ namespace BDAccess
             }
         }
 
+        /// <summary>
+        /// Возвращает таблицу в виде списка сущностей типа DBEntity
+        /// </summary>
+        /// <returns>Возвращает таблицу в виде списка сущностей типа DBEntity</returns>
         public List<DBEntity> Get() { 
             List<DBEntity> ents = new List<DBEntity>();
             using (IDbConnection con = new SqliteConnection(connection)) {

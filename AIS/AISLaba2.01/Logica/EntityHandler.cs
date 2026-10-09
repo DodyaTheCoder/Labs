@@ -14,6 +14,10 @@ namespace Logica
 
         public EntityHandler() { }
 
+        /// <summary>
+        /// Заменяет список сущностей
+        /// </summary>
+        /// <param name="ndirent">Новый список сущностей</param>
         public void FillEnts(List<DirectionalEntity> ndirent) { 
             _dirent = ndirent;
         }
@@ -151,6 +155,10 @@ namespace Logica
             _dirent.Add(apple);
         }
 
+        /// <summary>
+        /// Возвращает список всех сущностей
+        /// </summary>
+        /// <returns>Возвращает список всех сущностей</returns>
         public List<DirectionalEntity> GetEntites() {
             return _dirent;
         }

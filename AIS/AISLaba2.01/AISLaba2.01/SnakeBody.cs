@@ -49,6 +49,10 @@ namespace Model
             return _NextBody;
         }
 
+        /// <summary>
+        /// Изменяет следующее по очереди тело змеи после этого
+        /// </summary>
+        /// <param name="nextbody">Новое значение следующего тела змеи</param>
         public void SetNextBody(SnakeBody nextbody) { 
             _NextBody = nextbody;
         }

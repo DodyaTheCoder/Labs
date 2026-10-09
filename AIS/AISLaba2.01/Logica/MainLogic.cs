@@ -13,13 +13,13 @@ namespace Logica
 {
     public class MainLogic {
         private readonly EntityHandler _ehandler;
-        private readonly Access2Postgre _dbacc;
+        private readonly Access2Ents _dbacc;
         private readonly Access2Records _dbracc;
         private readonly string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
 
         public MainLogic() {
             _dbracc = new Access2Records();
-            _dbacc = new Access2Postgre(nick);
+            _dbacc = new Access2Ents(nick);
 
             _ehandler = new EntityHandler();
             LoadEnts();
@@ -67,6 +67,7 @@ namespace Logica
                             break;
                         }
                     }
+                    GlobalInformation.score++;
                 } else if (ent.type == 3) {
                     SnakeHead head = new SnakeHead((ent.x, ent.y), new Direction((ent.dx, ent.dy)));
                     prev = head;
@@ -74,10 +75,14 @@ namespace Logica
                     ents.Add(head);
                 }
             }
+            GlobalInformation.score--;
 
             _ehandler.FillEnts(ents);
         }
 
+        /// <summary>
+        /// сохраняет сущностей в базу данных
+        /// </summary>
         private void SaveEnts() {
             _dbacc.DeleteEnts();
             foreach (var ent in _ehandler.GetEntites())
@@ -86,6 +91,9 @@ namespace Logica
             }
         }
 
+        /// <summary>
+        /// заканчивает игру поражением
+        /// </summary>
         private void EndGame() {
             GlobalInformation.gaming = false;
             _dbracc.UpdateRecord(nick, GlobalInformation.score);
