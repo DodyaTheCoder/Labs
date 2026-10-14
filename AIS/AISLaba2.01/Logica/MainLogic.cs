@@ -49,46 +49,17 @@ namespace Logica
         /// Загружает сущности из сохранения
         /// </summary>
         private void LoadEnts() {
-            List<DirectionalEntity> ents = new List<DirectionalEntity>();
-            SnakeBody body;
-            SnakeBody prev = null;
-
-            foreach (var ent in _dbacc.GetAll()) {
-                if (ent.type == 1) {
-                    Yabloko yab = new Yabloko();
-                    yab.Init((ent.x, ent.y));
-                    ents.Add(yab);
-                } else if (ent.type == 2) {
-                    foreach (var enta in ents.AsEnumerable().Reverse().ToList()) { 
-                        if (enta is SnakeBody sn) { 
-                            body = new SnakeBody(sn, (ent.x, ent.y), new Direction((ent.dx, ent.dy)));
-                            prev.SetNextBody(body);
-                            ents.Add(body);
-                            break;
-                        }
-                    }
-                    GlobalInformation.score++;
-                } else if (ent.type == 3) {
-                    SnakeHead head = new SnakeHead((ent.x, ent.y), new Direction((ent.dx, ent.dy)));
-                    prev = head;
-                    GlobalInformation.SnakeDir = new Direction((ent.dx, ent.dy));
-                    ents.Add(head);
-                }
-            }
             GlobalInformation.score--;
 
-            _ehandler.FillEnts(ents);
+            _ehandler.FillEnts(SaveSerializer.DeserializeEnts(_dbacc.Get(_dbacc.GetIdByName(nick))));
         }
 
         /// <summary>
         /// сохраняет сущностей в базу данных
         /// </summary>
         private void SaveEnts() {
-            _dbacc.ClearAll();
-            foreach (var ent in _ehandler.GetEntites())
-            {
-                _dbacc.Insert(new DBEntity() { id = ent.GetId(), type = GlobalInformation.Converter[ent.GetType()], x = ent.GetPos().Item1, y = ent.GetPos().Item2, dx = ent.GetDir().val.Item1, dy = ent.GetDir().val.Item2});
-            }
+            _dbacc.Clear(_dbacc.GetIdByName(nick));
+            _dbacc.Insert(SaveSerializer.SerializeEnts(nick, _ehandler.GetEntites()));
         }
 
         /// <summary>
@@ -97,7 +68,7 @@ namespace Logica
         private void EndGame() {
             GlobalInformation.gaming = false;
             _dbracc.Insert(new DBREntity() {Id = 0, Nickname = nick, TopScore = GlobalInformation.score});
-            _dbacc.ClearAll();
+            _dbacc.Clear(_dbacc.GetIdByName(nick));
         }
     }
 }

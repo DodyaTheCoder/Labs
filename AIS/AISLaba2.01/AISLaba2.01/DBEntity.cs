@@ -9,10 +9,7 @@ namespace BDAccess
 {
     public class DBEntity : Idomain {
         public int id { get; set; }
-        public int type { get; set; }
-        public int x { get; set; }
-        public int y { get; set; }
-        public int dx { get; set; }
-        public int dy { get; set; }
+        public string nick { get; set; }
+        public string data { get; set; }
     }
 }

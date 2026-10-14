@@ -8,8 +8,8 @@ namespace AISLaba2._01
 {
     public interface IRepository<T> where T : Idomain
     {
-        List<T> GetAll();
+        T Get(int id);
         void Insert(T entity);
-        void ClearAll();
+        void Clear(int id);
     }
 }

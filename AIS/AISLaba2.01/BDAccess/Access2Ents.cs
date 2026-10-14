@@ -14,28 +14,22 @@ namespace BDAccess
 
     public class Access2Ents : IRepository<DBEntity> {
         public static string connection = @"Data Source=C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\BasaDann.db";
-        private string _nick;
+        public IDbConnection con = new SqliteConnection(@"Data Source=C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\BasaDann.db");
 
         /// <summary>
         /// Подключается к таблице пользователя с ником nick
         /// </summary>
         /// <param name="nick">Ник игрока изменение сохраненного прогресса которого производится</param>
         public Access2Ents(string nick) {
-            _nick = nick;
             SQLitePCL.Batteries_V2.Init();
-
-            using (IDbConnection con = new SqliteConnection(connection)) {
-                con.Open();
-                con.Execute($@"
-                    CREATE TABLE IF NOT EXISTS Load_{_nick} (
-                        id INTEGER,
-                        type INTEGER,
-                        x INTEGER,
-                        y INTEGER,
-                        dx INTEGER,
-                        dy INTEGER
-                    );");
-            }
+            con.Open();
+            con.Execute($@"
+                CREATE TABLE IF NOT EXISTS Users (
+                    id INTEGER,
+                    nick VARCHAR(20),
+                    data TEXT
+                );");
+            con.Close();
         }
 
         /// <summary>
@@ -48,36 +42,41 @@ namespace BDAccess
         /// <param name="dx">x компонента вектора взгляда сущности</param>
         /// <param name="dy">y компонента вектора взгляда сущности</param>
         public void Insert(DBEntity toadd) { 
-            using (IDbConnection con = new SqliteConnection(connection)) {
-                con.Open();
-                DBEntity ent = new DBEntity() { id = toadd.id, type = toadd.type, x = toadd.x, y = toadd.y, dx = toadd.dx, dy = toadd.dy };
-                con.Execute($@"INSERT INTO Load_{_nick} (id, type, x, y, dx, dy) VALUES (@id, @type, @x, @y, @dx, @dy)", ent);
-            }
+            con.Open();
+            DBEntity ent = new DBEntity() { id = toadd.id, nick = toadd.nick, data = toadd.data };
+            con.Execute($@"INSERT INTO Users (id, nick, data) VALUES (@id, @nick, @data)", ent);
+            con.Close();
         }
 
         /// <summary>
         /// Полностью очищает таблицу
         /// </summary>
-        public void ClearAll() { 
-            using (IDbConnection con = new SqliteConnection(connection)) {
-                con.Open();
-                con.Execute($@"DELETE FROM Load_{_nick}");
-            }
+        public void Clear(int id) { 
+            con.Open();
+            con.Execute(@"DELETE FROM Users WHERE id = @id", new { id });
+            con.Close();
         }
 
         /// <summary>
         /// Возвращает таблицу в виде списка сущностей типа DBEntity
         /// </summary>
         /// <returns>Возвращает таблицу в виде списка сущностей типа DBEntity</returns>
-        public List<DBEntity> GetAll() { 
-            List<DBEntity> ents = new List<DBEntity>();
-            using (IDbConnection con = new SqliteConnection(connection)) {
-                con.Open();
+        public DBEntity Get(int id) { 
+            con.Open();
 
-                ents = con.Query<DBEntity>($@"SELECT * FROM Load_{_nick}").ToList();
-            }
+            DBEntity ent = con.QueryFirst<DBEntity>($@"SELECT * FROM Users WHERE id = @id", new { id });
 
-            return ents;
+            con.Close();
+
+            return ent;
+        }
+
+        public int GetIdByName(string nick) {
+            con.Open();
+            int id = con.QueryFirst<int>("SELECT id FROM Users WHERE nick = @nick", new { nick });
+            con.Close();
+
+            return id;
         }
     }
 }

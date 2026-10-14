@@ -15,11 +15,13 @@ namespace BDAccess
             con = new EFContext();
         }
 
-        public List<DBREntity> GetAll() { 
+        public DBREntity Get(int id) { 
             throw new NotImplementedException();
         }
 
-        public void ClearAll() { }
+        public void Clear(int id) {
+            throw new NotImplementedException();
+        }
 
         /// <summary>
         /// Обновляет игркока с ником nick если он набрал больше очков чем его его предыдущий рекорд
