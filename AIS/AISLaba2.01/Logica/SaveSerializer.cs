@@ -10,6 +10,12 @@ namespace Logica
 {
     public static class SaveSerializer
     {
+        /// <summary>
+        /// Превращает данные о списке сущностей в сохранение игрока
+        /// </summary>
+        /// <param name="nick">Ник игрока</param>
+        /// <param name="ents">сущности</param>
+        /// <returns>Возвращает новую строку базы данных в виде сущности DBEntity</returns>
         public static DBEntity SerializeEnts(string nick, List<DirectionalEntity> ents) {
             string data = "";
 
@@ -23,6 +29,11 @@ namespace Logica
             return ent;
         }
 
+        /// <summary>
+        /// Превращает строку таблицы базы данных в список игровых сущностей
+        /// </summary>
+        /// <param name="enta">Сущность строки базы данных</param>
+        /// <returns>Возвращает список игровыых сущностей</returns>
         public static List<DirectionalEntity> DeserializeEnts(DBEntity enta) {
             List<DirectionalEntity> ents = new List<DirectionalEntity>();
             if (enta.data == null) return ents;

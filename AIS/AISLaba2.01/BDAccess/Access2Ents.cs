@@ -71,30 +71,27 @@ namespace BDAccess
             return ent;
         }
 
+        /// <summary>
+        /// Находит строку с переданным полем nick и возвращает id этой строки
+        /// </summary>
+        /// <param name="nick">nick по которому идет поиск</param>
+        /// <returns>Возвращает id соответствующей строки</returns>
         public int GetIdByName(string nick) {
             con.Open();
-            try
-            {
-                int? id = con.QueryFirstOrDefault<int?>("SELECT id FROM Users WHERE nick = @nick", new { nick });
 
-                if (id.HasValue)
-                {
-                    return id.Value;
-                }
+            int? id = con.QueryFirstOrDefault<int?>("SELECT id FROM Users WHERE nick = @nick", new { nick });
 
-                return con.QueryFirst<int>(@" 
-                INSERT INTO Users (nick) VALUES (@nick);
-                SELECT last_insert_rowid();"
-                , new { nick });
-            }
-            catch (Exception e)
+            if (id.HasValue)
             {
-                throw new Exception(e.Message);
+                return id.Value;
             }
-            finally
-            {
-                con.Close();
-            }
+            int ret = con.QueryFirst<int>(@" 
+            INSERT INTO Users (nick) VALUES (@nick);
+            SELECT last_insert_rowid();"
+            , new { nick });
+
+            con.Close();
+            return ret;
         }
     }
 }
