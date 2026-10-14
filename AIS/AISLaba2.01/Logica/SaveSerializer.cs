@@ -25,6 +25,7 @@ namespace Logica
 
         public static List<DirectionalEntity> DeserializeEnts(DBEntity enta) {
             List<DirectionalEntity> ents = new List<DirectionalEntity>();
+            if (enta.data == null) return ents;
 
             string dat = enta.data;
             string[] ldat = dat.Split(' ');
@@ -37,9 +38,9 @@ namespace Logica
 
             foreach (string dent in ldat) {
                 lsdat = dent.Split(',');
-                type = int.Parse(ldat[0]);
-                pos = (int.Parse(ldat[1]), int.Parse(ldat[2]));
-                dir = (int.Parse(ldat[3]), int.Parse(ldat[4]));
+                type = int.Parse(lsdat[0]);
+                pos = (int.Parse(lsdat[1]), int.Parse(lsdat[2]));
+                dir = (int.Parse(lsdat[3]), int.Parse(lsdat[4]));
 
                 if (type == 1)
                 {

@@ -7,6 +7,7 @@ using Microsoft.Data.Sqlite;
 using Dapper;
 using System.Collections.Generic;
 using AISLaba2._01;
+using System;
 
 
 namespace BDAccess
@@ -25,8 +26,8 @@ namespace BDAccess
             con.Open();
             con.Execute($@"
                 CREATE TABLE IF NOT EXISTS Users (
-                    id INTEGER,
-                    nick VARCHAR(20),
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nick VARCHAR(20) UNIQUE,
                     data TEXT
                 );");
             con.Close();
@@ -43,8 +44,7 @@ namespace BDAccess
         /// <param name="dy">y компонента вектора взгляда сущности</param>
         public void Insert(DBEntity toadd) { 
             con.Open();
-            DBEntity ent = new DBEntity() { id = toadd.id, nick = toadd.nick, data = toadd.data };
-            con.Execute($@"INSERT INTO Users (id, nick, data) VALUES (@id, @nick, @data)", ent);
+            con.Execute(@"UPDATE Users SET data = @data WHERE id = @id;", new DBEntity { id = GetIdByName(toadd.nick), data = toadd.data });
             con.Close();
         }
 
@@ -53,7 +53,7 @@ namespace BDAccess
         /// </summary>
         public void Clear(int id) { 
             con.Open();
-            con.Execute(@"DELETE FROM Users WHERE id = @id", new { id });
+            con.Execute(@"UPDATE Users SET data = NULL WHERE id = @id", new { id });
             con.Close();
         }
 
@@ -64,7 +64,7 @@ namespace BDAccess
         public DBEntity Get(int id) { 
             con.Open();
 
-            DBEntity ent = con.QueryFirst<DBEntity>($@"SELECT * FROM Users WHERE id = @id", new { id });
+            DBEntity ent = con.QueryFirstOrDefault<DBEntity>($@"SELECT * FROM Users WHERE id = @id", new { id });
 
             con.Close();
 
@@ -73,10 +73,28 @@ namespace BDAccess
 
         public int GetIdByName(string nick) {
             con.Open();
-            int id = con.QueryFirst<int>("SELECT id FROM Users WHERE nick = @nick", new { nick });
-            con.Close();
+            try
+            {
+                int? id = con.QueryFirstOrDefault<int?>("SELECT id FROM Users WHERE nick = @nick", new { nick });
 
-            return id;
+                if (id.HasValue)
+                {
+                    return id.Value;
+                }
+
+                return con.QueryFirst<int>(@" 
+                INSERT INTO Users (nick) VALUES (@nick);
+                SELECT last_insert_rowid();"
+                , new { nick });
+            }
+            catch (Exception e)
+            {
+                throw new Exception(e.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
         }
     }
 }
