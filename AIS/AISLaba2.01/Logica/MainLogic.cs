@@ -59,7 +59,7 @@ namespace Logica
         /// </summary>
         private void SaveEnts() {
             _dbacc.Clear(_dbacc.GetIdByName(nick));
-            _dbacc.Insert(SaveSerializer.SerializeEnts(nick, _ehandler.GetEntites()));
+            _dbacc.Update(SaveSerializer.SerializeEnts(nick, _ehandler.GetEntites()));
         }
 
         /// <summary>
@@ -67,7 +67,7 @@ namespace Logica
         /// </summary>
         private void EndGame() {
             GlobalInformation.gaming = false;
-            _dbracc.Insert(new DBREntity() {Id = 0, Nickname = nick, TopScore = GlobalInformation.score});
+            _dbracc.Update(new DBREntity() {Id = 0, Nickname = nick, TopScore = GlobalInformation.score});
             _dbacc.Clear(_dbacc.GetIdByName(nick));
         }
     }

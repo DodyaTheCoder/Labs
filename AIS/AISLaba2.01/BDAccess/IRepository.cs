@@ -26,5 +26,11 @@ namespace AISLaba2._01
         /// </summary>
         /// <param name="id">Айди очищаемой строки</param>
         void Clear(int id);
+
+        /// <summary>
+        /// Обновляет строчку таблицы
+        /// </summary>
+        /// <param name="Entity">Данные для обновления</param>
+        void Update(T Entity);
     }
 }

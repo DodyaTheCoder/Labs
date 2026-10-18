@@ -44,7 +44,7 @@ namespace BDAccess
         /// <param name="dy">y компонента вектора взгляда сущности</param>
         public void Insert(DBEntity toadd) { 
             con.Open();
-            con.Execute(@"UPDATE Users SET data = @data WHERE id = @id;", new DBEntity { id = GetIdByName(toadd.nick), data = toadd.data });
+            con.Execute(@"INSERT INTO Users (nick, data) VALUES (@nick, @data)", new DBEntity { nick = toadd.nick, data = toadd.data });
             con.Close();
         }
 
@@ -54,6 +54,12 @@ namespace BDAccess
         public void Clear(int id) { 
             con.Open();
             con.Execute(@"UPDATE Users SET data = NULL WHERE id = @id", new { id });
+            con.Close();
+        }
+
+        public void Update(DBEntity toapp) {
+            con.Open();
+            con.Execute(@"UPDATE Users SET data = @data WHERE id = @id;", new DBEntity { id = GetIdByName(toapp.nick), data = toapp.data });
             con.Close();
         }
 
@@ -85,13 +91,8 @@ namespace BDAccess
             {
                 return id.Value;
             }
-            int ret = con.QueryFirst<int>(@" 
-            INSERT INTO Users (nick) VALUES (@nick);
-            SELECT last_insert_rowid();"
-            , new { nick });
-
-            con.Close();
-            return ret;
+            Insert(new DBEntity { nick = nick, data = null });
+            return GetIdByName(nick);
         }
     }
 }

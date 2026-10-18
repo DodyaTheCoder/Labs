@@ -23,6 +23,23 @@ namespace BDAccess
             throw new NotImplementedException();
         }
 
+        public void Update(DBREntity toupp) {
+            if (!con.Records.Any(a => a.Nickname == toupp.Nickname))
+            {
+                Insert(toupp);
+            }
+            else
+            {
+                DBREntity tochange = con.Records.First(a => a.Nickname == toupp.Nickname);
+                if (tochange.TopScore < toupp.TopScore)
+                {
+                    tochange.TopScore = toupp.TopScore;
+                }
+            }
+            con.SaveChanges();
+            ReplaceNRecord();
+        }
+
         /// <summary>
         /// Обновляет игркока с ником nick если он набрал больше очков чем его его предыдущий рекорд
         /// </summary>
@@ -30,15 +47,7 @@ namespace BDAccess
         /// <param name="record">Предполагаемый новый рекорд</param>
         public void Insert(DBREntity toadd) 
         {
-            if (!con.Records.Any(a => a.Nickname == toadd.Nickname))
-            {
-                con.Records.AddRange(new DBREntity { Nickname = toadd.Nickname, TopScore = toadd.TopScore });
-            } else {
-                DBREntity tochange = con.Records.First(a => a.Nickname == toadd.Nickname);
-                if (tochange.TopScore < toadd.TopScore) {
-                    tochange.TopScore = toadd.TopScore;
-                }
-            }
+            con.Records.AddRange(new DBREntity { Nickname = toadd.Nickname, TopScore = toadd.TopScore });
             con.SaveChanges();
             ReplaceNRecord();
         }

@@ -175,6 +175,8 @@
     <Compile Include="Access2Ents.cs" />
     <Compile Include="Access2Records.cs" />
     <Compile Include="EFContext.cs" />
+    <Compile Include="IRepository.cs" />
+    <Compile Include="IUnitOfWork.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

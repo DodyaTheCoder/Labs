@@ -25,10 +25,11 @@ class Employee(User):
 
     def create(self):
         with open("users.txt", "a", encoding="utf-8") as file:
+            print("cock")
             file.write(f"{self.lastname};{self.firstname};{self.telephone};{self.address};{self.position};{self.salary}\n")
 
 class Client(User):
-    def __init__(self, lastname: str, firstname: str, telephone: str, address: str, order: str):
+    def __init__(self, lastname: str, firstname: str, telephone: str, address: str, order: Order):
             super().__init__(lastname, firstname, telephone, address)
             self.order = order
     def create(self):
@@ -44,7 +45,7 @@ class CArgparse:
         self.parser.add_argument(
             '--mode', 
             choices=['auto', 'manual'], 
-            default='manual'
+            default='auto'
         )
 
         self.parser.add_argument('--type', type=str)
@@ -64,7 +65,7 @@ class CScenario:
         self.args = args
 
     def run(self):
-        if self.args.mode == "auto":
+        if self.args.mode == "manual":
             self.run_auto()
         else:
             self.run_manual()
@@ -86,7 +87,7 @@ class CScenario:
                 self.args.firstname,
                 self.args.telephone,
                 self.args.address,
-                self.args.order
+                Order(self.args.order)
             )
         user.create()
 
@@ -110,7 +111,7 @@ class CScenario:
 
             user = Employee(lastname, firstname, telephone, address, position, salary)
         elif (type == "client"):
-            order = input("Введите номер заказа: ")
+            order = Order(input("Введите номер заказа: "))
             user = Client(lastname, firstname, telephone, address, order)
         user.create()
 
