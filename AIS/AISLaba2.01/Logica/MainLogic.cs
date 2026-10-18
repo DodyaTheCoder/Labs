@@ -1,4 +1,5 @@
-﻿using BDAccess;
+﻿using AISLaba2._01;
+using BDAccess;
 using Model;
 using System;
 using System.Collections.Generic;
@@ -13,13 +14,11 @@ namespace Logica
 {
     public class MainLogic {
         private readonly EntityHandler _ehandler;
-        private readonly Access2Ents _dbacc;
-        private readonly Access2Records _dbracc;
+        private readonly UnitOfWork _uow;
         private readonly string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
 
         public MainLogic() {
-            _dbracc = new Access2Records();
-            _dbacc = new Access2Ents(nick);
+            _uow = new UnitOfWork(nick);
 
             _ehandler = new EntityHandler();
             LoadEnts();
@@ -51,15 +50,15 @@ namespace Logica
         private void LoadEnts() {
             GlobalInformation.score--;
 
-            _ehandler.FillEnts(SaveSerializer.DeserializeEnts(_dbacc.Get(_dbacc.GetIdByName(nick))));
+            _ehandler.FillEnts(SaveSerializer.DeserializeEnts(_uow.saves.Get(((Access2Ents)_uow.saves).GetIdByName(nick))));
         }
 
         /// <summary>
         /// сохраняет сущностей в базу данных
         /// </summary>
         private void SaveEnts() {
-            _dbacc.Clear(_dbacc.GetIdByName(nick));
-            _dbacc.Update(SaveSerializer.SerializeEnts(nick, _ehandler.GetEntites()));
+            _uow.saves.Clear(((Access2Ents)_uow.saves).GetIdByName(nick));
+            _uow.saves.Update(SaveSerializer.SerializeEnts(nick, _ehandler.GetEntites()));
         }
 
         /// <summary>
@@ -67,8 +66,8 @@ namespace Logica
         /// </summary>
         private void EndGame() {
             GlobalInformation.gaming = false;
-            _dbracc.Update(new DBREntity() {Id = 0, Nickname = nick, TopScore = GlobalInformation.score});
-            _dbacc.Clear(_dbacc.GetIdByName(nick));
+            _uow.recs.Update(new DBREntity() {Id = 0, Nickname = nick, TopScore = GlobalInformation.score});
+            _uow.saves.Clear(((Access2Ents)_uow.saves).GetIdByName(nick));
         }
     }
 }

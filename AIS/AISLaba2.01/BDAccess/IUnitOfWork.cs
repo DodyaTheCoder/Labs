@@ -7,11 +7,9 @@ using System.Threading.Tasks;
 
 namespace AISLaba2._01
 {
-    public interface IUnitOfWork : IDisposable
+    public interface IUnitOfWork
     {
-        Access2Ents saves { get; } 
-        Access2Records recs { get; }
-
-
+        IRepository<DBEntity> saves { get; } 
+        IRepository<DBREntity> recs { get; }
     }
 }
