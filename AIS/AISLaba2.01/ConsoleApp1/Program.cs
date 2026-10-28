@@ -9,7 +9,6 @@ using System.Threading.Tasks;
 namespace ConsoleApp1
 {
     internal class Program {
-        private static InputHandler han;
 
         static void Main(string[] args) {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
@@ -17,10 +16,9 @@ namespace ConsoleApp1
 
             Console.CursorVisible = false;
             MainLogic logica = new MainLogic();
-            han = new InputHandler();
 
             while (GlobalInformation.gaming) {
-                HandleKeys();
+                HandleKeys(logica);
                 Console.SetCursorPosition(0, 0);
                 int[] frame = logica.GetFrame();
                 foreach (int sym in frame)
@@ -47,7 +45,9 @@ namespace ConsoleApp1
         /// <summary>
         /// Проверяет нажатие кнопок в консоли
         /// </summary>
-        private static void HandleKeys() { 
+        private static void HandleKeys(MainLogic logica) {
+            InputHandler han = logica.GetInputHandler();
+
             if (Console.KeyAvailable) { 
                 switch (Console.ReadKey(true).Key) {
                     case ConsoleKey.W:

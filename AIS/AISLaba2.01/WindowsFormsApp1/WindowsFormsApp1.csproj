@@ -97,6 +97,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\AISLaba2.01\Adaptive.csproj">
+      <Project>{060280e1-9fc7-4f04-ac90-4d9ccb5e5352}</Project>
+      <Name>Adaptive</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Logica\Model.csproj">
       <Project>{cfcb2254-2151-4989-abf8-0c1d3eb0323b}</Project>
       <Name>Model</Name>
