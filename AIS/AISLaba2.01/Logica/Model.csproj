@@ -70,9 +70,9 @@
     <None Include="app.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\AISLaba2.01\Model.csproj">
+    <ProjectReference Include="..\AISLaba2.01\Adaptive.csproj">
       <Project>{060280e1-9fc7-4f04-ac90-4d9ccb5e5352}</Project>
-      <Name>Model</Name>
+      <Name>Adaptive</Name>
     </ProjectReference>
     <ProjectReference Include="..\BDAccess\BDAccess.csproj">
       <Project>{083a0345-18a1-486b-93eb-63a565727f47}</Project>

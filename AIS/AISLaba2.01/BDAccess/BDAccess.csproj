@@ -185,9 +185,9 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\AISLaba2.01\Model.csproj">
+    <ProjectReference Include="..\AISLaba2.01\Adaptive.csproj">
       <Project>{060280e1-9fc7-4f04-ac90-4d9ccb5e5352}</Project>
-      <Name>Model</Name>
+      <Name>Adaptive</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
