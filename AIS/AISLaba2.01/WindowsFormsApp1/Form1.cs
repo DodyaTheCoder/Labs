@@ -15,14 +15,12 @@ namespace WindowsFormsApp1
     {
         public MainLogic logic { get; set; }
         private Timer gTimer;
-        private InputHandler han;
 
         public Form1()
         {
             InitializeComponent();
             ClientSize = new Size(GlobalInformation.gameWidth*50, GlobalInformation.gameHeight*50);
             logic = new MainLogic();
-            han = new InputHandler();
 
             DoubleBuffered = true;
 
@@ -64,6 +62,8 @@ namespace WindowsFormsApp1
 
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
+            InputHandler han = logic.GetInputHandler();
+
             switch (e.KeyCode)
             {
                 case Keys.W:

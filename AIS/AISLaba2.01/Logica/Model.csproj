@@ -4,11 +4,11 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{060280E1-9FC7-4F04-AC90-4D9CCB5E5352}</ProjectGuid>
+    <ProjectGuid>{CFCB2254-2151-4989-ABF8-0C1D3EB0323B}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>AISLaba2._01</RootNamespace>
-    <AssemblyName>AISLaba2.01</AssemblyName>
+    <RootNamespace>Logica</RootNamespace>
+    <AssemblyName>Logica</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
@@ -59,17 +59,24 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DBEntity.cs" />
-    <Compile Include="DBREntity.cs" />
-    <Compile Include="Direction.cs" />
-    <Compile Include="DirectionalEntity.cs" />
-    <Compile Include="Entity.cs" />
-    <Compile Include="Idomain.cs" />
-    <Compile Include="ITickng.cs" />
+    <Compile Include="EntityHandler.cs" />
+    <Compile Include="InputHandler.cs" />
+    <Compile Include="MainLogic.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SnakeBody.cs" />
-    <Compile Include="SnakeHead.cs" />
-    <Compile Include="Yabloko.cs" />
+    <Compile Include="SaveSerializer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AISLaba2.01\Adaptive.csproj">
+      <Project>{060280e1-9fc7-4f04-ac90-4d9ccb5e5352}</Project>
+      <Name>Adaptive</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BDAccess\BDAccess.csproj">
+      <Project>{083a0345-18a1-486b-93eb-63a565727f47}</Project>
+      <Name>BDAccess</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

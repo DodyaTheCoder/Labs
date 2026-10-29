@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -15,10 +16,12 @@ namespace Logica
     public class MainLogic {
         private readonly EntityHandler _ehandler;
         private readonly UnitOfWork _uow;
+        private readonly InputHandler _inputh;
         private readonly string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
 
         public MainLogic() {
             _uow = new UnitOfWork(nick);
+            _inputh = new InputHandler();
 
             _ehandler = new EntityHandler();
             LoadEnts();
@@ -68,6 +71,10 @@ namespace Logica
             GlobalInformation.gaming = false;
             _uow.recs.Update(new DBREntity() {Id = 0, Nickname = nick, TopScore = GlobalInformation.score});
             _uow.saves.Clear(((Access2Ents)_uow.saves).GetIdByName(nick));
+        }
+
+        public InputHandler GetInputHandler() {
+            return _inputh;
         }
     }
 }
