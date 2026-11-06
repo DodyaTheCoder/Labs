@@ -9,6 +9,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Logica
@@ -18,6 +19,8 @@ namespace Logica
         private readonly UnitOfWork _uow;
         private readonly InputHandler _inputh;
         private readonly string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
+        private event Action<int[]> _drawevent;
+        private event Action<MainLogic> _handlekeysevent;
 
         public MainLogic() {
             _uow = new UnitOfWork(nick);
@@ -26,6 +29,28 @@ namespace Logica
             _ehandler = new EntityHandler();
             LoadEnts();
             _ehandler.Instaniate();
+        }
+
+        public void StartGame() {
+            while (GlobalInformation.gaming)
+            {
+                _handlekeysevent?.Invoke(this);
+                int[] frame = GetFrame();
+                _drawevent?.Invoke(frame);
+                Thread.Sleep(250);
+            }
+        }
+
+        /// <summary>
+        /// Подписывает метод отрисовки на событие _drawevent
+        /// </summary>
+        /// <param name="drawmeth">метод который будет подписан</param>
+        public void SubscribeDraw(Action<int[]> drawmeth) {
+            _drawevent += drawmeth;
+        }
+
+        public void SubscribeHandleKeys(Action<MainLogic> han) { 
+            _handlekeysevent += han;
         }
 
         /// <summary>

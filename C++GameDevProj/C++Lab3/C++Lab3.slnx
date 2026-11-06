@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="C++Lab3/C++Lab3.vcxproj" />
+  <Project Path="C++Lab3/C++Lab3.vcxproj" Id="c42e50d5-4ba5-425b-8a81-a0749f74d73d" />
 </Solution>

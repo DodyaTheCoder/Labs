@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks; 
@@ -17,29 +18,35 @@ namespace ConsoleApp1
             Console.CursorVisible = false;
             MainLogic logica = new MainLogic();
 
-            while (GlobalInformation.gaming) {
-                HandleKeys(logica);
-                Console.SetCursorPosition(0, 0);
-                int[] frame = logica.GetFrame();
-                foreach (int sym in frame)
-                {
-                    if (Console.CursorLeft >= GlobalInformation.gameWidth)
-                    {
-                        int a = Console.CursorLeft - GlobalInformation.gameWidth;
-                        Console.ForegroundColor = ConsoleColor.White;
-                        Console.Write("|\n");
-                        Console.CursorLeft += a;
-                    }
+            logica.SubscribeHandleKeys(HandleKeys);
+            logica.SubscribeDraw(DrawFrame);
 
-                    if (sym == 0) { Console.Write(" "); }
-                    else if (sym == 1) { Console.ForegroundColor = ConsoleColor.Red; Console.Write("a"); }
-                    else if (sym == 2) { Console.ForegroundColor = ConsoleColor.Green; Console.Write("•"); }
-                    else if (sym == 3) { Console.ForegroundColor = ConsoleColor.Green; Console.Write("●"); }
+            logica.StartGame();
+        }
+
+        /// <summary>
+        /// Выводит кадр на экран
+        /// </summary>
+        /// <param name="frame">Массив интов отвечающий за то, что находится в каждом тайле игры</param>
+        private static void DrawFrame(int[] frame) {
+            Console.SetCursorPosition(0, 0);
+            foreach (int sym in frame)
+            {
+                if (Console.CursorLeft >= GlobalInformation.gameWidth)
+                {
+                    int a = Console.CursorLeft - GlobalInformation.gameWidth;
+                    Console.ForegroundColor = ConsoleColor.White;
+                    Console.Write("|\n");
+                    Console.CursorLeft += a;
                 }
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.Write("|\n"+new string('-',GlobalInformation.gameWidth));
-                Thread.Sleep(250);
+
+                if (sym == 0) { Console.Write(" "); }
+                else if (sym == 1) { Console.ForegroundColor = ConsoleColor.Red; Console.Write("a"); }
+                else if (sym == 2) { Console.ForegroundColor = ConsoleColor.Green; Console.Write("•"); }
+                else if (sym == 3) { Console.ForegroundColor = ConsoleColor.Green; Console.Write("●"); }
             }
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.Write("|\n" + new string('-', GlobalInformation.gameWidth));
         }
 
         /// <summary>
