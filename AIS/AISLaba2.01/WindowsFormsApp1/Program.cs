@@ -1,4 +1,7 @@
-﻿using Logica;
+﻿using Adaptive;
+using AISLaba2._01;
+using Logica;
+using Presenter;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -27,9 +30,6 @@ namespace WindowsFormsApp1
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            MainLogic logica = new MainLogic();
-            logica.SubscribeDraw(DrawFrame);
-            logica.SubscribeHandleKeys(HandleKeys);
 
             gameForm = new Form();
             gameForm.Show();
@@ -37,7 +37,11 @@ namespace WindowsFormsApp1
             gameForm.KeyDown += SetDownedKeys;
             gameForm.Size = new Size(GlobalInformation.gameWidth * 50, GlobalInformation.gameHeight * 50);
 
-            logica.StartGame();
+            ILFabric lfab = new LFabric();
+            ISFabric sfab = new SFabric();
+            IShower shower = sfab.createshower();
+
+            shower.instantiate(lfab, DrawFrame, HandleKeys);
         }
 
         private static void SetDownedKeys(object s, KeyEventArgs e) {
@@ -64,14 +68,13 @@ namespace WindowsFormsApp1
         /// <summary>
         /// Проверяет нажатие кнопок в консоли
         /// </summary>
-        private static void HandleKeys(MainLogic logica) {
-            InputHandler han = logica.GetInputHandler();
+        private static void HandleKeys(Dictionary<string, Action> keys) {
 
-            if (pressed["W"]) { han.key["up"].Invoke(); pressed["W"] = false; }
-            if (pressed["S"]) { han.key["down"].Invoke(); pressed["S"] = false; }
-            if (pressed["D"]) { han.key["right"].Invoke(); pressed["D"] = false; }
-            if (pressed["A"]) { han.key["left"].Invoke(); pressed["A"] = false; }
-            if (pressed["Space"]) { han.key["space"].Invoke(); pressed["Space"] = false; }
+            if (pressed["W"]) { keys["up"].Invoke(); pressed["W"] = false; }
+            if (pressed["S"]) { keys["down"].Invoke(); pressed["S"] = false; }
+            if (pressed["D"]) { keys["right"].Invoke(); pressed["D"] = false; }
+            if (pressed["A"]) { keys["left"].Invoke(); pressed["A"] = false; }
+            if (pressed["Space"]) { keys["space"].Invoke(); pressed["Space"] = false; }
         }
 
         /// <summary>
