@@ -1,4 +1,7 @@
-﻿using Logica;
+﻿using Adaptive;
+using AISLaba2._01;
+using Logica;
+using Presenter;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,12 +19,10 @@ namespace ConsoleApp1
             Console.InputEncoding = System.Text.Encoding.UTF8;
 
             Console.CursorVisible = false;
-            MainLogic logica = new MainLogic();
-
-            logica.SubscribeHandleKeys(HandleKeys);
-            logica.SubscribeDraw(DrawFrame);
-
-            logica.StartGame();
+            ILFabric lfab = new LFabric();
+            ISFabric sfab = new SFabric();
+            IShower shower = sfab.createshower();
+            shower.instantiate(lfab, DrawFrame, HandleKeys);
         }
 
         /// <summary>
@@ -52,25 +53,24 @@ namespace ConsoleApp1
         /// <summary>
         /// Проверяет нажатие кнопок в консоли
         /// </summary>
-        private static void HandleKeys(MainLogic logica) {
-            InputHandler han = logica.GetInputHandler();
+        private static void HandleKeys(Dictionary<string, Action> keys) {
 
             if (Console.KeyAvailable) { 
                 switch (Console.ReadKey(true).Key) {
                     case ConsoleKey.W:
-                        han.key["up"].Invoke();
+                        keys["up"].Invoke();
                         break;
                     case ConsoleKey.A:
-                        han.key["left"].Invoke();
+                        keys["left"].Invoke();
                         break;
                     case ConsoleKey.S:
-                        han.key["down"].Invoke();
+                        keys["down"].Invoke();
                         break;
                     case ConsoleKey.D:
-                        han.key["right"].Invoke();
+                        keys["right"].Invoke();
                         break;
                     case ConsoleKey.Spacebar:
-                        han.key["space"].Invoke();
+                        keys["space"].Invoke();
                         break;
                 }
             }

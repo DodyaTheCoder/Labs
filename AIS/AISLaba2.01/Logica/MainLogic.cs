@@ -1,4 +1,5 @@
-﻿using AISLaba2._01;
+﻿using Adaptive;
+using AISLaba2._01;
 using BDAccess;
 using Model;
 using System;
@@ -14,15 +15,15 @@ using System.Threading.Tasks;
 
 namespace Logica
 {
-    public class MainLogic {
+    public class MainLogic : IMainLogic {
         private readonly EntityHandler _ehandler;
         private readonly UnitOfWork _uow;
         private readonly InputHandler _inputh;
         private readonly string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
         private event Action<int[]> _drawevent;
-        private event Action<MainLogic> _handlekeysevent;
+        private event Action<Dictionary<string, Action>> _handlekeysevent;
 
-        public MainLogic() {
+        public MainLogic(ILFabric fab) {
             _uow = new UnitOfWork(nick);
             _inputh = new InputHandler();
 
@@ -34,7 +35,7 @@ namespace Logica
         public void StartGame() {
             while (GlobalInformation.gaming)
             {
-                _handlekeysevent?.Invoke(this);
+                _handlekeysevent?.Invoke(_inputh.key);
                 int[] frame = GetFrame();
                 _drawevent?.Invoke(frame);
                 Thread.Sleep(250);
@@ -49,8 +50,8 @@ namespace Logica
             _drawevent += drawmeth;
         }
 
-        public void SubscribeHandleKeys(Action<MainLogic> han) { 
-            _handlekeysevent += han;
+        public void SubscribeHandleKeys(Action<Dictionary<string, Action>> keys) { 
+            _handlekeysevent += keys;
         }
 
         /// <summary>

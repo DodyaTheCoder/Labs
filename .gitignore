@@ -362,3 +362,6 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /Проектирование бд/Лаба 3/банк.accdb
+/Проектирование бд/Лаба 3/полиция.accdb
+/Проектирование бд/Лаба 3/торговая компания.accdb
+/Проектирование бд/Лаба 3/школа.accdb

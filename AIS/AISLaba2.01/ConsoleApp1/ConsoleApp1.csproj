@@ -82,6 +82,10 @@
       <Project>{cfcb2254-2151-4989-abf8-0c1d3eb0323b}</Project>
       <Name>Model</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Presenter\Presenter.csproj">
+      <Project>{f3eaa6d5-f2d7-4f6c-a5cd-f6d0cdcb597c}</Project>
+      <Name>Presenter</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

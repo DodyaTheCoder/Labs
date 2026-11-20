@@ -15,6 +15,7 @@
   <Project Path="Logica/Model.csproj" Id="cfcb2254-2151-4989-abf8-0c1d3eb0323b">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
+  <Project Path="Presenter/Presenter.csproj" Id="f3eaa6d5-f2d7-4f6c-a5cd-f6d0cdcb597c" />
   <Project Path="WindowsFormsApp1/WindowsFormsApp1.csproj" Id="d0644988-14d3-4ad5-927f-4791a5c4bbba">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
