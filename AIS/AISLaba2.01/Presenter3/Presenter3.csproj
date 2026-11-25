@@ -88,6 +88,10 @@
       <Project>{060280e1-9fc7-4f04-ac90-4d9ccb5e5352}</Project>
       <Name>Adaptive</Name>
     </ProjectReference>
+    <ProjectReference Include="..\BDAccess\BDAccess.csproj">
+      <Project>{083a0345-18a1-486b-93eb-63a565727f47}</Project>
+      <Name>BDAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ConsoleApp1\ConsoleApp1.csproj">
       <Project>{7b6bca07-5375-40b7-baae-8d7dad02f1b5}</Project>
       <Name>ConsoleApp1</Name>

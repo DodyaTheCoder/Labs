@@ -1,4 +1,6 @@
 ﻿using Adaptive;
+using AISLaba2._01;
+using BDAccess;
 using Logica;
 using Ninject.Modules;
 using System;
@@ -12,7 +14,6 @@ namespace Presenter
     public class AppModule : NinjectModule
     {
         public override void Load() {
-            Bind<IMainLogic>().To<MainLogic>();
         }
     }
 }

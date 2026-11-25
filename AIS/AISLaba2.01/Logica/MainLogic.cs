@@ -17,14 +17,15 @@ namespace Logica
 {
     public class MainLogic : IMainLogic {
         private readonly EntityHandler _ehandler;
-        private readonly UnitOfWork _uow;
+        private readonly IUnitOfWork _uow;
         private readonly InputHandler _inputh;
-        private readonly string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
+        private readonly string nick;
         private event Action<int[]> _drawevent;
         private event Action<Dictionary<string, Action>> _handlekeysevent;
 
-        public MainLogic() {
-            _uow = new UnitOfWork(nick);
+        public MainLogic(IUnitOfWork unit, string nick) {
+            this.nick = nick;
+            _uow = unit;
             _inputh = new InputHandler();
 
             _ehandler = new EntityHandler();

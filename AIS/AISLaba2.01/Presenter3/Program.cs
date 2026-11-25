@@ -1,10 +1,12 @@
 ﻿using Adaptive;
 using AISLaba2._01;
+using BDAccess;
 using ConsoleApp1;
 using Logica;
 using Ninject;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,7 +21,11 @@ namespace Presenter
         {
             IKernel kernel = new StandardKernel(new AppModule());
 
-            IMainLogic logica = kernel.Get<MainLogic>();
+            string nick = File.ReadAllText(@"C:\Users\User\Desktop\Программирование\лабы\Labs\AIS\AISLaba2.01\nick.txt");
+            kernel.Bind<IUnitOfWork>().To<UnitOfWork>().WithConstructorArgument("nick", nick);
+            kernel.Bind<IMainLogic>().To<MainLogic>().WithConstructorArgument("nick", nick);
+
+            IMainLogic logica = kernel.Get<IMainLogic>();
             IView view;
 
             Console.Write("Напишите 1 если хотите остаться в консоли и че-нить другое, если хотите в win forms: ");
