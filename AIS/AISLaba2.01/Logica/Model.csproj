@@ -60,7 +60,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="EntityHandler.cs" />
-    <Compile Include="LFabric.cs" />
     <Compile Include="InputHandler.cs" />
     <Compile Include="MainLogic.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

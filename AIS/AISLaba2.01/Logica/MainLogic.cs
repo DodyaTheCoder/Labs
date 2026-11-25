@@ -23,7 +23,7 @@ namespace Logica
         private event Action<int[]> _drawevent;
         private event Action<Dictionary<string, Action>> _handlekeysevent;
 
-        public MainLogic(ILFabric fab) {
+        public MainLogic() {
             _uow = new UnitOfWork(nick);
             _inputh = new InputHandler();
 
@@ -42,10 +42,7 @@ namespace Logica
             }
         }
 
-        /// <summary>
-        /// Подписывает метод отрисовки на событие _drawevent
-        /// </summary>
-        /// <param name="drawmeth">метод который будет подписан</param>
+        
         public void SubscribeDraw(Action<int[]> drawmeth) {
             _drawevent += drawmeth;
         }

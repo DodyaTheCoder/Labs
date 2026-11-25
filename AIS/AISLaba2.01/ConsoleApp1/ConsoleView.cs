@@ -1,35 +1,18 @@
-﻿using Adaptive;
-using AISLaba2._01;
+﻿using AISLaba2._01;
 using Logica;
-using Presenter;
+using Ninject;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
 using System.Text;
-using System.Threading;
-using System.Threading.Tasks; 
+using System.Threading.Tasks;
 
 namespace ConsoleApp1
 {
-    internal class Program {
-
-        static void Main(string[] args) {
-            Console.OutputEncoding = System.Text.Encoding.UTF8;
-            Console.InputEncoding = System.Text.Encoding.UTF8;
-
-            Console.CursorVisible = false;
-            ILFabric lfab = new LFabric();
-            ISFabric sfab = new SFabric();
-            IShower shower = sfab.createshower();
-            shower.instantiate(lfab, DrawFrame, HandleKeys);
-        }
-
-        /// <summary>
-        /// Выводит кадр на экран
-        /// </summary>
-        /// <param name="frame">Массив интов отвечающий за то, что находится в каждом тайле игры</param>
-        private static void DrawFrame(int[] frame) {
+    public class ConsoleView : IView
+    {
+        public void DrawFrame(int[] frame)
+        {
             Console.SetCursorPosition(0, 0);
             foreach (int sym in frame)
             {
@@ -50,13 +33,13 @@ namespace ConsoleApp1
             Console.Write("|\n" + new string('-', GlobalInformation.gameWidth));
         }
 
-        /// <summary>
-        /// Проверяет нажатие кнопок в консоли
-        /// </summary>
-        private static void HandleKeys(Dictionary<string, Action> keys) {
+        public void HandleKeys(Dictionary<string, Action> keys)
+        {
 
-            if (Console.KeyAvailable) { 
-                switch (Console.ReadKey(true).Key) {
+            if (Console.KeyAvailable)
+            {
+                switch (Console.ReadKey(true).Key)
+                {
                     case ConsoleKey.W:
                         keys["up"].Invoke();
                         break;
@@ -74,6 +57,13 @@ namespace ConsoleApp1
                         break;
                 }
             }
+        }
+        public void Instantiate() {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            Console.InputEncoding = System.Text.Encoding.UTF8;
+
+
+            Console.CursorVisible = false;
         }
     }
 }

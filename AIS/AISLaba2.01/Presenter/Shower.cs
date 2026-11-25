@@ -10,9 +10,7 @@ namespace Presenter
 {
     public class Shower : IShower
     {
-        public void instantiate(ILFabric fab, Action<int[]> drawmeth, Action<Dictionary<string, Action>> han) {
-            IMainLogic logica = fab.createlogic(fab);
-
+        public void instantiate(IMainLogic logica, Action<int[]> drawmeth, Action<Dictionary<string, Action>> han) {
             logica.SubscribeDraw(drawmeth);
             logica.SubscribeHandleKeys(han);
 

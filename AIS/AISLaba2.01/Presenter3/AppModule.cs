@@ -1,5 +1,6 @@
 ﻿using Adaptive;
-using AISLaba2._01;
+using Logica;
+using Ninject.Modules;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,10 +9,10 @@ using System.Threading.Tasks;
 
 namespace Presenter
 {
-    public class SFabric : ISFabric
+    public class AppModule : NinjectModule
     {
-        public IShower createshower() { 
-            return new Shower();
+        public override void Load() {
+            Bind<IMainLogic>().To<MainLogic>();
         }
     }
 }

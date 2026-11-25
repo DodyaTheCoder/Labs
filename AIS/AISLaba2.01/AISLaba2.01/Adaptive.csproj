@@ -66,11 +66,10 @@
     <Compile Include="Entity.cs" />
     <Compile Include="GlobalInformation.cs" />
     <Compile Include="Idomain.cs" />
-    <Compile Include="ILFabric.cs" />
     <Compile Include="IMainLogic.cs" />
-    <Compile Include="ISFabric.cs" />
     <Compile Include="IShower.cs" />
     <Compile Include="ITickng.cs" />
+    <Compile Include="IView.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SnakeBody.cs" />
     <Compile Include="SnakeHead.cs" />

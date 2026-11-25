@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 namespace Model
 {
     public interface ITickng {
+        /// <summary>
+        /// Вызывается в момент каждого тика
+        /// </summary>
         void Tick();
     }
 }

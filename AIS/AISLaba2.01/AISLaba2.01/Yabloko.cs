@@ -28,9 +28,6 @@ namespace Model
             return true;
         }
 
-        /// <summary>
-        /// Вызывается в момент каждого тика
-        /// </summary>
         public virtual void Tick() { }
     }
 }

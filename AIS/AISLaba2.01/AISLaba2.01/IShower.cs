@@ -8,6 +8,6 @@ namespace Adaptive
 {
     public interface IShower
     {
-        void instantiate(ILFabric fab, Action<int[]> drawmeth, Action<Dictionary<string, Action>> han);
+        void instantiate(IMainLogic fab, Action<int[]> drawmeth, Action<Dictionary<string, Action>> han);
     }
 }

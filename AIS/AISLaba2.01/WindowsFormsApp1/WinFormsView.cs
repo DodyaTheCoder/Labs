@@ -1,33 +1,26 @@
-﻿using Adaptive;
-using AISLaba2._01;
+﻿using AISLaba2._01;
 using Logica;
-using Presenter;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsFormsApp1
 {
-    internal static class Program
+    public class WinFormsView : IView
     {
-        private static Form gameForm;
-        private static Dictionary<string, bool> pressed = new Dictionary<string, bool>() { 
+        private Form gameForm;
+        private static Dictionary<string, bool> pressed = new Dictionary<string, bool>() {
             { "W", false },
             { "D", false },
             { "S", false },
             { "A", false },
             { "Space", false }
         };
-
-        /// <summary>
-        /// Главная точка входа для приложения.
-        /// </summary>
-        [STAThread]
-        static void Main()
-        {
+        public void Instantiate() {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
@@ -37,14 +30,13 @@ namespace WindowsFormsApp1
             gameForm.KeyDown += SetDownedKeys;
             gameForm.Size = new Size(GlobalInformation.gameWidth * 50, GlobalInformation.gameHeight * 50);
 
-            ILFabric lfab = new LFabric();
-            ISFabric sfab = new SFabric();
-            IShower shower = sfab.createshower();
-
-            shower.instantiate(lfab, DrawFrame, HandleKeys);
         }
 
-        private static void SetDownedKeys(object s, KeyEventArgs e) {
+        /// <summary>
+        /// Записывание нажатых кнопок
+        /// </summary>
+        private static void SetDownedKeys(object s, KeyEventArgs e)
+        {
             switch (e.KeyCode)
             {
                 case Keys.W:
@@ -65,10 +57,9 @@ namespace WindowsFormsApp1
             }
         }
 
-        /// <summary>
-        /// Проверяет нажатие кнопок в консоли
-        /// </summary>
-        private static void HandleKeys(Dictionary<string, Action> keys) {
+        
+        public void HandleKeys(Dictionary<string, Action> keys)
+        {
 
             if (pressed["W"]) { keys["up"].Invoke(); pressed["W"] = false; }
             if (pressed["S"]) { keys["down"].Invoke(); pressed["S"] = false; }
@@ -77,12 +68,9 @@ namespace WindowsFormsApp1
             if (pressed["Space"]) { keys["space"].Invoke(); pressed["Space"] = false; }
         }
 
-        /// <summary>
-        /// Выводит кадр на экран
-        /// </summary>
-        /// <param name="frame">Массив интов отвечающий за то, что находится в каждом тайле игры</param>
-        private static void DrawFrame(int[] frame) {
-            using (Graphics g = gameForm.CreateGraphics()) 
+        public void DrawFrame(int[] frame)
+        {
+            using (Graphics g = gameForm.CreateGraphics())
             {
                 g.Clear(Color.White);
                 for (int i = 0; i < frame.Length; i++)
@@ -94,7 +82,16 @@ namespace WindowsFormsApp1
                 Application.DoEvents();
             }
         }
-
+        
+        /// <summary>
+        /// Рисует прямоугольник wxh пикселей в точке (50*x,50*y)
+        /// </summary>
+        /// <param name="col">Цвет прямоугольника</param>
+        /// <param name="g">Графика, которая будет выводить прямоугольник на экран</param>
+        /// <param name="x">координата x пиксель/50</param>
+        /// <param name="y">координата y пиксель/50</param>
+        /// <param name="w">ширина прямоугольника/2 в пикселях</param>
+        /// <param name="h">высота прямоугольника/2 в пикселях</param>
         private static void DrawSquare(Color col, Graphics g, int x, int y, int w, int h)
         {
             using (Brush b = new SolidBrush(col))
