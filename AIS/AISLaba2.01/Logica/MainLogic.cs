@@ -20,8 +20,6 @@ namespace Logica
         private readonly IUnitOfWork _uow;
         private readonly InputHandler _inputh;
         private readonly string nick;
-        private event Action<int[]> _drawevent;
-        private event Action<Dictionary<string, Action>> _handlekeysevent;
 
         public MainLogic(IUnitOfWork unit, string nick) {
             this.nick = nick;
@@ -33,23 +31,13 @@ namespace Logica
             _ehandler.Instaniate();
         }
 
-        public void StartGame() {
+        public void StartGame(Action<int[], Dictionary<string, Action>> notyfier) {
             while (GlobalInformation.gaming)
             {
-                _handlekeysevent?.Invoke(_inputh.key);
                 int[] frame = GetFrame();
-                _drawevent?.Invoke(frame);
+                notyfier?.Invoke(frame, _inputh.key);
                 Thread.Sleep(250);
             }
-        }
-
-        
-        public void SubscribeDraw(Action<int[]> drawmeth) {
-            _drawevent += drawmeth;
-        }
-
-        public void SubscribeHandleKeys(Action<Dictionary<string, Action>> keys) { 
-            _handlekeysevent += keys;
         }
 
         /// <summary>

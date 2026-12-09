@@ -8,20 +8,11 @@ namespace Adaptive
 {
     public interface IMainLogic
     {
-        /// <summary>
-        /// Подписывает метод отрисовки на событие отрисовки
-        /// </summary>
-        /// <param name="drawmeth">метод, который будет подписан</param>
-        void SubscribeDraw(Action<int[]> drawmeth);
-        /// <summary>
-        /// Подписывает метод считывания нажатий на событие считывания нажатий
-        /// </summary>
-        /// <param name="han">метод, который будет подписан</param>
-        void SubscribeHandleKeys(Action<Dictionary<string, Action>> han);
         
         /// <summary>
-        /// начинает основной цикл игры
+        /// Начинает основной цикл игры
         /// </summary>
-        void StartGame();
+        /// <param name="notyfier">Метод выполняющий отрисовку и считывание нажатий каждый кадр</param>
+        void StartGame(Action<int[], Dictionary<string, Action>> notyfier);
     }
 }

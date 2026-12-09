@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Приветствие</title>
+</head>
+<body>
+    <a href="{% url 'greeting' %}">Нажми, чтобы получить приветствие</a>
+
+    {% if greeting %}
+        <h1>{{ greeting }}</h1>
+    {% endif %}
+</body>
+</html>

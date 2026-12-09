@@ -78,6 +78,8 @@
     <Compile Include="AppModule.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewModel.cs" />
+    <Compile Include="ViewModelFirst.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -103,6 +105,10 @@
     <ProjectReference Include="..\WindowsFormsApp1\WindowsFormsApp1.csproj">
       <Project>{d0644988-14d3-4ad5-927f-4791a5c4bbba}</Project>
       <Name>WindowsFormsApp1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WpfVooew\WpfVooew.csproj">
+      <Project>{7138e4e6-9d20-4b9e-b959-e12fc71f46df}</Project>
+      <Name>WpfVooew</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

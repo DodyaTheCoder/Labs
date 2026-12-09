@@ -4,6 +4,7 @@ using BDAccess;
 using ConsoleApp1;
 using Logica;
 using Ninject;
+using Presenter3;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using WindowsFormsApp1;
+using WpfVooew;
 
 namespace Presenter
 {
@@ -28,26 +30,25 @@ namespace Presenter
             IMainLogic logica = kernel.Get<IMainLogic>();
             IView view;
 
-            Console.Write("Напишите 1 если хотите остаться в консоли и че-нить другое, если хотите в win forms: ");
+            Console.Write("Напишите 1 если хотите остаться в консоли, 2 если хотите пойти на WPF и че-нить другое, если хотите в win forms: ");
             int.TryParse(Console.ReadLine(), out int ans);
 
             if (ans == 1)
             {
                 view = new ConsoleView();
             }
+            else if (ans == 2)
+            {
+                view = new WpfView();
+            }
             else
             {
                 view = new WinFormsView();
             }
 
-            Action<int[]> drawmeth = view.DrawFrame;
-            Action<Dictionary<string, Action>> han = view.HandleKeys;
-            view.Instantiate();
-
-            logica.SubscribeDraw(drawmeth);
-            logica.SubscribeHandleKeys(han);
-
-            logica.StartGame();
+            ViewModelFirst viewModel = new ViewModelFirst(logica, view);
+        
+            viewModel.BeginApp();
         }
     }
 }

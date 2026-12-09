@@ -29,4 +29,5 @@
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="Debug|ARM64" Project="x64" />
   </Project>
+  <Project Path="WpfVooew/WpfVooew.csproj" Id="7138e4e6-9d20-4b9e-b959-e12fc71f46df" />
 </Solution>
