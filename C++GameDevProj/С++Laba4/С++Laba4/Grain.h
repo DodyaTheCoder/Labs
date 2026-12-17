@@ -5,7 +5,6 @@ class Grain : public Resource
 {
 public:
 	int GetValue() override;
-	int GetCount() override;
 
 	Grain();
 };

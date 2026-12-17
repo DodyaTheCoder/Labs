@@ -10,7 +10,8 @@ private:
 	std::unordered_map<std::type_index, float> discs;
 	std::unordered_map<std::type_index, int> selled;
 public:
-	bool SellRes(std::unique_ptr<Resource> res, int count, float* gold);
+	bool SellRes(Resource& res, int count, float* gold);
 	void CountDiscounts();
+	std::unordered_map<std::type_index, float> GetDiscs();
 };
 

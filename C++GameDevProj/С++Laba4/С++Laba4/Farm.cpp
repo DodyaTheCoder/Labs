@@ -4,13 +4,11 @@
 #include"CowShed.h"
 #include"ChickenCoop.h"
 #include<conio.h>
+#include <cstdlib>
 
 Farm::~Farm() = default;
 
-Farm::Farm(Market mark, Storage stor) {
-	this->mark = mark;
-	this->stor = stor;
-	this->prods = {};
+Farm::Farm() {
 
 	prods.push_back(std::make_unique<WheatField>());
 	prods.push_back(std::make_unique<CowShed>());
@@ -20,6 +18,8 @@ Farm::Farm(Market mark, Storage stor) {
 	ivar.emplace_back(InputVariant(std::string("Купить животное"), [this](bool* continueInput) {this->BuyEntityInput(continueInput);} ));
 	ivar.emplace_back(InputVariant(std::string("Продать ресурсы со склада"), [this](bool* continueInput) {this->SellInput(continueInput);} ));
 	ivar.emplace_back(InputVariant(std::string("Проверить состояние фермы и рынка"), [this](bool* continueInput) {this->CheckInput(continueInput);} ));
+	ivar.emplace_back(InputVariant(std::string("Пропустить ход"), [this](bool* continueInput) {this->SkipInput(continueInput);} ));
+	ivar.emplace_back(InputVariant(std::string("Закончить игру"), [this](bool* continueInput) {this->EndGame(continueInput);} ));
 };
 
 void Farm::DoCycle() {
@@ -49,18 +49,34 @@ void Farm::EndTurn() {
 	}
 }
 
+void Farm::EndGame(bool isloose) {
+	system("cls");
+	
+	if (isloose) {
+		std::cout << "ВЫ ПРОИГРАЛИ!!!!!!!!!!!!!!!!!!!!";
+	} else {
+		std::cout << "ВЫ ПОБЕДИЛИ!!!!!!!!!!!!!!!!!!!!!";
+	}
+	gamin = false;
+
+	std::exit(0);
+}
+
 void Farm::GetInput() {
+
 	bool inputin = true;
 	int imous = 0;
 	
 	while (inputin) {
-		std::cout << "\033[2J\033[H";
+		system("cls");
+		std::cout << "Ход: " << turn << "\n\n";
+
 
 		for (int i = 0; i < ivar.size(); i++) {
 			if (i == imous) {
 				std::cout << "\033[32m[" << ivar[i].GetCommandName() << "]\033[0m\n";
 			} else {
-				std::cout << ' ' << ivar[i].GetCommandName() << ' \n';
+				std::cout << ' ' << ivar[i].GetCommandName() << '\n';
 			}
 		}
 
@@ -79,7 +95,7 @@ void Farm::GetInput() {
 }
 
 void Farm::BuildObjectInput(bool* continueinput) {
-	std::cout << "\033[2J\033[H";
+	system("cls");
 
 	std::cout << "1 - Ферма пшеницы" << '\n';
 	std::cout << "2 - коровник" << '\n';
@@ -89,8 +105,9 @@ void Farm::BuildObjectInput(bool* continueinput) {
 	
 	std::cin >> ans;
 
-	if (ans == 1 && gold >= Settings::wheatfieldcost && !prods[0]->isActive) {
+	if (ans == 1 && gold >= Settings::wheatfieldcost) {
 		prods[0]->isActive = true;
+		prods[0]->IncreaseAmount(1);
 		gold -= Settings::wheatfieldcost;
 	} else if (ans == 2 && gold >= Settings::cowshedcost && !prods[1]->isActive) {
 		prods[1]->isActive = true;
@@ -100,17 +117,19 @@ void Farm::BuildObjectInput(bool* continueinput) {
 		gold -= Settings::chickencoopcost;
 	} else if (ans != 1 && ans != 2 && ans != 3) {
 		std::cout << "Такого нет";
-	} else if ((ans == 1 && !prods[0]->isActive) || (ans == 2 && !prods[1]->isActive) || (ans == 3 && !prods[2]->isActive)) {
+		_getch();
+	} else if ((ans == 1 && prods[0]->isActive) || (ans == 2 && prods[1]->isActive) || (ans == 3 && prods[2]->isActive)) {
 		std::cout << "Это у вас уже имеется";
+		_getch();
 	} else {
 		std::cout << "Вы слишком бедны";
+		_getch();
 	}
 
-	std::cin;
 }
 
 void Farm::BuyEntityInput(bool* continueinput) {
-	std::cout << "\033[2J\033[H";
+	system("cls");
 	std::cout << "какое животное вы хотите купить? (корова, курица): ";
 	std::string ans;
 	int amount;
@@ -143,24 +162,23 @@ void Farm::BuyEntityInput(bool* continueinput) {
 			std::cout << "Сначала купите курятник!";
 		}
 	}
-	std::cin;
 }
 
 void Farm::SellInput(bool* continueinput) {
-	std::cout << "\033[2J\033[H";
+	system("cls");
 
 	bool inputin = true;
 	int imous = 0;
 
 	while (inputin) {
-		std::cout << "\033[2J\033[H";
+		system("cls");
 
 		for (int j = 0; j < stor.GetRes().size(); j++) {
 			if (j == imous) {
 				std::cout << "\033[32m[" << stor.GetRes()[j]->GetName() << "]\033[0m\n";
 			}
 			else {
-				std::cout << ' ' << stor.GetRes()[j]->GetName() << ' \n';
+				std::cout << ' ' << stor.GetRes()[j]->GetName() << '\n';
 			}
 		}
 
@@ -184,17 +202,53 @@ void Farm::SellInput(bool* continueinput) {
 
 	std::cin >> amount;
 
-	if (amount >= stor.GetRes()[imous]->GetCount()) {
+	if (!mark.SellRes(*stor.GetRes()[imous], amount, &gold)) {
 		std::cout << "Столько у вас нет";
-		return;
 	}
-	
-	stor.GetRes()[imous]->Change(-amount);
-	gold += stor.GetRes()[imous]->GetCost() * amount;
 
-	std::cin;
+	if (gold >= Settings::goldtowin) {
+		*continueinput = false;
+		EndGame(false);
+	}
+	_getch();
 }
 
 void Farm::CheckInput(bool* continueinput) {
+	system("cls");
 
+	std::cout << "Информация по рынку: \n";
+	auto discs = mark.GetDiscs();
+	auto reses = stor.GetRes();
+
+	for (int i = 0; i < reses.size(); i++) {
+		std::cout << reses[i]->GetName() << " стоит: " << (discs.contains(typeid(*reses[i])) ? discs[typeid(*reses[i])] : 1)* reses[i]->GetCost() << " золота за штуку\n";
+	}
+
+	std::cout << "Инофрмация по ферме: \n";
+
+	for (int j = 0; j < prods.size(); j++) {
+		if (prods[j]->isActive) {
+			std::cout << prods[j]->GetName() << " имеется вместе с " + std::to_string(prods[j]->GetAmount()) + " существо внутри\n";
+		} else {
+			std::cout << prods[j]->GetName() << " не имеется\n";
+		}
+	}
+	std::cout << '\n';
+
+	for (int k = 0; k < stor.GetRes().size(); k++) {
+		std::cout << stor.GetRes()[k]->GetName() << " имеется в количестве " << stor.GetRes()[k]->GetCount() << std::endl;
+	}
+
+	std::cout << "\n\n" << "Текущее золото " << gold;
+
+	_getch();
+}
+
+void Farm::SkipInput(bool* continueinput) {
+	*continueinput = false;
+}
+
+void Farm::EndGameInput(bool* continueinput) {
+	*continueinput = false;
+	EndGame(true);
 }

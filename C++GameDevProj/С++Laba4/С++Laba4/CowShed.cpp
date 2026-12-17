@@ -6,7 +6,7 @@ std::unique_ptr<Productor> CowShed::clone() const {
 };
 
 void CowShed::eat(std::span<std::unique_ptr<Resource>> res) {
-	starving = res[0]->GetValue() >= Settings::grainpercow * amount;
+	starving = res[0]->GetValue() < Settings::grainpercow * amount;
 	if (!starving) res[0]->Change(-Settings::grainpercow * amount);
 };
 
@@ -18,4 +18,5 @@ void CowShed::Create(std::span<std::unique_ptr<Resource>> res) {
 
 CowShed::CowShed() {
 	entitycost = Settings::cowcost;
+	name = "Загон коров";
 }

@@ -14,3 +14,7 @@ int Resource::GetCost() {
 std::string Resource::GetName() {
 	return name;
 }
+
+int Resource::GetCount() {
+	return amount;
+}

@@ -1,9 +1,6 @@
 #include "Grain.h"
 #include"Settings.h"
 
-int Grain::GetCount() {
-	return count;
-}
 
 int Grain::GetValue() {
 	return amount;

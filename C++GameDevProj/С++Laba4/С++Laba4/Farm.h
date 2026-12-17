@@ -16,7 +16,7 @@ private:
 	float gold = Settings::beggold;
 	std::vector<InputVariant> ivar;
 public:
-	Farm(Market mark, Storage stor);
+	Farm();
 	void DoCycle();
 	void Feed();
 	void Create();
@@ -28,7 +28,11 @@ public:
 	void BuyEntityInput(bool* continueinput);
 	void SellInput(bool* continueinput);
 	void CheckInput(bool* continueinput);
+	void SkipInput(bool* continueinput);
+	void EndGameInput(bool* continueinput);
 
 	~Farm();
+
+	bool gamin = true;
 };
 

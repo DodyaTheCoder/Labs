@@ -6,7 +6,7 @@ std::unique_ptr<Productor> ChickenCoop::clone() const {
 };
 
 void ChickenCoop::eat(std::span<std::unique_ptr<Resource>> res) {
-	starving = res[0]->GetValue() >= Settings::grainperchick * amount;
+	starving = res[0]->GetValue() < Settings::grainperchick * amount;
 	if (!starving) res[0]->Change(-Settings::grainperchick * amount);
 };
 
@@ -18,4 +18,5 @@ void ChickenCoop::Create(std::span<std::unique_ptr<Resource>> res) {
 
 ChickenCoop::ChickenCoop() {
 	entitycost = Settings::chickencost;
+	name = "Курятник";
 }

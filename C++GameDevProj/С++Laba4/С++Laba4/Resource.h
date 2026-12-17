@@ -1,4 +1,6 @@
 #pragma once
+#include<string>
+
 class Resource
 {
 protected:
@@ -9,7 +11,7 @@ protected:
 	std::string name;
 public:
 	virtual int GetValue() = 0;
-	virtual int GetCount() = 0;
+	virtual int GetCount();
 	void Change(int amount);
 	int GetCost();
 	std::string GetName();
