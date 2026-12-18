@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace WindowsFormsApp1
 {
-    public class WinFormsView : IView
+    public class WinFormsViewManager : IViewManager
     {
         private Form gameForm;
         private static Dictionary<string, bool> pressed = new Dictionary<string, bool>() {

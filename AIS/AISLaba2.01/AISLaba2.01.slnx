@@ -20,7 +20,7 @@
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="Debug|ARM64" Project="x64" />
   </Project>
-  <Project Path="Presenter3/Presenter3.csproj" Id="80875cca-f5f5-4c46-9384-5e673168a697">
+  <Project Path="Presenter3/ViewModel.csproj" Id="80875cca-f5f5-4c46-9384-5e673168a697">
     <Platform Solution="Debug|x64" Project="x64" />
     <Platform Solution="Release|ARM64" Project="ARM64" />
     <Build Solution="*|ARM64" Project="false" />

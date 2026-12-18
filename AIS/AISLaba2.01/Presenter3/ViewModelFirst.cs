@@ -8,12 +8,12 @@ using System.Threading.Tasks;
 
 namespace Presenter3
 {
-    internal class ViewModelFirst : ViewModel
+    public class ViewModelFirst : ViewModel
     {
         IMainLogic logic;
-        IView view;
+        IViewManager view;
 
-        public ViewModelFirst(IMainLogic logica, IView view) {
+        public ViewModelFirst(IMainLogic logica, IViewManager view) {
             logic = logica;
             this.view = view;
             _propertyChangedEvent += Subscribed;

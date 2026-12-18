@@ -28,7 +28,7 @@ namespace Presenter
             kernel.Bind<IMainLogic>().To<MainLogic>().WithConstructorArgument("nick", nick);
 
             IMainLogic logica = kernel.Get<IMainLogic>();
-            IView view;
+            IViewManager view;
 
             Console.Write("Напишите 1 если хотите остаться в консоли, 2 если хотите пойти на WPF и че-нить другое, если хотите в win forms: ");
             int.TryParse(Console.ReadLine(), out int ans);

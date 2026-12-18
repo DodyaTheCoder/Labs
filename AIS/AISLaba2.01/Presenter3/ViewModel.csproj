@@ -94,21 +94,9 @@
       <Project>{083a0345-18a1-486b-93eb-63a565727f47}</Project>
       <Name>BDAccess</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ConsoleApp1\ConsoleApp1.csproj">
-      <Project>{7b6bca07-5375-40b7-baae-8d7dad02f1b5}</Project>
-      <Name>ConsoleApp1</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Logica\Model.csproj">
       <Project>{cfcb2254-2151-4989-abf8-0c1d3eb0323b}</Project>
       <Name>Model</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\WindowsFormsApp1\WindowsFormsApp1.csproj">
-      <Project>{d0644988-14d3-4ad5-927f-4791a5c4bbba}</Project>
-      <Name>WindowsFormsApp1</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\WpfVooew\WpfVooew.csproj">
-      <Project>{7138e4e6-9d20-4b9e-b959-e12fc71f46df}</Project>
-      <Name>WpfVooew</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

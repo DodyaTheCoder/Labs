@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace AISLaba2._01
 {
-    public interface IView
+    public interface IViewManager
     {
         /// <summary>
         /// Выводит кадр на экран

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Presenter3
 {
-    internal abstract class ViewModel
+    public abstract class ViewModel
     {
         protected event Action<int[], Dictionary<string, Action>> _propertyChangedEvent;
 

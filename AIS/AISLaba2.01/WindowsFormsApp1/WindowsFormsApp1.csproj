@@ -78,8 +78,9 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="WinFormsView.cs" />
+    <Compile Include="WinFormsViewManager.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -108,9 +109,17 @@
       <Project>{060280e1-9fc7-4f04-ac90-4d9ccb5e5352}</Project>
       <Name>Adaptive</Name>
     </ProjectReference>
+    <ProjectReference Include="..\BDAccess\BDAccess.csproj">
+      <Project>{083a0345-18a1-486b-93eb-63a565727f47}</Project>
+      <Name>BDAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Logica\Model.csproj">
       <Project>{cfcb2254-2151-4989-abf8-0c1d3eb0323b}</Project>
       <Name>Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Presenter3\ViewModel.csproj">
+      <Project>{80875cca-f5f5-4c46-9384-5e673168a697}</Project>
+      <Name>ViewModel</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
