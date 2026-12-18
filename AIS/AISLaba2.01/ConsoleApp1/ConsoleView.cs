@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace ConsoleApp1
 {
-    public class ConsoleViewManager : IViewManager
+    public class ConsoleView : IView
     {
         public void DrawFrame(int[] frame)
         {

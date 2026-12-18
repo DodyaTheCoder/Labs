@@ -25,6 +25,7 @@
     <Platform Solution="Release|ARM64" Project="ARM64" />
     <Build Solution="*|ARM64" Project="false" />
   </Project>
+  <Project Path="ViewManager/ViewManager.csproj" Id="3f2bd6ae-fa60-4394-ba80-70ce6bc0d6b6" />
   <Project Path="WindowsFormsApp1/WindowsFormsApp1.csproj" Id="d0644988-14d3-4ad5-927f-4791a5c4bbba">
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="Debug|ARM64" Project="x64" />

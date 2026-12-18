@@ -11,9 +11,9 @@ namespace Presenter3
     public class ViewModelFirst : ViewModel
     {
         IMainLogic logic;
-        IViewManager view;
+        IView view;
 
-        public ViewModelFirst(IMainLogic logica, IViewManager view) {
+        public ViewModelFirst(IMainLogic logica, IView view) {
             logic = logica;
             this.view = view;
             _propertyChangedEvent += Subscribed;

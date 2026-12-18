@@ -14,7 +14,7 @@ using System.Windows.Threading;
 
 namespace Presenter
 {
-    public class WpfViewManager : IViewManager
+    public class WpfView : IView
     {
         private Window gameWindow;
         private Canvas gameCanvas;
