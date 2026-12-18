@@ -27,7 +27,7 @@ namespace Presenter
             IMainLogic logica = kernel.Get<IMainLogic>();
             IViewManager view = new WpfViewManager();
 
-            ViewModelFirst viewModel = new ViewModelFirst(logica, view);
+            ViewModelFirst viewModel = newViewModelFirst(logica, view);
         
             viewModel.BeginApp();
         }

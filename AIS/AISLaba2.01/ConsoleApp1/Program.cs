@@ -4,7 +4,6 @@ using BDAccess;
 using ConsoleApp1;
 using Logica;
 using Ninject;
-using Presenter3;
 using System;
 using System.Collections.Generic;
 using System.IO;
