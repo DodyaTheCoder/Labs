@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="AisLaba6Model/AisLaba6Model.csproj" />
+  <Project Path="Init/Init.csproj" />
+  <Project Path="Presenter/Presenter.csproj" Id="0178dbb2-1352-4cfb-93d8-d54e56509639" />
+  <Project Path="Shared/Shared.csproj" />
+  <Project Path="ViewConsole/ViewConsole.csproj" Id="d8b2706f-33cc-411b-ada5-c1c82057f9cc" />
+  <Project Path="ViewWinForms/ViewWinForms.csproj" Id="7abb1882-f2a1-419d-99aa-69c47f749118" />
+</Solution>
